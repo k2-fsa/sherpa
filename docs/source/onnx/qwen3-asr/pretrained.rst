@@ -152,3 +152,152 @@ After downloading, you should find the following files::
 .. include:: ./ex-fr1.rst
 .. include:: ./ex-ja1.rst
 .. include:: ./ex-rap1.rst
+
+.. _sherpa-onnx-rumble-2-flash-int8-2026-12-04:
+
+sherpa-onnx-rumble-2-flash-int8-2026-12-04
+------------------------------------------
+
+This model is converted from `<https://huggingface.co/Reson8/Rumble-2-Flash>`_
+(Apache-2.0 license, 0.5B parameters, Qwen3-ASR architecture) using the export
+scripts in `<https://github.com/k2-fsa/sherpa-onnx/tree/master/scripts/qwen3-asr>`_.
+
+It supports the following 45 languages:
+
+  - Afrikaans (af), Arabic (ar), Bengali (bn), Bosnian (bs), Catalan (ca)
+  - Cebuano (ceb), Czech (cs), Danish (da), German (de), Greek (el)
+  - English (en), Spanish (es), Basque (eu), Persian (fa), Finnish (fi)
+  - Filipino (fil), French (fr), Hindi (hi), Croatian (hr), Hungarian (hu)
+  - Indonesian (id), Icelandic (is), Italian (it), Japanese (ja), Korean (ko)
+  - Lithuanian (lt), Latvian (lv), Macedonian (mk), Malay (ms), Maltese (mt)
+  - Norwegian Bokmal (nb), Dutch (nl), Polish (pl), Portuguese (pt), Romanian (ro)
+  - Russian (ru), Albanian (sq), Serbian (sr), Swedish (sv), Thai (th)
+  - Turkish (tr), Ukrainian (uk), Vietnamese (vi), Cantonese (yue), Chinese (zh)
+
+Download
+^^^^^^^^
+
+Use the following commands to download the int8 quantized model::
+
+  cd /path/to/sherpa-onnx
+
+  wget https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-rumble-2-flash-int8-2026-12-04.tar.bz2
+  tar xvf sherpa-onnx-rumble-2-flash-int8-2026-12-04.tar.bz2
+  rm sherpa-onnx-rumble-2-flash-int8-2026-12-04.tar.bz2
+
+It is also available on Hugging Face at
+`<https://huggingface.co/csukuangfj/sherpa-onnx-rumble-2-flash-int8-2026-12-04>`_.
+
+After extraction, the directory contains::
+
+  ls -lh sherpa-onnx-rumble-2-flash-int8-2026-12-04
+
+  total 618M
+  -rw-r--r-- 1 user user  43M conv_frontend.onnx
+  -rw-r--r-- 1 user user 407M decoder.int8.onnx
+  -rw-r--r-- 1 user user 169M encoder.int8.onnx
+  -rw-r--r-- 1 user user  12K LICENSE
+  drwxr-xr-x 2 user user 4.0K test_wavs
+  drwxr-xr-x 2 user user 4.0K tokenizer
+
+.. code-block:: bash
+
+  ls -lh sherpa-onnx-rumble-2-flash-int8-2026-12-04/test_wavs
+
+  total 472K
+  -rw-r--r-- 1 user user 344K en.wav
+  -rw-r--r-- 1 user user 126K vi.wav
+
+Usage
+^^^^^
+
+Decode with ``sherpa-onnx-offline``:
+
+.. code-block:: bash
+
+  ./build/bin/sherpa-onnx-offline \
+    --qwen3-asr-conv-frontend=./sherpa-onnx-rumble-2-flash-int8-2026-12-04/conv_frontend.onnx \
+    --qwen3-asr-encoder=./sherpa-onnx-rumble-2-flash-int8-2026-12-04/encoder.int8.onnx \
+    --qwen3-asr-decoder=./sherpa-onnx-rumble-2-flash-int8-2026-12-04/decoder.int8.onnx \
+    --qwen3-asr-tokenizer=./sherpa-onnx-rumble-2-flash-int8-2026-12-04/tokenizer \
+    --qwen3-asr-max-new-tokens=512 \
+    --num-threads=2 \
+    ./sherpa-onnx-rumble-2-flash-int8-2026-12-04/test_wavs/en.wav
+
+To force a target language (for example Vietnamese with the int8 model), set
+the stream ``language`` option using the English language name as in
+``scripts/qwen3-asr/test_onnx.py``:
+
+.. code-block:: bash
+
+  python3 ./scripts/qwen3-asr/test_onnx.py \
+    --conv-frontend ./sherpa-onnx-rumble-2-flash-int8-2026-12-04/conv_frontend.onnx \
+    --encoder ./sherpa-onnx-rumble-2-flash-int8-2026-12-04/encoder.int8.onnx \
+    --decoder ./sherpa-onnx-rumble-2-flash-int8-2026-12-04/decoder.int8.onnx \
+    --tokenizer ./sherpa-onnx-rumble-2-flash-int8-2026-12-04/tokenizer \
+    --language Vietnamese \
+    --wav ./sherpa-onnx-rumble-2-flash-int8-2026-12-04/test_wavs/vi.wav
+
+Expected transcripts on the bundled test files:
+
+.. code-block:: text
+
+  en.wav: And so, my fellow Americans, ask not what your country can do for you. Ask what you can do for your country.
+  vi.wav: Đừng hỏi đất nước có thể làm gì cho bạn. Hãy hỏi bạn có thể làm gì cho đất nước.
+
+.. _sherpa-onnx-rumble-2-flash-2026-12-04:
+
+sherpa-onnx-rumble-2-flash-2026-12-04
+-------------------------------------
+
+This is the full-precision (``fp32``) export of
+`<https://huggingface.co/Reson8/Rumble-2-Flash>`_, supporting the same 45
+languages as :ref:`sherpa-onnx-rumble-2-flash-int8-2026-12-04`.
+
+Download
+^^^^^^^^
+
+Use the following commands to download the ``fp32`` model::
+
+  cd /path/to/sherpa-onnx
+
+  wget https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-rumble-2-flash-2026-12-04.tar.bz2
+  tar xvf sherpa-onnx-rumble-2-flash-2026-12-04.tar.bz2
+  rm sherpa-onnx-rumble-2-flash-2026-12-04.tar.bz2
+
+It is also available on Hugging Face at
+`<https://huggingface.co/csukuangfj/sherpa-onnx-rumble-2-flash-2026-12-04>`_.
+
+After extraction, the directory contains::
+
+  ls -lh sherpa-onnx-rumble-2-flash-2026-12-04
+
+  total 2.3G
+  -rw-r--r-- 1 user user  43M conv_frontend.onnx
+  -rw-r--r-- 1 user user 1.6G decoder.onnx
+  -rw-r--r-- 1 user user 670M encoder.onnx
+  -rw-r--r-- 1 user user  12K LICENSE
+  drwxr-xr-x 2 user user 4.0K test_wavs
+  drwxr-xr-x 2 user user 4.0K tokenizer
+
+Usage
+^^^^^
+
+.. code-block:: bash
+
+  ./build/bin/sherpa-onnx-offline \
+    --qwen3-asr-conv-frontend=./sherpa-onnx-rumble-2-flash-2026-12-04/conv_frontend.onnx \
+    --qwen3-asr-encoder=./sherpa-onnx-rumble-2-flash-2026-12-04/encoder.onnx \
+    --qwen3-asr-decoder=./sherpa-onnx-rumble-2-flash-2026-12-04/decoder.onnx \
+    --qwen3-asr-tokenizer=./sherpa-onnx-rumble-2-flash-2026-12-04/tokenizer \
+    --qwen3-asr-max-new-tokens=512 \
+    --num-threads=2 \
+    ./sherpa-onnx-rumble-2-flash-2026-12-04/test_wavs/en.wav \
+    ./sherpa-onnx-rumble-2-flash-2026-12-04/test_wavs/vi.wav
+
+Expected transcripts on the bundled test files:
+
+.. code-block:: text
+
+  en.wav: And so, my fellow Americans, ask not what your country can do for you. Ask what you can do for your country.
+  vi.wav: Đừng hỏi đất nước có thể làm gì cho bạn, hãy hỏi bạn có thể làm gì cho đất nước.
