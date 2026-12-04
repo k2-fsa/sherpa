@@ -33,6 +33,12 @@ The following table summarizes the information of all models in this page.
    - Dataset
    - Model filesize (MB)
    - Sample rate (Hz)
+ * - :ref:`vits-piper-vi_VN-vais1000-medium`
+   - Vietnamese
+   - 1
+   - `VAIS-1000 <https://ieee-dataport.org/documents/vais-1000-vietnamese-speech-synthesis-corpus>`__
+   - 61
+   - 22050
  * - :ref:`vits-melo-tts-zh_en`
    - Chinese + English
    - 1
@@ -105,6 +111,75 @@ The following table summarizes the information of all models in this page.
    - `lessac_blizzard2013`_
    - 61
    - 22050
+
+.. _vits-piper-vi_VN-vais1000-medium:
+
+vits-piper-vi_VN-vais1000-medium (Vietnamese, 1 speaker)
+--------------------------------------------------------
+
+This model is converted from `piper`_ (trained on the
+`VAIS-1000 <https://ieee-dataport.org/documents/vais-1000-vietnamese-speech-synthesis-corpus>`__
+dataset, 22050 Hz, 1 speaker).
+
+It can run without ``espeak-ng`` by pairing ``lexicon-vi.txt`` with the
+Vietnamese text normalization rule FST (``vietnamese_tn.fst``), which
+normalizes numbers, dates, currency, and percentages before lookup.
+The same ``lexicon-vi.txt`` and ``vietnamese_tn.fst`` also work with
+``vits-piper-vi_VN-25hours_single-low`` and
+``vits-piper-vi_VN-vivos-x_low``.
+
+Download the model, lexicon, and rule FST
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code-block:: bash
+
+   cd /path/to/sherpa-onnx
+
+   wget https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-vi_VN-vais1000-medium.tar.bz2
+   tar xvf vits-piper-vi_VN-vais1000-medium.tar.bz2
+   rm vits-piper-vi_VN-vais1000-medium.tar.bz2
+
+   wget https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/lexicon-vi.txt
+
+   wget https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vietnamese-tn.tar.bz2
+   tar xvf vietnamese-tn.tar.bz2
+   rm vietnamese-tn.tar.bz2
+
+Generate speech with executables compiled from C++
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code-block:: bash
+
+   cd /path/to/sherpa-onnx
+
+   ./build/bin/sherpa-onnx-offline-tts \
+     --vits-model=./vits-piper-vi_VN-vais1000-medium/vi_VN-vais1000-medium.onnx \
+     --vits-tokens=./vits-piper-vi_VN-vais1000-medium/tokens.txt \
+     --vits-lexicon=./lexicon-vi.txt \
+     --tts-rule-fsts=./vietnamese-tn/vietnamese_tn.fst \
+     --output-filename=./vi-lexicon.wav \
+     "Xin chào! Hôm nay là ngày 15/03/2026, giá vé là 50.000đ và giảm 20%."
+
+Generate speech with Python script
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code-block:: bash
+
+   cd /path/to/sherpa-onnx
+
+   python3 ./python-api-examples/offline-tts.py \
+     --vits-model=./vits-piper-vi_VN-vais1000-medium/vi_VN-vais1000-medium.onnx \
+     --vits-tokens=./vits-piper-vi_VN-vais1000-medium/tokens.txt \
+     --vits-lexicon=./lexicon-vi.txt \
+     --tts-rule-fsts=./vietnamese-tn/vietnamese_tn.fst \
+     --output-filename=./vi-lexicon-py.wav \
+     "Xin chào! Hôm nay là ngày 15/03/2026, giá vé là 50.000đ và giảm 20%."
+
+See also the API examples in `sherpa-onnx`_:
+
+- Python: `<https://github.com/k2-fsa/sherpa-onnx/blob/master/python-api-examples/test-offline-tts-piper-vi-lexicon.py>`_
+- C++: `<https://github.com/k2-fsa/sherpa-onnx/blob/master/cxx-api-examples/offline-tts-piper-vi-cxx-api.cc>`_
+- C: `<https://github.com/k2-fsa/sherpa-onnx/blob/master/c-api-examples/offline-tts-piper-vi-c-api.c>`_
 
 .. _vits-melo-tts-zh_en:
 
