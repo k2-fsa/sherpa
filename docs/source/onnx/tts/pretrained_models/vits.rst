@@ -152,7 +152,7 @@ Generate speech with executables compiled from C++
 
    cd /path/to/sherpa-onnx
 
-   sherpa-onnx-offline-tts \
+   ./build/bin/sherpa-onnx-offline-tts \
      --vits-model=./vits-piper-vi_VN-vais1000-medium/vi_VN-vais1000-medium.onnx \
      --vits-tokens=./vits-piper-vi_VN-vais1000-medium/tokens.txt \
      --vits-lexicon=./lexicon-vi.txt \
