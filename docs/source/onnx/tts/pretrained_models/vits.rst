@@ -133,6 +133,8 @@ Download the model, lexicon, and rule FST
 
 .. code-block:: bash
 
+   cd /path/to/sherpa-onnx
+
    wget https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-vi_VN-vais1000-medium.tar.bz2
    tar xvf vits-piper-vi_VN-vais1000-medium.tar.bz2
    rm vits-piper-vi_VN-vais1000-medium.tar.bz2
@@ -148,6 +150,8 @@ Generate speech with executables compiled from C++
 
 .. code-block:: bash
 
+   cd /path/to/sherpa-onnx
+
    sherpa-onnx-offline-tts \
      --vits-model=./vits-piper-vi_VN-vais1000-medium/vi_VN-vais1000-medium.onnx \
      --vits-tokens=./vits-piper-vi_VN-vais1000-medium/tokens.txt \
@@ -160,6 +164,8 @@ Generate speech with Python script
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. code-block:: bash
+
+   cd /path/to/sherpa-onnx
 
    python3 ./python-api-examples/offline-tts.py \
      --vits-model=./vits-piper-vi_VN-vais1000-medium/vi_VN-vais1000-medium.onnx \
