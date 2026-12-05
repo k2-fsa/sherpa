@@ -1,0 +1,19 @@
+/path/to/sherpa-onnx/sherpa-onnx/csrc/parse-options.cc:Read:379 ./build/bin/sherpa-onnx-offline --zipformer-ctc-model=./sherpa-onnx-zipa-small-crctc-multi-lang-int8-2026-02-12/model.int8.onnx --tokens=./sherpa-onnx-zipa-small-crctc-multi-lang-int8-2026-02-12/tokens.txt ./sherpa-onnx-zipa-small-crctc-multi-lang-int8-2026-02-12/test_wavs/de.wav 
+
+OfflineRecognizerConfig(feat_config=FeatureExtractorConfig(sampling_rate=16000, feature_dim=80, low_freq=20, high_freq=-400, dither=0, normalize_samples=True, snip_edges=False), model_config=OfflineModelConfig(transducer=OfflineTransducerModelConfig(encoder_filename="", decoder_filename="", joiner_filename=""), paraformer=OfflineParaformerModelConfig(model=""), nemo_ctc=OfflineNemoEncDecCtcModelConfig(model=""), whisper=OfflineWhisperModelConfig(encoder="", decoder="", language="", task="transcribe", tail_paddings=-1, enable_token_timestamps=False, enable_segment_timestamps=False, ), fire_red_asr=OfflineFireRedAsrModelConfig(encoder="", decoder=""), tdnn=OfflineTdnnModelConfig(model=""), zipformer_ctc=OfflineZipformerCtcModelConfig(model="./sherpa-onnx-zipa-small-crctc-multi-lang-int8-2026-02-12/model.int8.onnx"), wenet_ctc=OfflineWenetCtcModelConfig(model=""), sense_voice=OfflineSenseVoiceModelConfig(model="", language="auto", use_itn=False), moonshine=OfflineMoonshineModelConfig(preprocessor="", encoder="", uncached_decoder="", cached_decoder="", merged_decoder="", decoder="", ), dolphin=OfflineDolphinModelConfig(model=""), canary=OfflineCanaryModelConfig(encoder="", decoder="", src_lang="", tgt_lang="", use_pnc=True), cohere_transcribe=OfflineCohereTranscribeModelConfig(encoder="", decoder="", language="", use_punct=True, use_itn=True), omnilingual=OfflineOmnilingualAsrCtcModelConfig(model=""), funasr_nano=OfflineFunASRNanoModelConfig(encoder_adaptor="", llm="", embedding="", tokenizer="", system_prompt="You are a helpful assistant.", user_prompt="语音转写：", max_new_tokens=512, temperature=1e-06, top_p=0.8, seed=42, language="", itn=True, hotwords=""), medasr=OfflineMedAsrCtcModelConfig(model=""), fire_red_asr_ctc=OfflineFireRedAsrCtcModelConfig(model=""), qwen3_asr=OfflineQwen3ASRModelConfig(conv_frontend="", encoder="", decoder="", tokenizer="", hotwords="", max_total_len=512, max_new_tokens=128, temperature=1e-06, top_p=0.8, seed=42), w2v_bert_ctc=OfflineW2vBertCtcModelConfig(model=""), telespeech_ctc="", tokens="./sherpa-onnx-zipa-small-crctc-multi-lang-int8-2026-02-12/tokens.txt", num_threads=2, debug=False, provider="cpu", model_type="", modeling_unit="cjkchar", bpe_vocab=""), lm_config=OfflineLMConfig(model="", scale=0.5, lodr_scale=0.01, lodr_fst="", lodr_backoff_id=-1), ctc_fst_decoder_config=OfflineCtcFstDecoderConfig(graph="", max_active=3000), decoding_method="greedy_search", max_active_paths=4, hotwords_file="", hotwords_score=1.5, blank_penalty=0, rule_fsts="", rule_fars="", hr=HomophoneReplacerConfig(lexicon="", rule_fsts=""))
+Creating recognizer ...
+recognizer created in 0.478 s
+Started
+/path/to/sherpa-onnx/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 22050
+   output_sample_rate: 16000
+
+Done!
+
+./sherpa-onnx-zipa-small-crctc-multi-lang-int8-2026-02-12/test_wavs/de.wav
+----
+num threads: 2
+decoding method: greedy_search
+Elapsed seconds: 0.037 s
+Real time factor (RTF): 0.037 / 2.752 = 0.013
+{"lang": "", "lang_probs": [], "emotion": "", "event": "", "text": "aləshaːtaɪnɛndənuːɐdiːvʊʀsthɑːttsvaɪ", "timestamps": [0.00, 0.06, 0.12, 0.16, 0.28, 0.32, 0.40, 0.44, 0.48, 0.60, 0.64, 0.68, 0.82, 0.90, 0.98, 1.04, 1.30, 1.36, 1.40, 1.44, 1.50, 1.56, 1.60, 1.68, 1.76, 1.80, 1.88, 1.92, 1.96, 2.02, 2.04, 2.10, 2.18, 2.24, 2.30, 2.36, 2.48], "durations": [], "tokens":[" ", "a", "l", "ə", "s", "h", "a", "ː", "t", "a", "ɪ", "n", "ɛ", "n", "d", "ə", "n", "u", "ː", "ɐ", "d", "i", "ː", "v", "ʊ", "ʀ", "s", "t", "h", "ɑ", "ː", "t", "t", "s", "v", "a", "ɪ"], "ys_log_probs": [], "words": []}
