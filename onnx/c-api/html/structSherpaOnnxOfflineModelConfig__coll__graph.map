@@ -1,0 +1,41 @@
+<map id="SherpaOnnxOfflineModelConfig" name="SherpaOnnxOfflineModelConfig">
+<area shape="rect" id="Node000001" title="Model configuration shared by offline ASR recognizers." alt="" coords="433,656,657,684"/>
+<area shape="rect" id="Node000002" href="$structSherpaOnnxOfflineTransducerModelConfig.html" title="Configuration for a non&#45;streaming transducer model." alt="" coords="26,23,240,68"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="254,27,296,28,337,36,376,50,410,73,427,92,443,119,470,188,492,272,510,364,534,541,545,656,540,655,529,542,505,365,487,273,465,189,438,121,423,96,407,77,374,55,336,41,296,34,257,31"/>
+<area shape="rect" id="Node000003" href="$structSherpaOnnxOfflineParaformerModelConfig.html" title="Configuration for a non&#45;streaming Paraformer model." alt="" coords="25,93,241,137"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="255,97,297,99,338,106,376,120,410,142,426,159,440,182,465,242,487,316,505,397,532,552,545,656,539,655,526,553,500,398,482,317,460,244,435,185,421,162,407,146,374,125,336,111,296,104,258,101"/>
+<area shape="rect" id="Node000004" href="$structSherpaOnnxOfflineNemoEncDecCtcModelConfig.html" title="Configuration for a non&#45;streaming NeMo CTC model." alt="" coords="30,162,236,207"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="250,169,293,171,335,178,375,193,410,216,437,249,460,301,482,363,500,432,529,565,544,656,539,655,523,566,495,433,476,365,455,302,432,252,407,220,372,198,333,184,292,176,253,173"/>
+<area shape="rect" id="Node000005" href="$structSherpaOnnxOfflineWhisperModelConfig.html" title="Configuration for a non&#45;streaming Whisper model." alt="" coords="35,231,231,276"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="245,243,289,246,332,255,373,270,410,293,450,334,481,383,505,436,522,490,541,588,546,656,541,655,535,589,517,491,500,438,477,385,446,338,407,297,371,274,331,260,288,251,248,247"/>
+<area shape="rect" id="Node000006" href="$structSherpaOnnxOfflineTdnnModelConfig.html" title="Configuration for a TDNN model." alt="" coords="25,301,241,345"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="255,318,296,323,337,333,375,349,410,370,444,402,471,440,494,481,511,523,534,601,544,656,539,655,529,602,506,525,489,483,467,443,440,406,407,375,373,353,335,338,295,329,258,323"/>
+<area shape="rect" id="Node000007" href="$structSherpaOnnxOfflineSenseVoiceModelConfig.html" title="Configuration for a SenseVoice model." alt="" coords="24,370,242,415"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="256,395,336,412,375,427,410,448,438,471,462,497,500,557,527,613,542,656,537,655,522,615,496,559,457,501,434,474,407,452,372,432,335,417,258,399"/>
+<area shape="rect" id="Node000008" href="$structSherpaOnnxOfflineMoonshineModelConfig.html" title="Configuration for a Moonshine model." alt="" coords="26,439,240,484"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="254,471,334,490,373,504,410,522,452,553,489,590,537,655,532,656,485,593,449,557,407,527,371,509,333,495,256,476"/>
+<area shape="rect" id="Node000009" href="$structSherpaOnnxOfflineFireRedAsrModelConfig.html" title="Configuration for a FireRedAsr encoder/decoder model." alt="" coords="37,509,229,553"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="243,544,327,561,410,587,475,620,527,655,521,656,472,625,408,592,325,566,245,549"/>
+<area shape="rect" id="Node000010" href="$structSherpaOnnxOfflineDolphinModelConfig.html" title="Configuration for a Dolphin model." alt="" coords="36,578,230,623"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="244,611,409,636,488,654,483,657,408,642,246,616"/>
+<area shape="rect" id="Node000011" href="$structSherpaOnnxOfflineZipformerCtcModelConfig.html" title="Configuration for an offline Zipformer CTC model." alt="" coords="29,647,237,692"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="252,667,434,668,430,672,254,672"/>
+<area shape="rect" id="Node000012" href="$structSherpaOnnxOfflineCanaryModelConfig.html" title="Configuration for a Canary model." alt="" coords="18,717,248,761"/>
+<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="262,721,408,697,486,683,482,686,409,703,264,725"/>
+<area shape="rect" id="Node000013" href="$structSherpaOnnxOfflineWenetCtcModelConfig.html" title="Configuration for an offline WeNet CTC model." alt="" coords="30,786,236,831"/>
+<area shape="poly" id="edge12_Node000001_Node000013" title=" " alt="" coords="250,790,329,772,408,747,472,715,526,682,522,686,475,719,410,752,331,777,253,794"/>
+<area shape="rect" id="Node000014" href="$structSherpaOnnxOfflineOmnilingualAsrCtcModelConfig.html" title="Configuration for an omnilingual offline CTC model." alt="" coords="22,855,244,900"/>
+<area shape="poly" id="edge13_Node000001_Node000014" title=" " alt="" coords="258,863,335,844,372,830,407,812,449,782,484,746,533,686,536,682,489,749,452,786,410,817,374,835,336,849,261,867"/>
+<area shape="rect" id="Node000015" href="$structSherpaOnnxOfflineMedAsrCtcModelConfig.html" title="Configuration for a MedASR CTC model." alt="" coords="26,925,240,969"/>
+<area shape="poly" id="edge14_Node000001_Node000015" title=" " alt="" coords="254,940,333,923,372,908,407,887,434,865,457,838,496,780,522,724,538,686,541,681,527,726,500,782,462,842,438,869,410,892,374,912,335,928,256,945"/>
+<area shape="rect" id="Node000016" href="$structSherpaOnnxOfflineFunASRNanoModelConfig.html" title="Configuration for an offline FunASR Nano model." alt="" coords="20,994,246,1039"/>
+<area shape="poly" id="edge15_Node000001_Node000016" title=" " alt="" coords="260,1016,299,1010,337,1000,374,985,407,965,440,933,467,896,489,856,506,815,529,737,540,686,543,682,534,739,511,816,494,858,471,899,444,937,410,969,376,990,339,1005,300,1015,262,1020"/>
+<area shape="rect" id="Node000017" href="$structSherpaOnnxOfflineFireRedAsrCtcModelConfig.html" title="Configuration for a FireRedAsr CTC model." alt="" coords="37,1063,229,1108"/>
+<area shape="poly" id="edge16_Node000001_Node000017" title=" " alt="" coords="243,1092,286,1088,329,1080,370,1065,407,1042,446,1002,477,954,500,902,517,848,535,750,542,687,544,682,541,751,522,850,505,904,481,956,450,1005,410,1046,373,1070,331,1085,287,1093,245,1097"/>
+<area shape="rect" id="Node000018" href="$structSherpaOnnxOfflineQwen3ASRModelConfig.html" title="Configuration for an offline Qwen3&#45;ASR model." alt="" coords="6,1133,260,1177"/>
+<area shape="poly" id="edge17_Node000001_Node000018" title=" " alt="" coords="275,1165,311,1160,345,1152,378,1139,407,1119,432,1087,455,1037,476,974,495,906,523,773,540,686,543,682,529,774,500,907,481,976,460,1039,437,1090,410,1123,380,1143,347,1157,312,1166,276,1170"/>
+<area shape="rect" id="Node000019" href="$structSherpaOnnxOfflineCohereTranscribeModelConfig.html" title="Configuration for a Cohere Transcribe model." alt="" coords="5,1202,261,1247"/>
+<area shape="poly" id="edge18_Node000001_Node000019" title=" " alt="" coords="276,1239,311,1235,346,1228,378,1215,407,1195,421,1179,435,1157,461,1097,482,1023,500,942,527,786,541,686,543,681,532,787,506,943,487,1025,466,1099,440,1159,426,1182,410,1199,381,1219,347,1233,312,1241,277,1244"/>
+<area shape="rect" id="Node000020" href="$structSherpaOnnxOfflineW2vBertCtcModelConfig.html" title="Configuration for a w2v&#45;BERT 2.0 CTC model." alt="" coords="33,1271,233,1316"/>
+<area shape="poly" id="edge19_Node000001_Node000020" title=" " alt="" coords="248,1310,290,1310,332,1304,372,1291,407,1269,423,1250,438,1225,465,1156,488,1071,506,978,529,799,541,686,544,682,535,800,511,979,493,1072,470,1157,443,1227,428,1253,410,1273,374,1296,333,1310,290,1316,248,1316"/>
+</map>
