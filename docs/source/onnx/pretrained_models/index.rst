@@ -53,3 +53,4 @@ available pre-trained models for speech recognition.
    small-online-models
    ../sense-voice/index.rst
    ../x-asr/index.rst
+   ../zipa/index.rst
