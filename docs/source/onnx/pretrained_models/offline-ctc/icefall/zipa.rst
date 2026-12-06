@@ -125,8 +125,10 @@ You should see the following output:
 
 .. literalinclude:: ./code-zipa/2026-02-12-int8-en.txt
 
-Each item of ``tokens`` is one phone, and ``timestamps`` gives the time at which
-it starts, in seconds.
+``tokens`` lists the model's output tokens, and ``timestamps`` gives the time at
+which each token starts, in seconds. Most tokens are one phone, but not all: a
+space is a token of its own, and a long vowel comes out as two tokens, the vowel
+and the length mark ``ː``.
 
 Chinese
 ^^^^^^^
