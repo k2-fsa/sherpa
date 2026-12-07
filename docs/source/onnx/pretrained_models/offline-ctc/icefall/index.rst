@@ -8,3 +8,4 @@ This page lists all offline CTC models from `icefall`_.
    :maxdepth: 5
 
    zipformer
+   zipa
