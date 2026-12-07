@@ -30,7 +30,8 @@ Offline speech enhancement
 The following example uses ``OfflineSpeechDenoiserVoxLockModelConfig`` and
 ``OfflineSpeechDenoiser``. Set ``voice_sample`` to a wave file with at least
 3 seconds of the target speaker's voice, or omit it to let VoxLock enroll from
-the loudest 3 seconds in the first 15 seconds of the input (see
+the loudest 3 seconds in the first 15 seconds of the input (inputs shorter than
+3 seconds after resampling are returned unchanged; see
 :ref:`voxlock-voice-sample`):
 
 .. code-block:: python
@@ -81,14 +82,14 @@ the loudest 3 seconds in the first 15 seconds of the input (see
        f"{denoised.sample_rate} Hz"
    )
 
-You can also run the upstream offline examples directly:
+You can also run the upstream offline examples directly from the directory
+where ``sherpa-onnx-voxlock-int8`` was extracted:
 
 .. code-block:: bash
 
    git clone https://github.com/k2-fsa/sherpa-onnx
-   cd sherpa-onnx
-   python3 ./python-api-examples/offline-speech-enhancement-voxlock.py
-   python3 ./python-api-examples/offline-speech-enhancement-voxlock-with-voice-sample.py
+   python3 ./sherpa-onnx/python-api-examples/offline-speech-enhancement-voxlock.py
+   python3 ./sherpa-onnx/python-api-examples/offline-speech-enhancement-voxlock-with-voice-sample.py
 
 The example scripts are available at
 
@@ -103,6 +104,21 @@ feeds one model frame shift at a time and calls ``flush()`` at the end of the
 stream to retrieve the remaining tail samples and reset the denoiser state:
 
 .. code-block:: python
+
+   import numpy as np
+   import sherpa_onnx
+   import soundfile as sf
+
+
+   def load_audio(filename: str):
+       samples, sample_rate = sf.read(
+           filename,
+           always_2d=True,
+           dtype="float32",
+       )
+       samples = np.ascontiguousarray(samples[:, 0])
+       return samples, sample_rate
+
 
    config = sherpa_onnx.OnlineSpeechDenoiserConfig(
        model=sherpa_onnx.OfflineSpeechDenoiserModelConfig(
@@ -141,15 +157,21 @@ stream to retrieve the remaining tail samples and reset the denoiser state:
 
 The streaming denoiser resamples input to 16 kHz when necessary. Keep the input
 sample rate constant until ``flush()`` or ``reset()``. When ``voice_sample`` is
-omitted, audio passes through unchanged until 3 seconds of speech have been
-heard, after which that speaker is isolated.
+omitted, audio passes through unchanged while VoxLock accumulates 10 ms frames
+at least 10 dB above its estimated noise floor until 3 seconds (300 frames) are
+collected; if too few frames meet that threshold, audio stays unisolated. The
+``run()`` call that completes enrollment returns its input unchanged, and
+isolation begins on the following call.
 
-You can also run the upstream streaming examples directly:
+You can also run the upstream streaming examples directly from the directory
+where ``sherpa-onnx-voxlock-int8`` was extracted (clone ``sherpa-onnx`` first
+if you have not already):
 
 .. code-block:: bash
 
-   python3 ./python-api-examples/online-speech-enhancement-voxlock.py
-   python3 ./python-api-examples/online-speech-enhancement-voxlock-with-voice-sample.py
+   git clone https://github.com/k2-fsa/sherpa-onnx
+   python3 ./sherpa-onnx/python-api-examples/online-speech-enhancement-voxlock.py
+   python3 ./sherpa-onnx/python-api-examples/online-speech-enhancement-voxlock-with-voice-sample.py
 
 The streaming example sources are available at
 

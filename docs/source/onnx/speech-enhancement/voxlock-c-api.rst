@@ -100,19 +100,25 @@ The core offline configuration is shown below:
        return -1;
      }
 
-     SherpaOnnxWriteWave(
+     int32_t ok = SherpaOnnxWriteWave(
          denoised->samples, denoised->n, denoised->sample_rate,
          "./voxlock-enhanced-with-voice-sample-16k.wav");
 
      SherpaOnnxDestroyDenoisedAudio(denoised);
      SherpaOnnxFreeWave(wave);
      SherpaOnnxDestroyOfflineSpeechDenoiser(sd);
+     if (!ok) {
+       fprintf(stderr, "Failed to write output wave\n");
+       return -1;
+     }
      return 0;
    }
 
 Leave ``config.model.voxlock.voice_sample`` as ``NULL`` (zero-initialized) to
 enroll automatically from the loudest 3 seconds within the first 15 seconds of
-the input audio, or call
+the input audio (inputs shorter than 3 seconds after resampling cannot provide
+an enrollment sample and are returned unchanged, so other speakers remain
+audible), or call
 ``SherpaOnnxOfflineSpeechDenoiserSetVoiceSample(sd, samples, n, sample_rate)``
 to enroll from in-memory mono float32 PCM samples normalized to ``[-1, 1]``
 (returns ``0`` on success and ``-1`` on error). See :ref:`voxlock-voice-sample`
@@ -247,7 +253,7 @@ streaming output to ``voxlock-enhanced-online-with-voice-sample-16k.wav``:
        SherpaOnnxDestroyDenoisedAudio(tail);
      }
 
-     SherpaOnnxWriteWave(
+     int32_t ok = SherpaOnnxWriteWave(
          enhanced, num_enhanced,
          SherpaOnnxOnlineSpeechDenoiserGetSampleRate(sd),
          "./voxlock-enhanced-online-with-voice-sample-16k.wav");
@@ -255,6 +261,10 @@ streaming output to ``voxlock-enhanced-online-with-voice-sample-16k.wav``:
      free(enhanced);
      SherpaOnnxFreeWave(wave);
      SherpaOnnxDestroyOnlineSpeechDenoiser(sd);
+     if (!ok) {
+       fprintf(stderr, "Failed to write output wave\n");
+       return -1;
+     }
      return 0;
    }
 
@@ -268,7 +278,8 @@ The streaming example sources are available at
    ``SherpaOnnxOnlineSpeechDenoiserRun()`` can return ``NULL`` or zero samples
    until enough input audio has been buffered. Call
    ``SherpaOnnxOnlineSpeechDenoiserFlush()`` at the end of the stream to
-   retrieve the final tail samples and reset the denoiser state. Calling
-   ``SherpaOnnxOnlineSpeechDenoiserSetVoiceSample()`` on an active online
-   denoiser resets the stream state upon success so subsequent audio uses the
-   new voice sample.
+   retrieve the final tail samples and reset the denoiser state. A successful
+   call to ``SherpaOnnxOnlineSpeechDenoiserSetVoiceSample()`` clears the
+   existing stream state without returning buffered tail samples, so call
+   ``SherpaOnnxOnlineSpeechDenoiserFlush()`` and consume any remaining output
+   before switching to a new voice sample.

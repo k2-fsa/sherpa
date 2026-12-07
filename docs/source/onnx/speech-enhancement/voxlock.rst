@@ -105,13 +105,20 @@ optional:
   - **With a voice sample**: pass a wave file containing at least 3 seconds of
     the target speaker's voice. From a longer file, VoxLock selects the loudest
     3 seconds within the first 30 seconds and isolates that speaker from the
-    first output sample. A file that is shorter than 3 seconds or cannot be read
-    is ignored as if empty.
+    first output sample (streams of at most 256 samples at 16 kHz are too short
+    for reflect padding and are returned unchanged on flush). A file that is
+    shorter than 3 seconds or cannot be read is ignored as if empty.
   - **Without a voice sample (offline)**: VoxLock selects the loudest 3 seconds
-    within the first 15 seconds of the input audio as the target speaker.
+    within the first 15 seconds of the input audio as the target speaker. If
+    the resampled input is shorter than 3 seconds, no voice sample can be
+    extracted and the input is returned unchanged (other speakers remain
+    audible); provide a separate ``voice_sample`` for short recordings.
   - **Without a voice sample (online)**: VoxLock passes audio through unchanged
-    until it has heard 3 seconds of speech, enrolls on that speech, and isolates
-    that speaker from then on.
+    while accumulating 10 ms frames whose energy is at least 10 dB above its
+    estimated noise floor until 3 seconds (300 frames) are collected. If too
+    few frames meet that threshold, audio continues passing through unchanged.
+    The ``Run`` call that completes enrollment still returns its full input
+    unchanged, and isolation begins on the following call.
 
 The C and C++ APIs also support enrolling or updating the target speaker from
 in-memory mono float32 PCM samples via
@@ -120,8 +127,9 @@ in-memory mono float32 PCM samples via
 ``OfflineSpeechDenoiser::SetVoiceSample()`` /
 ``OnlineSpeechDenoiser::SetVoiceSample()`` in C++). If the resampled clip is
 shorter than 3 seconds, the call fails and leaves any previous voice sample
-unchanged; in online mode, a successful call resets the stream state so
-subsequent chunks isolate the new speaker.
+unchanged. In online mode, a successful call clears the previous stream state
+without returning buffered tail samples, so call ``Flush()`` and consume any
+remaining output before setting a new voice sample.
 
 Configuration fields
 --------------------
@@ -138,11 +146,11 @@ under the VoxLock model configuration are:
      - Enroll model
      - Chunk model
      - Voice sample
-   * - C, C++, Python, Rust
+   * - C, C++, Python, Rust, Swift (C struct fields)
      - ``enroll_model``
      - ``chunk_model``
      - ``voice_sample``
-   * - Dart / Flutter, JavaScript / WebAssembly / HarmonyOS, Kotlin, Swift
+   * - Dart / Flutter, JavaScript / WebAssembly / HarmonyOS, Kotlin, Swift (helper parameters)
      - ``enrollModel``
      - ``chunkModel``
      - ``voiceSample``
