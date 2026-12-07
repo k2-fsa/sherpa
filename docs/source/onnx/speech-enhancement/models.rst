@@ -7,7 +7,8 @@ at `<https://github.com/k2-fsa/sherpa-onnx/releases/tag/speech-enhancement-model
 .. note::
 
    This page documents the GTCRN model. For DPDFNet, see
-   :doc:`./dpdfnet`.
+   :doc:`./dpdfnet`. For VoxLock target-speaker voice isolation, see
+   :doc:`./voxlock`.
 
 gtcrn_simple
 ------------
