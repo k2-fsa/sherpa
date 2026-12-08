@@ -1,0 +1,10 @@
+sherpa-onnx/csrc/parse-options.cc:Read:379 /path/to/sherpa-onnx/build/bin/sherpa-onnx-offline-diacritization --catt-encoder=./catt_eo_model_onnx/encoder.onnx --catt-decoder=./catt_eo_model_onnx/decoder.onnx 'اللغة العربية من أقدم اللغات السامية'
+
+OfflineDiacritizationConfig(model=OfflineDiacritizationModelConfig(catt_encoder="./catt_eo_model_onnx/encoder.onnx", catt_decoder="./catt_eo_model_onnx/decoder.onnx", num_threads=1, debug=False, provider="cpu"))
+Creating OfflineDiacritization...
+Started
+Done
+Num threads: 1
+Elapsed milliseconds: 14
+Input text: اللغة العربية من أقدم اللغات السامية
+Output text: اللُّغَةُ الْعَرَبِيَّةُ مِنْ أقْدَمِ اللُّغَاتِ السَّامِيَةِ
