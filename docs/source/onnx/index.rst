@@ -47,6 +47,7 @@ Also, we show how to use it for speech recognition with pre-trained models.
    ./hotwords/index
    ./kws/index
    ./punctuation/index
+   ./diacritization/index
    ./audio-tagging/index
    ./spoken-language-identification/index
    ./vad/index
