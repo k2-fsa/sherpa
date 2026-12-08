@@ -116,10 +116,14 @@ Options and behavior
     ``"debug"`` (``"0"`` / ``"1"``), can be overridden per utterance via
     ``stream.set_option(key, value)`` before ``aligner.compute(stream, text)``.
   - **Result structure**: ``result.tiers[0]`` is the ``"phones"`` tier and
-    ``result.tiers[1]`` is the ``"words"`` tier. Intervals tile the full
-    utterance duration; silence gaps in the ``"words"`` tier have an empty
-    ``text`` string. Both ``result.textgrid`` and ``result.to_textgrid()``
-    return the Praat TextGrid (long format).
+    ``result.tiers[1]`` is the ``"words"`` tier. Intervals tile
+    ``[0, result.duration]``; silence gaps in the ``"words"`` tier have an
+    empty ``text`` string. ``result.duration`` is derived from whole aligned
+    feature frames (multiples of the model's ``frame_shift``, typically 10 ms),
+    so it may differ slightly from the exact sample-level audio duration (for
+    example, 1.005 s of audio with a 10 ms frame shift ends on a whole-frame
+    boundary). Both ``result.textgrid`` and ``result.to_textgrid()`` return the
+    Praat TextGrid (long format).
   - **Error and empty-result behavior**: ``compute()`` returns an empty result
     (``result.tiers == []``) when the stream is empty, the text is empty or has
     no tokens after normalization, all tokens are out-of-vocabulary, or word

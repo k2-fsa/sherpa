@@ -89,8 +89,13 @@ Unused files from upstream MFA bundles (``final.mdl``, ``phone_lm.fst``,
 
    key [probability columns ...] phone1 phone2 ...
 
-  - Optional numeric probability columns between the key and the phones (as in
-    MFA ``.dict`` files) are ignored.
+  - Optional numeric probability columns (as in MFA ``.dict`` files) are
+    skipped by the lexicon parser. Because ``FaLexicon::LoadFromString`` drops
+    every token that parses as a floating-point number anywhere on the line
+    (including the leading key), purely numeric keys such as ``2026`` cannot be
+    defined in ``lexicon.txt`` and numeric transcript tokens are treated as
+    out-of-vocabulary (returning an empty result if every token is OOV). Spell
+    out numbers in transcripts and custom lexicons.
   - Multiple lines with the same key are all kept as parallel paths in the
     lexicon FST so the acoustic model selects the best pronunciation (for
     example, Chinese polyphones).

@@ -83,8 +83,14 @@ and ``SherpaOnnxForcedAlignerCompute()``:
          fprintf(stderr, "Failed to open en.TextGrid for writing\n");
          rc = -1;
        } else {
-         fputs(result->textgrid, fp);
-         fclose(fp);
+         if (fputs(result->textgrid, fp) == EOF) {
+           fprintf(stderr, "Failed to write en.TextGrid\n");
+           rc = -1;
+         }
+         if (fclose(fp) != 0) {
+           fprintf(stderr, "Failed to close en.TextGrid\n");
+           rc = -1;
+         }
        }
      }
 
