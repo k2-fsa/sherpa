@@ -79,6 +79,10 @@ build):
      ./sherpa-onnx-w2v-bert-ctc-gl-int8-2026-11-20/test_wavs/2.wav \
      ./sherpa-onnx-w2v-bert-ctc-gl-int8-2026-11-20/test_wavs/3.wav
 
+You should see output similar to the following:
+
+.. literalinclude:: ./code/2026-11-20-gl-int8.txt
+
 Python API
 ----------
 
@@ -205,8 +209,8 @@ Exporting custom checkpoints
 ----------------------------
 
 To export any Hugging Face or local ``Wav2Vec2BertForCTC`` model (use Python
-3.11 or later, such as Python 3.11 or 3.12, because ``onnxruntime==1.31.1``
-requires Python >= 3.11):
+3.11 or 3.12, matching the pinned ``torch==2.6.*`` and ``onnxruntime==1.31.1``
+wheels):
 
 .. code-block:: bash
 
