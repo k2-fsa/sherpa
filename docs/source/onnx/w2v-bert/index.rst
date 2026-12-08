@@ -43,8 +43,14 @@ pairs of consecutive frames into 160-dimensional rows matching
   - **Short inputs**: audio shorter than 35 ms produces zero stacked feature
     rows. When every stream in a batch has zero stacked rows (including a
     single short stream), inference is skipped and each stream receives an
-    empty recognition result. When a short stream is batched with longer
-    streams, it is zero-padded and masked during batch inference.
+    empty recognition result (for audio shorter than one 25 ms frame in
+    assertion-enabled builds, use a build containing
+    `sherpa-onnx PR #4297 <https://github.com/k2-fsa/sherpa-onnx/pull/4297>`_
+    / commit `b648215 <https://github.com/k2-fsa/sherpa-onnx/commit/b6482150a1e91f5ffa589224183188abfe9baeb5>`_
+    or later). When a short stream is batched with longer streams,
+    ``PadSequence`` pads it with ``-23.025850929940457`` and the model masks
+    padded positions using sequence lengths (with ``model.int8.onnx``, dynamic
+    activation quantization still sees the padded batch).
   - **Decoding**: ``greedy_search`` is supported (and optional CTC FST
     decoding when ``ctc_fst_decoder_config.graph`` is configured).
 
@@ -198,7 +204,9 @@ See :ref:`sherpa-onnx-c-api` for building the C API library. Set
 Exporting custom checkpoints
 ----------------------------
 
-To export any Hugging Face or local ``Wav2Vec2BertForCTC`` model:
+To export any Hugging Face or local ``Wav2Vec2BertForCTC`` model (use Python
+3.11 or later, such as Python 3.11 or 3.12, because ``onnxruntime==1.31.1``
+requires Python >= 3.11):
 
 .. code-block:: bash
 
