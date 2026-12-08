@@ -28,20 +28,25 @@ Model format and behavior
 `sherpa-onnx`_ preprocesses input text with ``TashkeelTokenizer`` before
 running the CATT encoder and decoder:
 
-  - **Text normalization**: strips tatweel (``U+0640``) and dagger alef
-    (``U+0670``), maps alef wasla (``U+0671``) to plain alef (``U+0627``), and
-    decomposes only the four isolated lam-alef presentation ligatures
-    (``U+FEF5``, ``U+FEF7``, ``U+FEF9``, ``U+FEFB``) into lam (``U+0644``) plus
-    the corresponding alef variant (``U+0622``, ``U+0623``, ``U+0625``,
-    ``U+0627``). Other characters are retained only if they are ASCII space
-    (``U+0020``) or fall within ``U+0621``-``U+063A`` or ``U+0641``-``U+0652``
-    (standard Arabic letters and tashkeel marks). All other characters,
-    including non-isolated lam-alef forms (such as final lam-alef ``U+FEFC``),
-    extended Arabic letters outside those ranges (such as ``U+06A4``), digits,
-    Latin letters, and punctuation, are replaced with an ASCII space;
-    consecutive spaces collapse to one and leading and trailing spaces are
-    trimmed. As a result, unsupported characters are omitted before inference,
-    and one appearing inside a word splits that word.
+  - **Text normalization**: ``CleanText`` first strips tatweel (``U+0640``),
+    maps alef wasla (``U+0671``) to plain alef (``U+0627``), and decomposes
+    only the four isolated lam-alef presentation ligatures (``U+FEF5``,
+    ``U+FEF7``, ``U+FEF9``, ``U+FEFB``) into lam (``U+0644``) plus the
+    corresponding alef variant (``U+0622``, ``U+0623``, ``U+0625``,
+    ``U+0627``). Other characters are retained by ``CleanText`` only if they
+    are ASCII space (``U+0020``), fall within ``U+0621``-``U+063A`` or
+    ``U+0641``-``U+0652`` (standard Arabic letters and tashkeel marks), or are
+    dagger alef (``U+0670``). All other characters, including non-isolated
+    lam-alef forms (such as final lam-alef ``U+FEFC``), extended Arabic letters
+    outside those ranges (such as ``U+06A4``), digits, Latin letters, and
+    punctuation, are replaced with an ASCII space; ``CleanText`` then collapses
+    consecutive spaces to one and trims leading and trailing spaces. Next,
+    ``Encode`` strips dagger alef (``U+0670``) and ``SplitTashkeelFromText``
+    strips tashkeel marks (``U+064B``-``U+0652``) without re-collapsing spaces,
+    so a standalone dagger alef or tashkeel mark surrounded by spaces (for
+    example ``ب ٰ ب``) can leave consecutive or edge space tokens in the model
+    input. Unsupported characters are omitted before inference, and one
+    appearing inside a word splits that word.
   - **Existing diacritics**: any existing tashkeel marks
     (``U+064B``-``U+0652``) in the input are stripped during tokenization and
     predicted fresh by the model; space positions are always assigned
