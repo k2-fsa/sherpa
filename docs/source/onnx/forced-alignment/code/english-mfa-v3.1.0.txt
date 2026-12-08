@@ -1,0 +1,12 @@
+sherpa-onnx/csrc/parse-options.cc:Read:379 /path/to/sherpa-onnx/build/bin/sherpa-onnx-fa --model-dir=./english-mfa-v3.1.0 --lexicon=./english-mfa-v3.1.0/lexicon.txt --wav=./english-mfa-v3.1.0/en.wav '--text=ask not what your country can do for you, ask what you can do for your country.' --out=en.TextGrid
+
+ForcedAlignerConfig(model_dir="./english-mfa-v3.1.0", lexicon="./english-mfa-v3.1.0/lexicon.txt", debug=False, ForcedAlignmentOptions(beam=10, retry_beam=40, transition_scale=1, self_loop_scale=0.1, acoustic_scale=0.1))
+sherpa-onnx/csrc/fa-feature-extractor.cc:AcceptWaveform:42 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+TextGrid written to 'en.TextGrid'
+Init is done in 0.386 s
+Elapsed seconds: 0.021 s
+Real time factor (RTF): 0.021 / 3.845 = 0.006
+phones: 55, words: 21

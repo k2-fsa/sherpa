@@ -30,11 +30,14 @@ Given a wave and its transcript, the result contains a phone tier and a word
 tier with the time interval of each phone/word; it can also be written as a
 `Praat <https://www.fon.hum.uva.nl/praat/>`_ TextGrid file.
 
-In the following, we describe how to use pre-built apps for forced alignment
-on Android and in a web browser.
+In the following, we describe the pre-trained models, CLI, Python and C APIs,
+and pre-built apps for forced alignment on Android and in a web browser.
 
 .. toctree::
    :maxdepth: 2
 
+   ./models.rst
+   ./python-api.rst
+   ./c-api.rst
    ./android.rst
    ./web.rst

@@ -1,0 +1,12 @@
+sherpa-onnx/csrc/parse-options.cc:Read:379 /path/to/sherpa-onnx/build/bin/sherpa-onnx-fa --model-dir=./zh-aishell3-pinyin --lexicon=./zh-aishell3-pinyin/lexicon.txt --wav=./zh-aishell3-pinyin/zh.wav '--text=不要问你的国家能为你做什么，而要问你能为你的国家做什么。' --out=zh.TextGrid
+
+ForcedAlignerConfig(model_dir="./zh-aishell3-pinyin", lexicon="./zh-aishell3-pinyin/lexicon.txt", debug=False, ForcedAlignmentOptions(beam=10, retry_beam=40, transition_scale=1, self_loop_scale=0.1, acoustic_scale=0.1))
+sherpa-onnx/csrc/fa-feature-extractor.cc:AcceptWaveform:42 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+TextGrid written to 'zh.TextGrid'
+Init is done in 0.912 s
+Elapsed seconds: 0.029 s
+Real time factor (RTF): 0.029 / 4.759 = 0.006
+phones: 71, words: 34
