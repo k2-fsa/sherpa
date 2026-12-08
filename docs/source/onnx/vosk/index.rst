@@ -251,12 +251,22 @@ decode files with ``OfflineRecognizer.from_kaldi()``:
    print(stream.result.text)
 
 You can also run the upstream Python example directly from the directory where
-``vosk-model-small-en-us-0.15-onnx-int8`` was extracted:
+``vosk-model-small-en-us-0.15-onnx-int8`` was extracted. If you already have a
+local ``sherpa-onnx`` checkout from ``v2.0.3`` or earlier, update it to a
+revision containing `sherpa-onnx PR #4368
+<https://github.com/k2-fsa/sherpa-onnx/pull/4368>`_ (commit ``9be575f`` or
+later) so that ``python-api-examples/offline-kaldi-decode-files.py`` is
+present:
 
 .. code-block:: bash
 
-   [ -d sherpa-onnx ] || git clone https://github.com/k2-fsa/sherpa-onnx
-   python3 ./sherpa-onnx/python-api-examples/offline-kaldi-decode-files.py
+   if [ ! -d sherpa-onnx ]; then
+     git clone https://github.com/k2-fsa/sherpa-onnx
+   fi
+   # If sherpa-onnx already existed from an older release, update it first
+   # (for example, `git -C sherpa-onnx pull` on master).
+   ls ./sherpa-onnx/python-api-examples/offline-kaldi-decode-files.py && \
+     python3 ./sherpa-onnx/python-api-examples/offline-kaldi-decode-files.py
 
 Export your own Vosk / Kaldi nnet3 model
 ----------------------------------------
