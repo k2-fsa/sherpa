@@ -41,7 +41,10 @@ pairs of consecutive frames into 160-dimensional rows matching
     uint8 in a single file; because activations are quantized across the batch,
     batch decoding can differ slightly from single-stream decoding.
   - **Short inputs**: audio shorter than 35 ms produces zero stacked feature
-    rows and returns an empty recognition result without running inference.
+    rows. When every stream in a batch has zero stacked rows (including a
+    single short stream), inference is skipped and each stream receives an
+    empty recognition result. When a short stream is batched with longer
+    streams, it is zero-padded and masked during batch inference.
   - **Decoding**: ``greedy_search`` is supported (and optional CTC FST
     decoding when ``ctc_fst_decoder_config.graph`` is configured).
 
@@ -73,8 +76,13 @@ build):
 Python API
 ----------
 
-See :ref:`install_sherpa_onnx_python` for installing `sherpa-onnx`_ in Python
-(``pip install sherpa-onnx soundfile``). After downloading and extracting
+``OfflineRecognizer.from_w2v_bert_ctc()`` requires a `sherpa-onnx`_ build
+containing `sherpa-onnx PR #4263 <https://github.com/k2-fsa/sherpa-onnx/pull/4263>`_
+(commit `e791a2e <https://github.com/k2-fsa/sherpa-onnx/commit/e791a2e0f801c88a9eeabc6bcbdec13e1088cda4>`_
+or later; ``v2.0.3`` and earlier wheels do not include it). Install a release
+newer than ``v2.0.3`` once published, or build and install the Python package
+from source (see Method 4 in :ref:`install_sherpa_onnx_python`), along with
+``soundfile`` (``pip install soundfile``). After downloading and extracting
 ``sherpa-onnx-w2v-bert-ctc-gl-int8-2026-11-20.tar.bz2``, decode files with
 ``OfflineRecognizer.from_w2v_bert_ctc()``:
 
@@ -110,7 +118,7 @@ You can also run the upstream Python example directly from the directory where
 
 .. code-block:: bash
 
-   git clone https://github.com/k2-fsa/sherpa-onnx
+   [ -d sherpa-onnx ] || git clone https://github.com/k2-fsa/sherpa-onnx
    python3 ./sherpa-onnx/python-api-examples/offline-w2v-bert-ctc-decode-files.py
 
 C API
@@ -196,6 +204,17 @@ To export any Hugging Face or local ``Wav2Vec2BertForCTC`` model:
 
    [ -d sherpa-onnx ] || git clone https://github.com/k2-fsa/sherpa-onnx
    cd sherpa-onnx/scripts/w2v-bert
+   pip install \
+     --extra-index-url https://download.pytorch.org/whl/cpu \
+     "torch==2.6.*" \
+     "transformers==4.57.*" \
+     onnx==1.23.2 \
+     onnxruntime==1.31.1 \
+     onnxscript \
+     "numpy<2" \
+     pyarrow==17.0.0 \
+     kaldi-native-fbank \
+     soundfile
    python3 ./export_onnx.py --model-id <hf-repo-or-local-dir>
 
 This writes ``model.onnx`` (paired with ``model.weights``),
