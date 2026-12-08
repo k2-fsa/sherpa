@@ -29,13 +29,18 @@ Model format and behavior
 running the CATT encoder and decoder:
 
   - **Text normalization**: strips tatweel (``U+0640``), maps alef wasla to
-    plain alef, decomposes lam-alef ligatures into lam plus the corresponding
-    alef variant, and keeps spaces and Arabic letters/tashkeel characters.
+    plain alef, and decomposes lam-alef ligatures into lam plus the
+    corresponding alef variant. Any character other than a space, an Arabic
+    letter, or a tashkeel character (including digits, Latin letters, and
+    punctuation) is replaced with a space; consecutive spaces collapse to one
+    and leading and trailing spaces are trimmed. As a result, digits and
+    punctuation are omitted before inference, and a non-Arabic character inside
+    a word splits that word.
   - **Existing diacritics**: any existing diacritics in the input are stripped
     during tokenization and predicted fresh by the model; space positions are
     always assigned no-tashkeel (``<NT>``).
-  - **Empty or non-Arabic inputs**: an empty input returns an empty string; an
-    input with no Arabic letters between BOS and EOS is returned unchanged
+  - **Empty or tokenless inputs**: an empty input returns an empty string; an
+    input that produces no tokens between BOS and EOS is returned unchanged
     without running model inference.
 
 Quick start (CLI)
