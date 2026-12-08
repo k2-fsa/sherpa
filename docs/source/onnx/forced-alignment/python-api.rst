@@ -120,10 +120,11 @@ Options and behavior
     ``[0, result.duration]``; silence gaps in the ``"words"`` tier have an
     empty ``text`` string. ``result.duration`` is derived from whole aligned
     feature frames (multiples of the model's ``frame_shift``, typically 10 ms),
-    so it may differ slightly from the exact sample-level audio duration (for
-    example, 1.005 s of audio with a 10 ms frame shift ends on a whole-frame
-    boundary). Both ``result.textgrid`` and ``result.to_textgrid()`` return the
-    Praat TextGrid (long format).
+    so the aligned result ends on a whole-frame boundary and may differ
+    slightly from the exact sample-level audio duration (for example, for
+    1.005 s of audio at a 10 ms frame shift, ``result.duration`` is rounded to
+    whole frames rather than 1.005 s). Both ``result.textgrid`` and
+    ``result.to_textgrid()`` return the Praat TextGrid (long format).
   - **Error and empty-result behavior**: ``compute()`` returns an empty result
     (``result.tiers == []``) when the stream is empty, the text is empty or has
     no tokens after normalization, all tokens are out-of-vocabulary, or word
