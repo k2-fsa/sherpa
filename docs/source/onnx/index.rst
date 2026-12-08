@@ -51,6 +51,7 @@ Also, we show how to use it for speech recognition with pre-trained models.
    ./spoken-language-identification/index
    ./vad/index
    ./medasr/index
+   ./w2v-bert/index
    ./pretrained_models/index
    ./pretrained_models/whisper/index
    ./moonshine/index
