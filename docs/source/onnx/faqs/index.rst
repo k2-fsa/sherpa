@@ -17,6 +17,8 @@ This page contains frequently asked questions for `sherpa-onnx`_.
    ./reduce-memory-usage.rst
    ./cuda-provider-config.rst
    ./coreml-provider-config.rst
+   ./nnapi-provider-config.rst
+   ./xnnpack-provider-config.rst
    ./conv-free-decoder.rst
    ./update-v1.x-to-v2.x-espeak-ng.rst
 
