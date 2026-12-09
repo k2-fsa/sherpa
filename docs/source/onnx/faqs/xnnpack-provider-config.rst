@@ -25,9 +25,11 @@ Requirements
 
 - ONNX Runtime 1.12 or newer (``ORT_API_VERSION >= 12``) built with
   ``XnnpackExecutionProvider`` enabled is required to register XNNPACK.
-- ONNX Runtime 1.14 or newer is required for ``intra_op_num_threads`` to be
-  parsed and applied (ONNX Runtime 1.12 registers XNNPACK but ignores its
-  provider options).
+- ONNX Runtime 1.13.1 or newer is required for ``intra_op_num_threads`` to be
+  parsed (ONNX Runtime 1.12 registers XNNPACK but ignores its provider
+  options). In ONNX Runtime 1.13.1, values greater than ``1`` create an XNNPACK
+  thread pool while ``0`` or ``1`` runs single-threaded; starting in ONNX
+  Runtime 1.14, ``0`` falls back to the session's intra-op thread count.
 - If ``XnnpackExecutionProvider`` is not included in the ONNX Runtime build,
   `sherpa-onnx`_ logs the available providers and falls back to the CPU
   execution provider.
@@ -102,7 +104,8 @@ The only XNNPACK provider option accepted is:
      - Value
    * - ``intra_op_num_threads``
      - Non-negative integer (ASCII digits ``0`` through ``9``, at most 9 digits).
-       ``0`` uses the session's intra-op thread count.
+       ``0`` uses the session's intra-op thread count on ONNX Runtime 1.14 and
+       newer (single-threaded on ONNX Runtime 1.13.1).
 
 See the `ONNX Runtime XNNPACK execution provider documentation
 <https://onnxruntime.ai/docs/execution-providers/Xnnpack-ExecutionProvider.html>`_
