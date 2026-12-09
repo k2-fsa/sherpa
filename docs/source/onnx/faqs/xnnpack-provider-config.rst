@@ -15,13 +15,19 @@ Passing XNNPACK options from a file requires `sherpa-onnx`_ ``v2.0.4`` or newer
 (`sherpa-onnx PR #4439 <https://github.com/k2-fsa/sherpa-onnx/pull/4439>`_,
 commit
 `2bc838c <https://github.com/k2-fsa/sherpa-onnx/commit/2bc838c19b3fb4d1275b14989a1d22b502d60352>`_).
-Older builds read the file but register XNNPACK without provider options.
+Earlier releases that support the ``provider:config-file`` syntax read the file
+but register XNNPACK without provider options; releases before
+``provider:config-file`` support do not recognize ``xnnpack:...`` and fall back
+to CPU unless plain ``provider="xnnpack"`` is used.
 
 Requirements
 ------------
 
 - ONNX Runtime 1.12 or newer (``ORT_API_VERSION >= 12``) built with
-  ``XnnpackExecutionProvider`` enabled.
+  ``XnnpackExecutionProvider`` enabled is required to register XNNPACK.
+- ONNX Runtime 1.14 or newer is required for ``intra_op_num_threads`` to be
+  parsed and applied (ONNX Runtime 1.12 registers XNNPACK but ignores its
+  provider options).
 - If ``XnnpackExecutionProvider`` is not included in the ONNX Runtime build,
   `sherpa-onnx`_ logs the available providers and falls back to the CPU
   execution provider.

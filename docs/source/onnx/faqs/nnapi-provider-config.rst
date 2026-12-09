@@ -14,7 +14,10 @@ Passing NNAPI flags from a file requires `sherpa-onnx`_ ``v2.0.4`` or newer
 (`sherpa-onnx PR #4431 <https://github.com/k2-fsa/sherpa-onnx/pull/4431>`_,
 commit
 `5f2f388 <https://github.com/k2-fsa/sherpa-onnx/commit/5f2f3886b42fe515bb23ccef1f254a7afaff4623>`_).
-Older builds read the file but register NNAPI with default flags (``0``).
+Earlier releases that support the ``provider:config-file`` syntax read the file
+but register NNAPI with default flags (``0``); releases before
+``provider:config-file`` support do not recognize ``nnapi:...`` and fall back
+to CPU unless plain ``provider="nnapi"`` is used.
 
 Requirements
 ------------
@@ -108,10 +111,12 @@ accepts lowercase ``0``, ``1``, ``false``, or ``true``:
        Android API level 29 or newer).
    * - ``NNAPI_FLAG_CPU_DISABLED``
      - Prevent NNAPI from using its own CPU implementation when no hardware
-       accelerator handles an operator.
+       accelerator handles an operator (requires Android API level 29 or newer;
+       ignored on API levels 27 and 28).
    * - ``NNAPI_FLAG_CPU_ONLY``
-     - Restrict NNAPI to its CPU implementation (primarily for testing and
-       debugging).
+     - Restrict NNAPI to its CPU implementation, primarily for testing and
+       debugging (requires Android API level 29 or newer; ignored on API levels
+       27 and 28).
 
 ``NNAPI_FLAG_CPU_DISABLED`` and ``NNAPI_FLAG_CPU_ONLY`` are mutually exclusive
 and cannot both be enabled.
@@ -136,5 +141,6 @@ Validation errors and CPU fallback
 In all of these cases, `sherpa-onnx`_ logs ``Invalid NNAPI options. Fallback
 to cpu!`` and creates the session on CPU. If ONNX Runtime rejects NNAPI during
 registration, `sherpa-onnx`_ logs ``Failed to enable NNAPI: ... Fallback to
-cpu``. When NNAPI succeeds, `sherpa-onnx`_ logs ``Use nnapi``. Check the log
-to confirm NNAPI was enabled rather than falling back to CPU.
+cpu``. When registration succeeds, `sherpa-onnx`_ logs ``Use nnapi`` before
+creating the session. This confirms provider registration only; ONNX Runtime
+may still execute unsupported operators on CPU.
