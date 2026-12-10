@@ -86,3 +86,129 @@ You should see the following output::
    decoding method: greedy_search
    Elapsed seconds: 6.831 s
    Real time factor (RTF): 6.831 / 24.552 = 0.278
+
+NeMo transducer (Parakeet TDT) on a K1
+--------------------------------------
+
+The notes below were measured on a Banana Pi BPI-F3 (SpacemiT K1, 4 GB RAM)
+with the pre-built ``sherpa-onnx-v2.0.4-linux-riscv64-spacemit-shared`` and
+the model ``sherpa-onnx-nemo-parakeet_tdt_transducer_110m-en-36000``. Two
+things differ from the SenseVoice example above.
+
+**1. Share the thread pool**
+
+A transducer has three sessions (encoder, decoder, and joiner). On a K1, which
+has four AI cores, ``--provider=spacemit --num-threads=4`` aborts while the
+model is loaded::
+
+   what():  Not enough available AI cores for the thread pool: required 4, available 0.
+
+Use a provider config file (see :ref:`spacemit-provider-config`) so that all
+sessions share one thread pool:
+
+.. code-block:: text
+
+   # provider.config
+   SPACEMIT_EP_USE_GLOBAL_INTRA_THREAD=1
+
+**2. Use signed int8 weights**
+
+In the pre-quantized model
+``sherpa-onnx-nemo-parakeet_tdt_transducer_110m-en-36000-int8`` the weights of
+the ``MatMulInteger`` nodes are ``uint8``. The provider on a K1 (256-bit
+vectors) does not accept them::
+
+   what():  operator compile failed at node (/pre_encode/out/MatMul_quant)[MatMul], spine graph SpaceMITExecutionProvider_SpineSubgraph_xxx error message: cannot find kernel config for this vlen 256 and weight type u8.
+
+Quantize the float model instead. For this model, ``xslim --dynq``
+(xslim 2.1.3 with onnx 1.21 and onnxruntime 1.24.3) stopped on the encoder and
+on the decoder with ``Invalid model with unknown initializers/tensors``.
+Dynamic quantization of the ``MatMul`` nodes with signed weights by
+onnxruntime works; the decoder, an LSTM, stays in float:
+
+.. code-block:: python
+
+   from onnxruntime.quantization import QuantType, quantize_dynamic
+
+   for name in ("encoder", "decoder", "joiner"):
+       quantize_dynamic(
+           f"{name}.onnx",
+           f"{name}.int8.onnx",
+           op_types_to_quantize=["MatMul"],
+           per_channel=True,
+           weight_type=QuantType.QInt8,
+           extra_options={"WeightSymmetric": True, "MatMulConstBOnly": True},
+       )
+
+Then run:
+
+.. code-block:: bash
+
+   ${SHERPA_ONNX_INSTALL_DIR}/bin/sherpa-onnx-offline \
+     --provider=spacemit:./provider.config \
+     --num-threads=4 \
+     --model-type=nemo_transducer \
+     --tokens=./tokens.txt \
+     --encoder=./encoder.int8.onnx \
+     --decoder=./decoder.int8.onnx \
+     --joiner=./joiner.int8.onnx \
+     ./test_wavs/0.wav
+
+The end of the output::
+
+   {"lang": "", "lang_probs": [], "emotion": "", "event": "", "text": "Well, I don't wish to see it any more, observed Phoebe, turning away her eyes. It is certainly very like the old portrait.", ...}
+   ----
+   num threads: 4
+   decoding method: greedy_search
+   Elapsed seconds: 6.551 s
+   Real time factor (RTF): 6.551 / 7.435 = 0.881
+
+As the note at the top of this page says, the first run includes the
+initialization of the provider, about 4 seconds here. The table below gives
+the time for ``./test_wavs/0.wav`` (7.4 seconds) on the K1. The last column is
+derived: the time of a run with the file given five times, minus the time of a
+run with the file given once, divided by four.
+
+.. list-table::
+   :header-rows: 1
+
+   * - Provider, threads
+     - Model
+     - First utterance
+     - Each further utterance
+   * - ``cpu``, 2
+     - pre-quantized int8
+     - 2.4 s
+     - 2.0 s
+   * - ``cpu``, 4
+     - pre-quantized int8
+     - 2.3 s
+     - 1.6 s
+   * - ``spacemit``, 4
+     - ``MatMul`` only, signed weights
+     - 6.6 s
+     - 1.8 s
+   * - ``spacemit``, 2
+     - ``MatMul`` only, signed weights
+     - 6.7 s
+     - 2.3 s
+   * - ``cpu``, 2
+     - ``MatMul`` only, signed weights
+     - 3.0 s
+     - 2.9 s
+
+On six short utterances of 3 seconds on average (C API, after a first run)
+the provider needed 0.64 s per utterance with 4 threads and the pre-quantized
+model with ``cpu`` and 2 threads 0.94 s. The process used 0.5 to 0.8 GB of
+memory with the provider and 0.26 GB with ``cpu``.
+
+So on a K1 the provider pays off for short utterances in a long-running
+process. Otherwise the pre-quantized int8 model with ``--provider=cpu`` is the
+simple choice.
+
+.. note::
+
+   ``sherpa-onnx-moonshine-tiny-en-quantized-2026-02-27`` works with
+   ``--provider=cpu`` on a K1 (0.74 s for 3 seconds of speech with 2 threads).
+   With ``--provider=spacemit``, v2.0.4 fails to load it:
+   ``Exception during initialization: unordered_map::at``.
