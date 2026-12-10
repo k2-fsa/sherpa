@@ -164,38 +164,37 @@ The end of the output::
    Real time factor (RTF): 6.551 / 7.435 = 0.881
 
 As the note at the top of this page says, the first run includes the
-initialization of the provider, about 4 seconds here. The table below gives
-the time for ``./test_wavs/0.wav`` (7.4 seconds) on the K1. The last column is
-derived: the time of a run with the file given five times, minus the time of a
-run with the file given once, divided by four.
+initialization of the provider, about 4.7 seconds here. The table below gives
+the time for ``./test_wavs/0.wav`` (7.4 seconds) on the K1, measured with
+``--num-run=5``: the first run, and the mean of runs 2 to 5.
 
 .. list-table::
    :header-rows: 1
 
    * - Provider, threads
      - Model
-     - First utterance
-     - Each further utterance
+     - Run 1
+     - Runs 2 to 5 (mean)
    * - ``cpu``, 2
      - pre-quantized int8
-     - 2.4 s
-     - 2.0 s
+     - 2.37 s
+     - 2.32 s
    * - ``cpu``, 4
      - pre-quantized int8
-     - 2.3 s
-     - 1.6 s
+     - 2.22 s
+     - 2.16 s
    * - ``spacemit``, 4
      - ``MatMul`` only, signed weights
-     - 6.6 s
-     - 1.8 s
+     - 6.45 s
+     - 1.76 s
    * - ``spacemit``, 2
      - ``MatMul`` only, signed weights
-     - 6.7 s
-     - 2.3 s
+     - 6.77 s
+     - 2.00 s
    * - ``cpu``, 2
      - ``MatMul`` only, signed weights
-     - 3.0 s
-     - 2.9 s
+     - 3.00 s
+     - 2.94 s
 
 On six short utterances of 3 seconds on average (C API, after a first run)
 the provider needed 0.64 s per utterance with 4 threads and the pre-quantized
