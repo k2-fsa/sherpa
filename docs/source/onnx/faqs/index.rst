@@ -19,6 +19,8 @@ This page contains frequently asked questions for `sherpa-onnx`_.
    ./coreml-provider-config.rst
    ./nnapi-provider-config.rst
    ./xnnpack-provider-config.rst
+   ./whisper-token-limit.rst
+   ./keep-leading-punctuation.rst
    ./conv-free-decoder.rst
    ./update-v1.x-to-v2.x-espeak-ng.rst
 
