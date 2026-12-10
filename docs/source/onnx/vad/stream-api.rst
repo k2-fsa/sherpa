@@ -38,7 +38,11 @@ Sample rate and automatic resampling
   ``stream.AcceptWaveform(input_sample_rate, samples, n)`` /
   ``SherpaOnnxOnlineStreamAcceptWaveform(stream, input_sample_rate, samples, n)``).
   The stream accepts arbitrary chunk sizes and resamples internally to the
-  model sample rate when needed.
+  model sample rate when needed. Keep a fixed input sample rate for a given
+  stream: changing the input sample rate after a resampler has been created
+  terminates the process. To reuse a stream at a different input rate, flush
+  and drain its segments and then call ``reset(stream)`` (or create a new
+  stream).
 - Returned ``SpeechSegment`` samples and ``start`` sample indices always use
   the **VAD model sample rate**, not the input sample rate.
 
@@ -163,10 +167,19 @@ Using ``sherpa-onnx/c-api/cxx-api.h`` (``sherpa_onnx::cxx``):
      config.silero_vad.window_size = 512;
 
      VoiceActivityDetector vad = VoiceActivityDetector::Create(config, 20.0f);
+     if (!vad.Get()) {
+       return -1;
+     }
      OnlineStream vad_stream = vad.CreateStream();
+     if (!vad_stream.Get()) {
+       return -1;
+     }
      const int32_t model_sample_rate = vad.SampleRate();
 
      Wave wave = ReadWave("./lei-jun-test.wav");
+     if (wave.samples.empty()) {
+       return -1;
+     }
      const int32_t chunk_size =
          std::max<int32_t>(1, static_cast<int32_t>(wave.sample_rate * 0.1f));
 
@@ -232,8 +245,17 @@ Using ``sherpa-onnx/c-api/c-api.h``:
 
      const SherpaOnnxVoiceActivityDetector *vad =
          SherpaOnnxCreateVoiceActivityDetector(&config, 30.0f);
+     if (!vad) {
+       SherpaOnnxFreeWave(wave);
+       return -1;
+     }
      const SherpaOnnxOnlineStream *stream =
          SherpaOnnxVoiceActivityDetectorCreateStream(vad);
+     if (!stream) {
+       SherpaOnnxDestroyVoiceActivityDetector(vad);
+       SherpaOnnxFreeWave(wave);
+       return -1;
+     }
      int32_t model_sample_rate = SherpaOnnxVoiceActivityDetectorSampleRate(vad);
 
      SherpaOnnxOnlineStreamAcceptWaveform(
