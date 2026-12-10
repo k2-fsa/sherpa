@@ -55,10 +55,13 @@ If there is a lexicon for your language, nothing changes for you except that
 you pass the lexicon instead of ``espeak-ng-data`` (and optionally a text
 normalization rule FST via ``--tts-rule-fsts`` / ``rule_fsts`` to normalize
 numbers, dates, times, currency, and percentages before lookup). No external
-phonemizer is needed.
+phonemizer is needed. Words missing from the lexicon are skipped from the
+generated speech without an error (and a text normalization FST does not add
+pronunciations for unknown words); add missing entries to the lexicon or use
+Option 2 for arbitrary text.
 
 Pre-built lexicons and text normalization rules are published in the
-`tts-models <https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models>`_
+`tts-models <https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models>`__
 release:
 
 - **English** (for `piper`_, Kokoro, Matcha, and Kitten models):
@@ -72,7 +75,7 @@ release:
      tar xf english-tn.tar.bz2
 
 - **Vietnamese** (for Vietnamese `piper`_ models; see
-  :ref:`vits-piper-vi_VN-vais1000-medium`): ``lexicon-vi.txt`` and
+  :ref:`vits-piper-vi_VN-vais1000-medium`): ``lexicon-vi.txt`` and optional
   ``vietnamese-tn.tar.bz2`` (``vietnamese-tn/vietnamese_tn.fst``):
 
   .. code-block:: bash
