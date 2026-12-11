@@ -27,10 +27,10 @@ Option behavior
    * - ``"0"`` or unset (default)
      - Resets encoder states to the model's initial states for streaming CTC
        models (except T-one CTC) and streaming NeMo transducer models.
-   * - ``"1"`` (any non-zero integer)
+   * - ``"1"`` (any non-zero ``int32_t``)
      - Keeps existing encoder states across ``Reset()``. The decoding result is
        still cleared, and for NeMo transducer models the decoder states are
-       always reset.
+       always reset. Values ``"0"`` and ``"1"`` are recommended.
 
 Model support and notes
 -----------------------
@@ -57,9 +57,10 @@ Model support and notes
 
 .. note::
 
-   - ``keep_encoder_states`` is parsed as a base-10 integer via
-     ``OnlineStream::GetOptionInt("keep_encoder_states", 0)``. Pass ``"1"`` or
-     ``"0"``; non-integer strings such as ``"true"`` fall back to ``0``.
+   - ``keep_encoder_states`` is parsed as a signed 32-bit base-10 integer
+     (``int32_t``) via ``OnlineStream::GetOptionInt("keep_encoder_states", 0)``.
+     Use ``"1"`` or ``"0"``; non-integer strings such as ``"true"`` or values
+     outside the ``int32_t`` range fall back to ``0``.
    - Stream options survive ``Reset()``, so setting ``keep_encoder_states``
      once after creating the stream applies across subsequent endpoints.
 
@@ -92,6 +93,13 @@ Python
            if text:
                segments.append(text)
            recognizer.reset(stream)
+
+   stream.input_finished()
+   while recognizer.is_ready(stream):
+       recognizer.decode_stream(stream)
+   tail = recognizer.get_result(stream)
+   if tail:
+       segments.append(tail)
 
 C++ (``sherpa_onnx::cxx``)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -130,6 +138,19 @@ C++ (``sherpa_onnx::cxx``)
          std::cout << result.text << "\n";
        }
        recognizer.Reset(stream);
+     }
+   }
+
+   void FinishStream(const sherpa_onnx::cxx::OnlineRecognizer &recognizer,
+                     sherpa_onnx::cxx::OnlineStream *stream) {
+     stream->InputFinished();
+     while (recognizer.IsReady(stream)) {
+       recognizer.Decode(stream);
+     }
+     sherpa_onnx::cxx::OnlineRecognizerResult result =
+         recognizer.GetResult(stream);
+     if (!result.text.empty()) {
+       std::cout << result.text << "\n";
      }
    }
 
@@ -173,5 +194,21 @@ C
          SherpaOnnxDestroyOnlineRecognizerResult(result);
        }
        SherpaOnnxOnlineStreamReset(recognizer, stream);
+     }
+   }
+
+   void FinishStream(const SherpaOnnxOnlineRecognizer *recognizer,
+                     const SherpaOnnxOnlineStream *stream) {
+     SherpaOnnxOnlineStreamInputFinished(stream);
+     while (SherpaOnnxIsOnlineStreamReady(recognizer, stream)) {
+       SherpaOnnxDecodeOnlineStream(recognizer, stream);
+     }
+     const SherpaOnnxOnlineRecognizerResult *result =
+         SherpaOnnxGetOnlineStreamResult(recognizer, stream);
+     if (result) {
+       if (result->text && result->text[0] != '\0') {
+         printf("%s\n", result->text);
+       }
+       SherpaOnnxDestroyOnlineRecognizerResult(result);
      }
    }
