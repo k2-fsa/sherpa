@@ -206,8 +206,11 @@ C++ API example
      return 0;
    }
 
-The C++ file-based and simulated-streaming VAD examples automatically select
-``fire_red_vad.onnx`` when it is present in the working directory:
+The C++ file-based and simulated-streaming VAD examples check model files in the
+order ``silero_vad.onnx``, then ``ten-vad.onnx``, then ``fire_red_vad.onnx`` in
+the working directory. Remove or move any competing ``silero_vad.onnx`` or
+``ten-vad.onnx`` files out of the working directory if you want ``FireRedVAD``
+to be selected:
 
 .. list-table::
    :header-rows: 1
@@ -284,6 +287,11 @@ C API example
      SherpaOnnxDestroyVoiceActivityDetector(vad);
      return 0;
    }
+
+The C API examples below use the same precedence (``silero_vad.onnx``, then
+``ten-vad.onnx``, then ``fire_red_vad.onnx``), so remove or move any competing
+``silero_vad.onnx`` or ``ten-vad.onnx`` files out of the working directory
+before running them:
 
 .. list-table::
    :header-rows: 1
