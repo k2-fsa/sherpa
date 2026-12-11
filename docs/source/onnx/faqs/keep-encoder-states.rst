@@ -183,7 +183,6 @@ C
 
    #include <stdint.h>
    #include <stdio.h>
-   #include <stdlib.h>
 
    #include "sherpa-onnx/c-api/c-api.h"
 
@@ -223,12 +222,12 @@ C
    void FinishStream(const SherpaOnnxOnlineRecognizer *recognizer,
                      const SherpaOnnxOnlineStream *stream,
                      int32_t sample_rate) {
-     int32_t tail_len = sample_rate > 0 ? sample_rate : 16000;
-     float *tail_paddings = (float *)calloc((size_t)tail_len, sizeof(float));
-     if (tail_paddings) {
-       SherpaOnnxOnlineStreamAcceptWaveform(stream, sample_rate, tail_paddings,
-                                            tail_len);
-       free(tail_paddings);
+     static const float kZeroPad[1024] = {0};
+     int32_t remaining = sample_rate > 0 ? sample_rate : 16000;
+     while (remaining > 0) {
+       int32_t n = remaining > 1024 ? 1024 : remaining;
+       SherpaOnnxOnlineStreamAcceptWaveform(stream, sample_rate, kZeroPad, n);
+       remaining -= n;
      }
      SherpaOnnxOnlineStreamInputFinished(stream);
      while (SherpaOnnxIsOnlineStreamReady(recognizer, stream)) {
