@@ -8,9 +8,9 @@ detector instance, so every concurrent audio input required its own detector
 and its own loaded ONNX model.
 
 The stream-based VAD API lets a single ``VoiceActivityDetector`` share its
-loaded model (`silero-vad`_ or `ten-vad`_) across multiple independent
-``OnlineStream`` instances. Each stream holds its own audio buffer, resampler,
-recurrent VAD state, and completed speech segment queue.
+loaded model (`silero-vad`_, `ten-vad`_, or `FireRedVAD`_) across multiple
+independent ``OnlineStream`` instances. Each stream holds its own audio buffer,
+resampler, recurrent VAD state, and completed speech segment queue.
 
 .. note::
 
