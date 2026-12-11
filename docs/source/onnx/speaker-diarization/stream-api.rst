@@ -28,10 +28,11 @@ Supported per-stream options
 ----------------------------
 
 All option values are passed as strings via ``SetOption(key, value)`` and parsed
-as floats. Out-of-range numeric values (including ``NaN``) log an error and fall
-back to the corresponding default; malformed or non-numeric strings fall back to
-the default silently for ``min_active_ratio``, ``min_duration_on``, and
-``min_duration_off``, and log an error for ``window_shift_ratio``.
+as floats. Invalid values fall back to the corresponding default: values
+rejected by range checks (including ``NaN``) log an error, whereas unparseable
+or out-of-float-range strings fall back silently for ``min_active_ratio``,
+``min_duration_on``, and ``min_duration_off`` (and log an error for
+``window_shift_ratio``).
 
 .. list-table::
    :header-rows: 1
