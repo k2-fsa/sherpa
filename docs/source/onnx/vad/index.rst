@@ -11,8 +11,12 @@ of Apache License 2.0
 
 Please read the license of the model before you use it.
 
+To share one ``VoiceActivityDetector`` across multiple independent audio streams
+with automatic input resampling, see :ref:`sherpa_onnx_vad_stream_api`.
+
 .. toctree::
    :maxdepth: 7
 
+   ./stream-api.rst
    ./silero-vad.rst
    ./ten-vad.rst
