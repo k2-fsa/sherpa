@@ -15,6 +15,7 @@ In the following, we describe different programming language APIs for speaker di
    :maxdepth: 5
 
    ./models.rst
+   ./stream-api.rst
    ./hf.rst
    ./android.rst
    ./c.rst
