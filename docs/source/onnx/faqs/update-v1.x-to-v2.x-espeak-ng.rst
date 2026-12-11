@@ -52,13 +52,54 @@ Option 1: Use a lexicon
 -----------------------
 
 If there is a lexicon for your language, nothing changes for you except that
-you pass the lexicon instead of ``espeak-ng-data``. For instance, for English
-`piper`_ models, you can use ``lexicon-en-us.txt`` from the
-`tts-models <https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models>`_
-release. No external phonemizer is needed.
+you pass the lexicon instead of ``espeak-ng-data`` (and optionally a text
+normalization rule FST via ``--tts-rule-fsts`` / ``rule_fsts`` to normalize
+numbers, dates, times, currency, and percentages before lookup). No external
+phonemizer is needed. Words missing from the lexicon are skipped from the
+generated speech without an error (and a text normalization FST does not add
+pronunciations for unknown words); add missing entries to the lexicon or use
+Option 2 for arbitrary text.
 
-Please see
-`<https://github.com/k2-fsa/sherpa-onnx/blob/master/python-api-examples/test-offline-tts-piper-lexicon.py>`_
+Pre-built lexicons and text normalization rules are published in the
+`tts-models <https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models>`__
+release:
+
+- **English** (for `piper`_, Kokoro, Matcha, and Kitten models):
+  ``lexicon-en-us.txt`` and optional ``english-tn.tar.bz2``
+  (``english-tn/english_tn.fst``):
+
+  .. code-block:: bash
+
+     wget https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/lexicon-en-us.txt
+     wget https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/english-tn.tar.bz2
+     tar xf english-tn.tar.bz2
+
+- **Vietnamese** (for Vietnamese `piper`_ models; see
+  :ref:`vits-piper-vi_VN-vais1000-medium`): ``lexicon-vi.txt`` and optional
+  ``vietnamese-tn.tar.bz2`` (``vietnamese-tn/vietnamese_tn.fst``):
+
+  .. code-block:: bash
+
+     wget https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/lexicon-vi.txt
+     wget https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vietnamese-tn.tar.bz2
+     tar xf vietnamese-tn.tar.bz2
+
+Python examples:
+
+- Piper (English): `<https://github.com/k2-fsa/sherpa-onnx/blob/master/python-api-examples/test-offline-tts-piper-lexicon.py>`_
+- Piper (Vietnamese, with ``vietnamese_tn.fst``): `<https://github.com/k2-fsa/sherpa-onnx/blob/master/python-api-examples/test-offline-tts-piper-vi-lexicon.py>`_
+- Kokoro (English, with ``english_tn.fst``): `<https://github.com/k2-fsa/sherpa-onnx/blob/master/python-api-examples/test-offline-tts-kokoro-en-lexicon.py>`_
+- Matcha (English, with ``english_tn.fst``): `<https://github.com/k2-fsa/sherpa-onnx/blob/master/python-api-examples/test-offline-tts-matcha-en-lexicon.py>`_
+- Matcha (Chinese + English, combining ``english_tn.fst`` with Chinese TN FSTs): `<https://github.com/k2-fsa/sherpa-onnx/blob/master/python-api-examples/test-offline-tts-matcha-zh-en-lexicon.py>`_
+- Kitten (English): `<https://github.com/k2-fsa/sherpa-onnx/blob/master/python-api-examples/test-offline-tts-kitten-lexicon.py>`_
+
+To build or extend lexicons and TN rules yourself, see the generator scripts in
+`sherpa-onnx`_:
+
+- English lexicon: `<https://github.com/k2-fsa/sherpa-onnx/blob/master/scripts/piper/en/generate-lexicon-en.py>`_
+- Vietnamese lexicon: `<https://github.com/k2-fsa/sherpa-onnx/blob/master/scripts/piper/vi/generate-lexicon-vi.py>`_
+- English TN FST: `<https://github.com/k2-fsa/sherpa-onnx/blob/master/scripts/kokoro/english-tn/build.py>`_
+- Vietnamese TN FST: `<https://github.com/k2-fsa/sherpa-onnx/blob/master/scripts/piper/vi/vietnamese-tn/build.py>`_
 
 Option 2: Phonemize the text with piper-phonemize
 -------------------------------------------------

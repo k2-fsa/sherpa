@@ -180,6 +180,14 @@ See also the API examples in `sherpa-onnx`_:
 - Python: `<https://github.com/k2-fsa/sherpa-onnx/blob/master/python-api-examples/test-offline-tts-piper-vi-lexicon.py>`_
 - C++: `<https://github.com/k2-fsa/sherpa-onnx/blob/master/cxx-api-examples/offline-tts-piper-vi-cxx-api.cc>`_
 - C: `<https://github.com/k2-fsa/sherpa-onnx/blob/master/c-api-examples/offline-tts-piper-vi-c-api.c>`_
+- Node.js (addon): `<https://github.com/k2-fsa/sherpa-onnx/blob/master/nodejs-addon-examples/test_tts_non_streaming_vits_piper_vi_lexicon.js>`_ and `<https://github.com/k2-fsa/sherpa-onnx/blob/master/nodejs-addon-examples/test_tts_non_streaming_vits_piper_vi_lexicon_async.js>`_
+- Node.js (WebAssembly): `<https://github.com/k2-fsa/sherpa-onnx/blob/master/nodejs-examples/test-offline-tts-vits-vi-lexicon.js>`_
+- Java: `<https://github.com/k2-fsa/sherpa-onnx/blob/master/java-api-examples/NonStreamingTtsPiperViLexicon.java>`_ (`run script <https://github.com/k2-fsa/sherpa-onnx/blob/master/java-api-examples/run-non-streaming-tts-piper-vi-lexicon.sh>`__)
+- Kotlin: `<https://github.com/k2-fsa/sherpa-onnx/blob/master/kotlin-api-examples/test_tts_piper_vi_lexicon.kt>`_
+- Go: `<https://github.com/k2-fsa/sherpa-onnx/blob/master/go-api-examples/non-streaming-tts/run-vits-piper-vi_VN-vais1000-medium.sh>`_ and `<https://github.com/k2-fsa/sherpa-onnx/blob/master/go-api-examples/offline-tts-play/run-vits-piper-vi_VN-vais1000-medium.sh>`_
+- Dart: `<https://github.com/k2-fsa/sherpa-onnx/blob/master/dart-api-examples/tts/run-piper-vi-lexicon.sh>`_ (`piper-lexicon.dart <https://github.com/k2-fsa/sherpa-onnx/blob/master/dart-api-examples/tts/bin/piper-lexicon.dart>`__)
+- C# (.NET): `<https://github.com/k2-fsa/sherpa-onnx/blob/master/dotnet-examples/offline-tts-lexicon/run-piper-vi-lexicon.sh>`_ and `<https://github.com/k2-fsa/sherpa-onnx/blob/master/dotnet-examples/offline-tts-play-lexicon/run-piper-vi-lexicon.sh>`_
+- Rust: `<https://github.com/k2-fsa/sherpa-onnx/blob/master/rust-api-examples/run-vits-vi-lexicon.sh>`_ (`vits_tts_lexicon.rs <https://github.com/k2-fsa/sherpa-onnx/blob/master/rust-api-examples/examples/vits_tts_lexicon.rs>`__)
 
 .. _vits-melo-tts-zh_en:
 
