@@ -72,6 +72,7 @@ Python
 
 .. code-block:: python
 
+   import numpy as np
    import sherpa_onnx
 
    recognizer = sherpa_onnx.OnlineRecognizer.from_nemo_ctc(
@@ -94,6 +95,8 @@ Python
                segments.append(text)
            recognizer.reset(stream)
 
+   tail_paddings = np.zeros(int(0.66 * sample_rate), dtype=np.float32)
+   stream.accept_waveform(sample_rate, tail_paddings)
    stream.input_finished()
    while recognizer.is_ready(stream):
        recognizer.decode_stream(stream)
@@ -142,7 +145,12 @@ C++ (``sherpa_onnx::cxx``)
    }
 
    void FinishStream(const sherpa_onnx::cxx::OnlineRecognizer &recognizer,
-                     sherpa_onnx::cxx::OnlineStream *stream) {
+                     sherpa_onnx::cxx::OnlineStream *stream,
+                     int32_t sample_rate) {
+     std::vector<float> tail_paddings(sample_rate > 0 ? sample_rate : 16000,
+                                      0.0f);
+     stream->AcceptWaveform(sample_rate, tail_paddings.data(),
+                            static_cast<int32_t>(tail_paddings.size()));
      stream->InputFinished();
      while (recognizer.IsReady(stream)) {
        recognizer.Decode(stream);
@@ -154,6 +162,20 @@ C++ (``sherpa_onnx::cxx``)
      }
    }
 
+   void RunRecognition(const sherpa_onnx::cxx::OnlineRecognizer &recognizer,
+                       int32_t sample_rate,
+                       const std::vector<std::vector<float>> &audio_chunks) {
+     sherpa_onnx::cxx::OnlineStream stream =
+         CreateStreamKeepingEncoderStates(recognizer);
+     if (!stream.Get()) {
+       return;
+     }
+     for (const auto &chunk : audio_chunks) {
+       ProcessChunk(recognizer, &stream, sample_rate, chunk);
+     }
+     FinishStream(recognizer, &stream, sample_rate);
+   }
+
 C
 ^
 
@@ -161,6 +183,7 @@ C
 
    #include <stdint.h>
    #include <stdio.h>
+   #include <stdlib.h>
 
    #include "sherpa-onnx/c-api/c-api.h"
 
@@ -198,7 +221,15 @@ C
    }
 
    void FinishStream(const SherpaOnnxOnlineRecognizer *recognizer,
-                     const SherpaOnnxOnlineStream *stream) {
+                     const SherpaOnnxOnlineStream *stream,
+                     int32_t sample_rate) {
+     int32_t tail_len = sample_rate > 0 ? sample_rate : 16000;
+     float *tail_paddings = (float *)calloc((size_t)tail_len, sizeof(float));
+     if (tail_paddings) {
+       SherpaOnnxOnlineStreamAcceptWaveform(stream, sample_rate, tail_paddings,
+                                            tail_len);
+       free(tail_paddings);
+     }
      SherpaOnnxOnlineStreamInputFinished(stream);
      while (SherpaOnnxIsOnlineStreamReady(recognizer, stream)) {
        SherpaOnnxDecodeOnlineStream(recognizer, stream);
@@ -211,4 +242,19 @@ C
        }
        SherpaOnnxDestroyOnlineRecognizerResult(result);
      }
+   }
+
+   void RunRecognition(const SherpaOnnxOnlineRecognizer *recognizer,
+                       int32_t sample_rate, const float *const *chunks,
+                       const int32_t *chunk_sizes, int32_t num_chunks) {
+     const SherpaOnnxOnlineStream *stream =
+         CreateStreamKeepingEncoderStates(recognizer);
+     if (!stream) {
+       return;
+     }
+     for (int32_t i = 0; i < num_chunks; ++i) {
+       ProcessChunk(recognizer, stream, sample_rate, chunks[i], chunk_sizes[i]);
+     }
+     FinishStream(recognizer, stream, sample_rate);
+     SherpaOnnxDestroyOnlineStream(stream);
    }
