@@ -23,6 +23,8 @@ Please use the following commands to download it.
 
 .. code-block:: bash
 
+   cd /path/to/sherpa-onnx
+
    wget https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-nemo-haas-ja-v1.0-int8.tar.bz2
    tar xvf sherpa-onnx-nemo-haas-ja-v1.0-int8.tar.bz2
    rm sherpa-onnx-nemo-haas-ja-v1.0-int8.tar.bz2
@@ -76,6 +78,13 @@ Decode wave files
 Python API example
 """"""""""""""""""
 
+Install ``sherpa-onnx`` and ``soundfile`` before running the Python example from
+``/path/to/sherpa-onnx``:
+
+.. code-block:: bash
+
+   pip install "sherpa-onnx>=2.0.4" soundfile
+
 .. code-block:: python
 
    import sherpa_onnx
@@ -106,6 +115,8 @@ Real-time/Streaming Speech recognition from a microphone with VAD
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 .. code-block:: bash
+
+   cd /path/to/sherpa-onnx
 
    wget https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/silero_vad.onnx
 
