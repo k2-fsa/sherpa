@@ -1,0 +1,421 @@
+<!-- see https://stackoverflow.com/questions/2454577/sphinx-restructuredtext-show-hide-code-snippets -->
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How do I configure the Core ML execution provider on macOS and iOS? &mdash; sherpa 1.3 documentation</title>
+      <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
+      <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
+      <link rel="stylesheet" href="../../_static/copybutton.css" type="text/css" />
+      <link rel="stylesheet" href="../../_static/custom.css" type="text/css" />
+      <link rel="stylesheet" href="../../_static/css/user.define.css" type="text/css" />
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
+        <script src="../../_static/jquery.js"></script>
+        <script src="../../_static/underscore.js"></script>
+        <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="../../_static/doctools.js"></script>
+        <script src="../../_static/clipboard.min.js"></script>
+        <script src="../../_static/copybutton.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="How do I configure the NNAPI execution provider on Android?" href="nnapi-provider-config.html" />
+    <link rel="prev" title="How do I configure CUDA for Whisper and FireRedASR?" href="cuda-provider-config.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+            <a href="../../index.html" class="icon icon-home"> sherpa
+          </a>
+              <div class="version">
+                1.3
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../intro.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../pdf.html">Download pdf</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../social-groups.html">Social groups</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../huggingface/index.html">Run Next-gen Kaldi in your browser</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../pretrained-models.html">Pre-trained models</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">k2-fsa/sherpa</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../sherpa/index.html">sherpa</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">k2-fsa/sherpa-ncnn</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../ncnn/index.html">sherpa-ncnn</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">k2-fsa/sherpa-onnx</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">sherpa-onnx</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/index.html">Tutorials</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../install/index.html">Installation</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Frequently Asked Question (FAQs)</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="diff-online-offline.html">在线、离线、流式、非流式的区别</a></li>
+<li class="toctree-l3"><a class="reference internal" href="change-kotlin-and-java-package-name.html">How to change the package name of our kotlin and/or java API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="fix-libasound-module-conf-pulse.html">Cannot open shared library libasound_module_conf_pulse.so</a></li>
+<li class="toctree-l3"><a class="reference internal" href="fix-tts-encoding-for-chinese-models.html">TTS 中文模型没有声音</a></li>
+<li class="toctree-l3"><a class="reference internal" href="fix-libtoolize.html">./gitcompile: line 89: libtoolize: command not found</a></li>
+<li class="toctree-l3"><a class="reference internal" href="static-onnxruntime-linux-x64.html">undefined reference to `std::__throw_bad_array_new_length()’</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cann.html">error while loading shared libraries: libascendcl.so</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tts-ios-add-folder.html">SherpaOnnxTts.app/espeak-ng-data/phontab’ does not exist. Please check –vits-data-dir</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reduce-memory-usage.html">Memory usage stays high after decoding long audio files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cuda-provider-config.html">How do I configure CUDA for Whisper and FireRedASR?</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">How do I configure the Core ML execution provider on macOS and iOS?</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#requirements">Requirements</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#create-a-configuration-file">Create a configuration file</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#use-it-from-python-or-the-command-line">Use it from Python or the command line</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#supported-options">Supported options</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#select-cpu-gpu-or-neural-engine">Select CPU, GPU or Neural Engine</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#check-where-operators-run">Check where operators run</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#registration-failures-and-cpu-fallback">Registration failures and CPU fallback</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#cache-compiled-models">Cache compiled models</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="nnapi-provider-config.html">How do I configure the NNAPI execution provider on Android?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="xnnpack-provider-config.html">How do I configure the XNNPACK execution provider?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="whisper-token-limit.html">Why is Whisper output truncated on long clips or non-Latin scripts?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="keep-leading-punctuation.html">How do I keep leading punctuation in streaming ASR results?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="keep-encoder-states.html">How do I keep encoder states after an endpoint in streaming ASR?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="conv-free-decoder.html">Transducer decoding is slow with many concurrent streams on GPU</a></li>
+<li class="toctree-l3"><a class="reference internal" href="update-v1.x-to-v2.x-espeak-ng.html">How to use espeak-ng with sherpa-onnx v2.x</a></li>
+<li class="toctree-l3"><a class="reference internal" href="index.html#oserror-portaudio-library-not-found">OSError: PortAudio library not found</a></li>
+<li class="toctree-l3"><a class="reference internal" href="index.html#imports-github-com-k2-fsa-sherpa-onnx-go-linux-build-constraints-exclude-all-go-files">imports github.com/k2-fsa/sherpa-onnx-go-linux: build constraints exclude all Go files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="index.html#external-buffers-are-not-allowed">External buffers are not allowed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="index.html#the-given-version-17-is-not-supported-only-version-1-to-10-is-supported-in-this-build">The given version [17] is not supported, only version 1 to 10 is supported in this build</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../python/index.html">Python</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/index.html">C API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../java-api/index.html">Java API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../javascript-api/index.html">Javascript API (Node-Addon)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../kotlin-api/index.html">Kotlin API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../swift-api/index.html">Swift API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../go-api/index.html">Go API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../rust-api/index.html">Rust API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../csharp-api/index.html">C# API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pascal-api/index.html">Pascal API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../lazarus/index.html">Lazarus</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../wasm/index.html">WebAssembly</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../android/index.html">Android</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../harmony-os/index.html">HarmonyOS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ios/index.html">iOS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../flutter/index.html">Flutter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tauri/index.html">Tauri Desktop Apps</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../websocket/index.html">WebSocket</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../hotwords/index.html">Hotwords (Contextual biasing)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../kws/index.html">Keyword spotting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../punctuation/index.html">Punctuation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../diacritization/index.html">Diacritization (Arabic Tashkeel)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../audio-tagging/index.html">Audio tagging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../spoken-language-identification/index.html">Spoken language identification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../vad/index.html">VAD</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../medasr/index.html">Google MedASR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../w2v-bert/index.html">w2v-BERT 2.0 CTC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pretrained_models/index.html">Pre-trained models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pretrained_models/whisper/index.html">Whisper</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../moonshine/index.html">Moonshine</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../omnilingual-asr/index.html">Omnilingual ASR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sense-voice/index.html">SenseVoice</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cohere_transcribe/index.html">Cohere Transcribe</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../funasr-nano/index.html">FunASR Nano</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../qwen3-asr/index.html">Qwen3-ASR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../paraformer/index.html">Paraformer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nemo/index.html">NeMo</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../FireRedAsr/index.html">FireRedAsr</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Dolphin/index.html">Dolphin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../vosk/index.html">Vosk (Kaldi nnet3)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../homophone-replacer/index.html">拼音词组匹配替换</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../speaker-diarization/index.html">Speaker Diarization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../speaker-identification/index.html">Speaker Identification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../speech-enhancement/index.html">Speech enhancement</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../source-separation/index.html">Source separation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../qnn/index.html">Qualcomm NPU (QNN, HTP)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../rknn/index.html">rknn</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../spacemit/index.html">SpacemiT CPUs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ascend/index.html">Ascend NPU (昇腾 NPU)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tts/index.html">Text-to-speech (TTS)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../forced-alignment/index.html">Forced alignment</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Triton</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../triton/overview.html">Triton</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">sherpa</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content style-external-links">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home"></a> &raquo;</li>
+          <li><a href="../index.html">sherpa-onnx</a> &raquo;</li>
+          <li><a href="index.html">Frequently Asked Question (FAQs)</a> &raquo;</li>
+      <li>How do I configure the Core ML execution provider on macOS and iOS?</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/k2-fsa/sherpa/blob/master/docs/source/onnx/faqs/coreml-provider-config.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="how-do-i-configure-the-core-ml-execution-provider-on-macos-and-ios">
+<span id="sherpa-onnx-coreml-provider-config"></span><h1>How do I configure the Core ML execution provider on macOS and iOS?<a class="headerlink" href="#how-do-i-configure-the-core-ml-execution-provider-on-macos-and-ios" title="Permalink to this heading"></a></h1>
+<p>Use <code class="docutils literal notranslate"><span class="pre">provider=&quot;coreml&quot;</span></code> to run models with the ONNX Runtime Core ML
+execution provider. To pass Core ML options, use
+<code class="docutils literal notranslate"><span class="pre">provider=&quot;coreml:/path/to/coreml.config&quot;</span></code>. This is the same
+<code class="docutils literal notranslate"><span class="pre">provider:config-file</span></code> syntax used by <a class="reference internal" href="cuda-provider-config.html#sherpa-onnx-cuda-provider-config"><span class="std std-ref">How do I configure CUDA for Whisper and FireRedASR?</span></a>.
+Every API that accepts a provider string accepts it.</p>
+<p>Forwarding Core ML options from a file requires a build containing
+<a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/pull/4353">sherpa-onnx PR #4353</a>.
+<code class="docutils literal notranslate"><span class="pre">v2.0.3</span></code> and earlier do not contain it. For a source build, use commit
+<a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/commit/a9aaed6b6d42aa79830b83d04ae43f788542af2d">a9aaed6</a>
+or a later commit. Older builds read the file but register Core ML with its
+default options.</p>
+<section id="requirements">
+<h2>Requirements<a class="headerlink" href="#requirements" title="Permalink to this heading"></a></h2>
+<ul class="simple">
+<li><p>Core ML is available only on macOS and iOS.</p></li>
+<li><p>On macOS, Core ML is disabled when <a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx">sherpa-onnx</a> is linked against a static
+ONNX Runtime, i.e., <code class="docutils literal notranslate"><span class="pre">-DBUILD_SHARED_LIBS=OFF</span></code>. Build with
+<code class="docutils literal notranslate"><span class="pre">-DBUILD_SHARED_LIBS=ON</span></code>. The macOS Python wheels are built this way.</p></li>
+<li><p>Core ML options require ONNX Runtime 1.21 or newer. The default ONNX Runtime
+used by <a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx">sherpa-onnx</a> meets this. If you build against an older ONNX Runtime
+(<code class="docutils literal notranslate"><span class="pre">SHERPA_ONNX_ONNXRUNTIME_DIR</span></code>), the options are logged as ignored and Core
+ML is registered with its default options.</p></li>
+</ul>
+</section>
+<section id="create-a-configuration-file">
+<h2>Create a configuration file<a class="headerlink" href="#create-a-configuration-file" title="Permalink to this heading"></a></h2>
+<p>Save the following as <code class="docutils literal notranslate"><span class="pre">coreml.config</span></code>:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span># Let Core ML use the CPU and the Neural Engine, but not the GPU.
+MLComputeUnits=CPUAndNeuralEngine
+</pre></div>
+</div>
+<p>The file uses one <code class="docutils literal notranslate"><span class="pre">key=value</span></code> pair per line. Empty lines and lines starting
+with <code class="docutils literal notranslate"><span class="pre">#</span></code> are ignored. A relative path is resolved from the application’s
+working directory. A missing or unreadable file terminates the process.</p>
+</section>
+<section id="use-it-from-python-or-the-command-line">
+<h2>Use it from Python or the command line<a class="headerlink" href="#use-it-from-python-or-the-command-line" title="Permalink to this heading"></a></h2>
+<p>For example, download <a class="reference internal" href="../moonshine/models.html#sherpa-onnx-moonshine-tiny-en-int8"><span class="std std-ref">sherpa-onnx-moonshine-tiny-en-int8</span></a>, then run:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./build/bin/sherpa-onnx-offline<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--provider<span class="o">=</span><span class="s2">"coreml:./coreml.config"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--moonshine-preprocessor<span class="o">=</span>./sherpa-onnx-moonshine-tiny-en-int8/preprocess.onnx<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--moonshine-encoder<span class="o">=</span>./sherpa-onnx-moonshine-tiny-en-int8/encode.int8.onnx<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--moonshine-uncached-decoder<span class="o">=</span>./sherpa-onnx-moonshine-tiny-en-int8/uncached_decode.int8.onnx<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--moonshine-cached-decoder<span class="o">=</span>./sherpa-onnx-moonshine-tiny-en-int8/cached_decode.int8.onnx<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--tokens<span class="o">=</span>./sherpa-onnx-moonshine-tiny-en-int8/tokens.txt<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>./sherpa-onnx-moonshine-tiny-en-int8/test_wavs/0.wav
+</pre></div>
+</div>
+<p>The equivalent Python code is:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sherpa_onnx</span>
+
+<span class="n">recognizer</span> <span class="o">=</span> <span class="n">sherpa_onnx</span><span class="o">.</span><span class="n">OfflineRecognizer</span><span class="o">.</span><span class="n">from_moonshine</span><span class="p">(</span>
+    <span class="n">preprocessor</span><span class="o">=</span><span class="s2">"./sherpa-onnx-moonshine-tiny-en-int8/preprocess.onnx"</span><span class="p">,</span>
+    <span class="n">encoder</span><span class="o">=</span><span class="s2">"./sherpa-onnx-moonshine-tiny-en-int8/encode.int8.onnx"</span><span class="p">,</span>
+    <span class="n">uncached_decoder</span><span class="o">=</span><span class="s2">"./sherpa-onnx-moonshine-tiny-en-int8/uncached_decode.int8.onnx"</span><span class="p">,</span>
+    <span class="n">cached_decoder</span><span class="o">=</span><span class="s2">"./sherpa-onnx-moonshine-tiny-en-int8/cached_decode.int8.onnx"</span><span class="p">,</span>
+    <span class="n">tokens</span><span class="o">=</span><span class="s2">"./sherpa-onnx-moonshine-tiny-en-int8/tokens.txt"</span><span class="p">,</span>
+    <span class="n">provider</span><span class="o">=</span><span class="s2">"coreml:./coreml.config"</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="supported-options">
+<h2>Supported options<a class="headerlink" href="#supported-options" title="Permalink to this heading"></a></h2>
+<p>The following keys are applied by <a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx">sherpa-onnx</a> to the ONNX Runtime session
+and are not passed to Core ML: <code class="docutils literal notranslate"><span class="pre">DEBUG</span></code>, <code class="docutils literal notranslate"><span class="pre">GraphOptimizationLevel</span></code>,
+<code class="docutils literal notranslate"><span class="pre">LogSeverityLevel</span></code>, <code class="docutils literal notranslate"><span class="pre">ProfilingFilePrefix</span></code>, <code class="docutils literal notranslate"><span class="pre">EnableMemPattern</span></code>,
+<code class="docutils literal notranslate"><span class="pre">EnableCpuMemArena</span></code> and keys prefixed with <code class="docutils literal notranslate"><span class="pre">SessionConfig.</span></code>.</p>
+<p>All other keys are passed to Core ML unchanged. ONNX Runtime accepts:</p>
+<table class="colwidths-given docutils align-default">
+<colgroup>
+<col style="width: 35%" />
+<col style="width: 65%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Key</p></th>
+<th class="head"><p>Values (ONNX Runtime default in bold)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ModelFormat</span></code></p></td>
+<td><p><strong>NeuralNetwork</strong>, <code class="docutils literal notranslate"><span class="pre">MLProgram</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MLComputeUnits</span></code></p></td>
+<td><p><strong>ALL</strong>, <code class="docutils literal notranslate"><span class="pre">CPUOnly</span></code>, <code class="docutils literal notranslate"><span class="pre">CPUAndGPU</span></code>, <code class="docutils literal notranslate"><span class="pre">CPUAndNeuralEngine</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">RequireStaticInputShapes</span></code></p></td>
+<td><p><strong>0</strong>, <code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">EnableOnSubgraphs</span></code></p></td>
+<td><p><strong>0</strong>, <code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SpecializationStrategy</span></code></p></td>
+<td><p><strong>Default</strong>, <code class="docutils literal notranslate"><span class="pre">FastPrediction</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ProfileComputePlan</span></code></p></td>
+<td><p><strong>0</strong>, <code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">AllowLowPrecisionAccumulationOnGPU</span></code></p></td>
+<td><p><strong>0</strong>, <code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ModelCacheDirectory</span></code></p></td>
+<td><p>A directory path. Empty (the default) disables the cache.</p></td>
+</tr>
+</tbody>
+</table>
+<p>See the <a class="reference external" href="https://onnxruntime.ai/docs/execution-providers/CoreML-ExecutionProvider.html#available-options-new-api">ONNX Runtime Core ML execution-provider options</a>
+for what each option does and which OS versions it needs. <code class="docutils literal notranslate"><span class="pre">provider=&quot;coreml&quot;</span></code>
+without a file, or a file containing only the session keys above, uses these
+defaults.</p>
+</section>
+<section id="select-cpu-gpu-or-neural-engine">
+<h2>Select CPU, GPU or Neural Engine<a class="headerlink" href="#select-cpu-gpu-or-neural-engine" title="Permalink to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">MLComputeUnits</span></code> restricts the devices Core ML may use:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span># One of: ALL, CPUOnly, CPUAndGPU, CPUAndNeuralEngine
+MLComputeUnits=CPUAndGPU
+</pre></div>
+</div>
+<p>It does not force operators onto the GPU or the Neural Engine. Core ML decides
+where each operator runs and may keep some on the CPU. Only operators that the
+Core ML execution provider supports are assigned to Core ML; ONNX Runtime runs
+the remaining operators with its CPU execution provider. Whether Core ML is
+faster than <code class="docutils literal notranslate"><span class="pre">provider=&quot;cpu&quot;</span></code> depends on the model and the device, so measure
+both.</p>
+<p><code class="docutils literal notranslate"><span class="pre">MLComputeUnits=CPUAndNeuralEngine</span></code> is rejected on devices without a Neural
+Engine. See the next section for what happens then.</p>
+</section>
+<section id="check-where-operators-run">
+<h2>Check where operators run<a class="headerlink" href="#check-where-operators-run" title="Permalink to this heading"></a></h2>
+<ul class="simple">
+<li><p>ONNX Runtime logs how many nodes it assigns to Core ML. It logs this at the
+warning level when the graph is split into more than one Core ML partition.
+Add <code class="docutils literal notranslate"><span class="pre">LogSeverityLevel=1</span></code> to the file to also see it otherwise.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ProfileComputePlan=1</span></code> logs the device Core ML selects for each operator
+and its estimated cost. It requires <code class="docutils literal notranslate"><span class="pre">ModelFormat=MLProgram</span></code> and
+macOS 14.4 or iOS 17.4 or newer.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ProfilingFilePrefix=prof</span></code> writes ONNX Runtime profiles named
+<code class="docutils literal notranslate"><span class="pre">prof_&lt;timestamp&gt;.json</span></code>, which show the execution provider of each node.
+Each Core ML partition appears as a single node, without the device Core ML
+uses inside it.</p></li>
+</ul>
+</section>
+<section id="registration-failures-and-cpu-fallback">
+<h2>Registration failures and CPU fallback<a class="headerlink" href="#registration-failures-and-cpu-fallback" title="Permalink to this heading"></a></h2>
+<p>If Core ML cannot be registered, <a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx">sherpa-onnx</a> logs an error starting with
+<code class="docutils literal notranslate"><span class="pre">Failed</span> <span class="pre">to</span> <span class="pre">enable</span> <span class="pre">CoreML</span></code> and the model runs on the CPU. This happens, for
+example, when ONNX Runtime rejects a key or value in the file, or when Core ML
+is not available in the ONNX Runtime build. Check the log: a correct result
+alone does not show that Core ML was used.</p>
+<p>Errors that Core ML reports later, while it compiles the model, are not
+covered by this fallback: creating the recognizer fails with an exception.
+For example, with <code class="docutils literal notranslate"><span class="pre">ModelFormat=MLProgram</span></code> alone, Core ML fails to compile
+<a class="reference internal" href="../moonshine/models.html#sherpa-onnx-moonshine-tiny-en-int8"><span class="std std-ref">sherpa-onnx-moonshine-tiny-en-int8</span></a> with
+<code class="docutils literal notranslate"><span class="pre">Error</span> <span class="pre">compiling</span> <span class="pre">model:</span> <span class="pre">Failed</span> <span class="pre">to</span> <span class="pre">parse</span> <span class="pre">the</span> <span class="pre">model</span> <span class="pre">specification</span></code>. For this
+model, removing <code class="docutils literal notranslate"><span class="pre">ModelFormat=MLProgram</span></code> or adding
+<code class="docutils literal notranslate"><span class="pre">RequireStaticInputShapes=1</span></code> avoids the error.</p>
+</section>
+<section id="cache-compiled-models">
+<h2>Cache compiled models<a class="headerlink" href="#cache-compiled-models" title="Permalink to this heading"></a></h2>
+<p>Without a cache, Core ML converts and compiles the model every time a session
+is created. To reuse the result, set:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>MLComputeUnits=CPUAndNeuralEngine
+ModelCacheDirectory=/path/to/coreml-cache
+</pre></div>
+</div>
+<p>The directory must be writable by the application. Each model file gets its
+own entry in it.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>ONNX Runtime does not detect model changes and never deletes cache entries.
+A stale entry silently runs the old model.</p>
+</div>
+<p>The cache entry is keyed by:</p>
+<ul class="simple">
+<li><p>the <code class="docutils literal notranslate"><span class="pre">COREML_CACHE_KEY</span></code> entry in the model’s <code class="docutils literal notranslate"><span class="pre">metadata_props</span></code>, if
+present;</p></li>
+<li><p>otherwise, the model’s file path. Replacing a file at the same path reuses
+the old entry;</p></li>
+<li><p>otherwise, for a model loaded from memory instead of a file path, the
+graph’s input and node output names. Different models with the same names
+share an entry.</p></li>
+</ul>
+<p>Clear the cache directory whenever you change a model, ONNX Runtime, or the
+Core ML options. Use a separate directory for each set of models.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="cuda-provider-config.html" class="btn btn-neutral float-left" title="How do I configure CUDA for Whisper and FireRedASR?" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="nnapi-provider-config.html" class="btn btn-neutral float-right" title="How do I configure the NNAPI execution provider on Android?" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2022-2026, sherpa development team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+ <script type="text/javascript">
+    $(document).ready(function() {
+        $(".toggle > *").hide();
+        $(".toggle .header").show();
+        $(".toggle .header").click(function() {
+            $(this).parent().children().not(".header").toggle(400);
+            $(this).parent().children(".header").toggleClass("open");
+        })
+    });
+</script>
+
+
+</body>
+</html>

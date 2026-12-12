@@ -1,0 +1,425 @@
+<!-- see https://stackoverflow.com/questions/2454577/sphinx-restructuredtext-show-hide-code-snippets -->
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diacritization (Arabic Tashkeel) &mdash; sherpa 1.3 documentation</title>
+      <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
+      <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
+      <link rel="stylesheet" href="../../_static/copybutton.css" type="text/css" />
+      <link rel="stylesheet" href="../../_static/custom.css" type="text/css" />
+      <link rel="stylesheet" href="../../_static/css/user.define.css" type="text/css" />
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
+        <script src="../../_static/jquery.js"></script>
+        <script src="../../_static/underscore.js"></script>
+        <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="../../_static/doctools.js"></script>
+        <script src="../../_static/clipboard.min.js"></script>
+        <script src="../../_static/copybutton.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Audio tagging" href="../audio-tagging/index.html" />
+    <link rel="prev" title="Pre-trained models" href="../punctuation/pretrained_models.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+            <a href="../../index.html" class="icon icon-home"> sherpa
+          </a>
+              <div class="version">
+                1.3
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../intro.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../pdf.html">Download pdf</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../social-groups.html">Social groups</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../huggingface/index.html">Run Next-gen Kaldi in your browser</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../pretrained-models.html">Pre-trained models</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">k2-fsa/sherpa</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../sherpa/index.html">sherpa</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">k2-fsa/sherpa-ncnn</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../ncnn/index.html">sherpa-ncnn</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">k2-fsa/sherpa-onnx</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">sherpa-onnx</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/index.html">Tutorials</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../install/index.html">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../faqs/index.html">Frequently Asked Question (FAQs)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../python/index.html">Python</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/index.html">C API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../java-api/index.html">Java API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../javascript-api/index.html">Javascript API (Node-Addon)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../kotlin-api/index.html">Kotlin API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../swift-api/index.html">Swift API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../go-api/index.html">Go API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../rust-api/index.html">Rust API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../csharp-api/index.html">C# API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pascal-api/index.html">Pascal API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../lazarus/index.html">Lazarus</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../wasm/index.html">WebAssembly</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../android/index.html">Android</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../harmony-os/index.html">HarmonyOS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ios/index.html">iOS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../flutter/index.html">Flutter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tauri/index.html">Tauri Desktop Apps</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../websocket/index.html">WebSocket</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../hotwords/index.html">Hotwords (Contextual biasing)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../kws/index.html">Keyword spotting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../punctuation/index.html">Punctuation</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Diacritization (Arabic Tashkeel)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#model-format-and-behavior">Model format and behavior</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#quick-start-cli">Quick start (CLI)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#python-api">Python API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#c-api">C API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#configuration-fields">Configuration fields</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#examples">Examples</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../audio-tagging/index.html">Audio tagging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../spoken-language-identification/index.html">Spoken language identification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../vad/index.html">VAD</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../medasr/index.html">Google MedASR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../w2v-bert/index.html">w2v-BERT 2.0 CTC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pretrained_models/index.html">Pre-trained models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pretrained_models/whisper/index.html">Whisper</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../moonshine/index.html">Moonshine</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../omnilingual-asr/index.html">Omnilingual ASR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sense-voice/index.html">SenseVoice</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cohere_transcribe/index.html">Cohere Transcribe</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../funasr-nano/index.html">FunASR Nano</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../qwen3-asr/index.html">Qwen3-ASR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../paraformer/index.html">Paraformer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nemo/index.html">NeMo</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../FireRedAsr/index.html">FireRedAsr</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Dolphin/index.html">Dolphin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../vosk/index.html">Vosk (Kaldi nnet3)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../homophone-replacer/index.html">拼音词组匹配替换</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../speaker-diarization/index.html">Speaker Diarization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../speaker-identification/index.html">Speaker Identification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../speech-enhancement/index.html">Speech enhancement</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../source-separation/index.html">Source separation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../qnn/index.html">Qualcomm NPU (QNN, HTP)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../rknn/index.html">rknn</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../spacemit/index.html">SpacemiT CPUs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ascend/index.html">Ascend NPU (昇腾 NPU)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tts/index.html">Text-to-speech (TTS)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../forced-alignment/index.html">Forced alignment</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Triton</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../triton/overview.html">Triton</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">sherpa</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content style-external-links">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home"></a> &raquo;</li>
+          <li><a href="../index.html">sherpa-onnx</a> &raquo;</li>
+      <li>Diacritization (Arabic Tashkeel)</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/k2-fsa/sherpa/blob/master/docs/source/onnx/diacritization/index.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="diacritization-arabic-tashkeel">
+<span id="onnx-diacritization"></span><h1>Diacritization (Arabic Tashkeel)<a class="headerlink" href="#diacritization-arabic-tashkeel" title="Permalink to this heading"></a></h1>
+<p>This section describes how to add Arabic diacritics (tashkeel) to plain Arabic
+text with <a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx">sherpa-onnx</a> using the offline diacritization API.</p>
+<p>At present, <a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx">sherpa-onnx</a> supports the <strong>CATT (Context-Aware Transformer for
+Tashkeel)</strong> Encoder-Only ONNX model from
+<a class="reference external" href="https://github.com/abjadai/catt">abjadai/catt</a>, which consists of two ONNX
+files:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">encoder.onnx</span></code>: transformer encoder mapping character IDs to contextual
+hidden states.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">decoder.onnx</span></code>: non-autoregressive classifier head predicting a tashkeel
+label for each character position.</p></li>
+</ul>
+</div></blockquote>
+<p>The model implementation in <a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx">sherpa-onnx</a> is in:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/blob/master/sherpa-onnx/csrc/offline-diacritization.h">https://github.com/k2-fsa/sherpa-onnx/blob/master/sherpa-onnx/csrc/offline-diacritization.h</a></p></li>
+<li><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/blob/master/sherpa-onnx/csrc/offline-diacritization-catt-impl.h">https://github.com/k2-fsa/sherpa-onnx/blob/master/sherpa-onnx/csrc/offline-diacritization-catt-impl.h</a></p></li>
+<li><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/blob/master/sherpa-onnx/csrc/offline-catt-model.h">https://github.com/k2-fsa/sherpa-onnx/blob/master/sherpa-onnx/csrc/offline-catt-model.h</a></p></li>
+</ul>
+</div></blockquote>
+<section id="model-format-and-behavior">
+<h2>Model format and behavior<a class="headerlink" href="#model-format-and-behavior" title="Permalink to this heading"></a></h2>
+<p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx">sherpa-onnx</a> preprocesses input text with <code class="docutils literal notranslate"><span class="pre">TashkeelTokenizer</span></code> before
+running the CATT encoder and decoder:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p><strong>Text normalization</strong>: <code class="docutils literal notranslate"><span class="pre">CleanText</span></code> first strips tatweel (<code class="docutils literal notranslate"><span class="pre">U+0640</span></code>),
+maps alef wasla (<code class="docutils literal notranslate"><span class="pre">U+0671</span></code>) to plain alef (<code class="docutils literal notranslate"><span class="pre">U+0627</span></code>), and decomposes
+only the four isolated lam-alef presentation ligatures (<code class="docutils literal notranslate"><span class="pre">U+FEF5</span></code>,
+<code class="docutils literal notranslate"><span class="pre">U+FEF7</span></code>, <code class="docutils literal notranslate"><span class="pre">U+FEF9</span></code>, <code class="docutils literal notranslate"><span class="pre">U+FEFB</span></code>) into lam (<code class="docutils literal notranslate"><span class="pre">U+0644</span></code>) plus the
+corresponding alef variant (<code class="docutils literal notranslate"><span class="pre">U+0622</span></code>, <code class="docutils literal notranslate"><span class="pre">U+0623</span></code>, <code class="docutils literal notranslate"><span class="pre">U+0625</span></code>,
+<code class="docutils literal notranslate"><span class="pre">U+0627</span></code>). Other characters are retained by <code class="docutils literal notranslate"><span class="pre">CleanText</span></code> only if they
+are ASCII space (<code class="docutils literal notranslate"><span class="pre">U+0020</span></code>), fall within <code class="docutils literal notranslate"><span class="pre">U+0621</span></code>-<code class="docutils literal notranslate"><span class="pre">U+063A</span></code> or
+<code class="docutils literal notranslate"><span class="pre">U+0641</span></code>-<code class="docutils literal notranslate"><span class="pre">U+0652</span></code> (standard Arabic letters and tashkeel marks), or are
+dagger alef (<code class="docutils literal notranslate"><span class="pre">U+0670</span></code>). All other characters, including non-isolated
+lam-alef forms (such as final lam-alef <code class="docutils literal notranslate"><span class="pre">U+FEFC</span></code>), extended Arabic letters
+outside those ranges (such as <code class="docutils literal notranslate"><span class="pre">U+06A4</span></code>), digits, Latin letters, and
+punctuation, are replaced with an ASCII space; <code class="docutils literal notranslate"><span class="pre">CleanText</span></code> then collapses
+consecutive spaces to one and trims leading and trailing spaces. Next,
+<code class="docutils literal notranslate"><span class="pre">Encode</span></code> strips dagger alef (<code class="docutils literal notranslate"><span class="pre">U+0670</span></code>) and <code class="docutils literal notranslate"><span class="pre">SplitTashkeelFromText</span></code>
+strips tashkeel marks (<code class="docutils literal notranslate"><span class="pre">U+064B</span></code>-<code class="docutils literal notranslate"><span class="pre">U+0652</span></code>) without re-collapsing spaces,
+so a standalone dagger alef or tashkeel mark surrounded by spaces (for
+example <code class="docutils literal notranslate"><span class="pre">ب</span> <span class="pre">ٰ</span> <span class="pre">ب</span></code>) can leave consecutive or edge space tokens in the model
+input. Unsupported characters are omitted before inference, and one
+appearing inside a word splits that word.</p></li>
+<li><p><strong>Existing diacritics</strong>: any existing tashkeel marks
+(<code class="docutils literal notranslate"><span class="pre">U+064B</span></code>-<code class="docutils literal notranslate"><span class="pre">U+0652</span></code>) in the input are stripped during tokenization and
+predicted fresh by the model; space positions are always assigned
+no-tashkeel (<code class="docutils literal notranslate"><span class="pre">&lt;NT&gt;</span></code>).</p></li>
+<li><p><strong>Empty or tokenless inputs</strong>: an empty input returns an empty string; an
+input that produces no tokens between BOS and EOS is returned unchanged
+without running model inference.</p></li>
+</ul>
+</div></blockquote>
+</section>
+<section id="quick-start-cli">
+<h2>Quick start (CLI)<a class="headerlink" href="#quick-start-cli" title="Permalink to this heading"></a></h2>
+<p>Download and extract the pre-trained CATT Encoder-Only ONNX model:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>-fSL<span class="w"> </span>-O<span class="w"> </span>https://github.com/abjadai/catt/releases/download/v2/eo_model_onnx.zip
+unzip<span class="w"> </span>eo_model_onnx.zip<span class="w"> </span>-d<span class="w"> </span>catt_eo_model_onnx
+rm<span class="w"> </span>eo_model_onnx.zip
+</pre></div>
+</div>
+<p>Run <code class="docutils literal notranslate"><span class="pre">sherpa-onnx-offline-diacritization</span></code> (adjust
+<code class="docutils literal notranslate"><span class="pre">/path/to/sherpa-onnx/build/bin/sherpa-onnx-offline-diacritization</span></code> to match
+your build):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>/path/to/sherpa-onnx/build/bin/sherpa-onnx-offline-diacritization<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--catt-encoder<span class="o">=</span>./catt_eo_model_onnx/encoder.onnx<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--catt-decoder<span class="o">=</span>./catt_eo_model_onnx/decoder.onnx<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s1">'اللغة العربية من أقدم اللغات السامية'</span>
+</pre></div>
+</div>
+<p>You should see output similar to the following:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">sherpa</span><span class="o">-</span><span class="n">onnx</span><span class="o">/</span><span class="n">csrc</span><span class="o">/</span><span class="n">parse</span><span class="o">-</span><span class="n">options</span><span class="o">.</span><span class="n">cc</span><span class="p">:</span><span class="n">Read</span><span class="p">:</span><span class="mi">379</span> <span class="o">/</span><span class="n">path</span><span class="o">/</span><span class="n">to</span><span class="o">/</span><span class="n">sherpa</span><span class="o">-</span><span class="n">onnx</span><span class="o">/</span><span class="n">build</span><span class="o">/</span><span class="nb">bin</span><span class="o">/</span><span class="n">sherpa</span><span class="o">-</span><span class="n">onnx</span><span class="o">-</span><span class="n">offline</span><span class="o">-</span><span class="n">diacritization</span> <span class="o">--</span><span class="n">catt</span><span class="o">-</span><span class="n">encoder</span><span class="o">=./</span><span class="n">catt_eo_model_onnx</span><span class="o">/</span><span class="n">encoder</span><span class="o">.</span><span class="n">onnx</span> <span class="o">--</span><span class="n">catt</span><span class="o">-</span><span class="n">decoder</span><span class="o">=./</span><span class="n">catt_eo_model_onnx</span><span class="o">/</span><span class="n">decoder</span><span class="o">.</span><span class="n">onnx</span> <span class="s1">'اللغة العربية من أقدم اللغات السامية'</span>
+
+<span class="n">OfflineDiacritizationConfig</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="n">OfflineDiacritizationModelConfig</span><span class="p">(</span><span class="n">catt_encoder</span><span class="o">=</span><span class="s2">"./catt_eo_model_onnx/encoder.onnx"</span><span class="p">,</span> <span class="n">catt_decoder</span><span class="o">=</span><span class="s2">"./catt_eo_model_onnx/decoder.onnx"</span><span class="p">,</span> <span class="n">num_threads</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">debug</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">provider</span><span class="o">=</span><span class="s2">"cpu"</span><span class="p">))</span>
+<span class="n">Creating</span> <span class="n">OfflineDiacritization</span><span class="o">...</span>
+<span class="n">Started</span>
+<span class="n">Done</span>
+<span class="n">Num</span> <span class="n">threads</span><span class="p">:</span> <span class="mi">1</span>
+<span class="n">Elapsed</span> <span class="n">milliseconds</span><span class="p">:</span> <span class="mi">14</span>
+<span class="n">Input</span> <span class="n">text</span><span class="p">:</span> <span class="n">اللغة</span> <span class="n">العربية</span> <span class="n">من</span> <span class="n">أقدم</span> <span class="n">اللغات</span> <span class="n">السامية</span>
+<span class="n">Output</span> <span class="n">text</span><span class="p">:</span> <span class="n">اللُّغَةُ</span> <span class="n">الْعَرَبِيَّةُ</span> <span class="n">مِنْ</span> <span class="n">أقْدَمِ</span> <span class="n">اللُّغَاتِ</span> <span class="n">السَّامِيَةِ</span>
+</pre></div>
+</div>
+</section>
+<section id="python-api">
+<h2>Python API<a class="headerlink" href="#python-api" title="Permalink to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">OfflineDiacritization</span></code> is included in <code class="docutils literal notranslate"><span class="pre">sherpa-onnx</span> <span class="pre">&gt;=</span> <span class="pre">2.0.0</span></code> (see
+<a class="reference internal" href="../python/install.html#install-sherpa-onnx-python"><span class="std std-ref">Install the Python Package</span></a>, e.g., <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">sherpa-onnx</span></code>). After
+downloading and extracting <code class="docutils literal notranslate"><span class="pre">eo_model_onnx.zip</span></code> into <code class="docutils literal notranslate"><span class="pre">./catt_eo_model_onnx</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sherpa_onnx</span>
+
+<span class="n">config</span> <span class="o">=</span> <span class="n">sherpa_onnx</span><span class="o">.</span><span class="n">OfflineDiacritizationConfig</span><span class="p">(</span>
+    <span class="n">model</span><span class="o">=</span><span class="n">sherpa_onnx</span><span class="o">.</span><span class="n">OfflineDiacritizationModelConfig</span><span class="p">(</span>
+        <span class="n">catt_encoder</span><span class="o">=</span><span class="s2">"./catt_eo_model_onnx/encoder.onnx"</span><span class="p">,</span>
+        <span class="n">catt_decoder</span><span class="o">=</span><span class="s2">"./catt_eo_model_onnx/decoder.onnx"</span><span class="p">,</span>
+        <span class="n">num_threads</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+        <span class="n">debug</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+        <span class="n">provider</span><span class="o">=</span><span class="s2">"cpu"</span><span class="p">,</span>
+    <span class="p">),</span>
+<span class="p">)</span>
+
+<span class="n">diacrt</span> <span class="o">=</span> <span class="n">sherpa_onnx</span><span class="o">.</span><span class="n">OfflineDiacritization</span><span class="p">(</span><span class="n">config</span><span class="p">)</span>
+<span class="n">text</span> <span class="o">=</span> <span class="s2">"اللغة العربية من أقدم اللغات السامية"</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">diacrt</span><span class="o">.</span><span class="n">add_diacritics</span><span class="p">(</span><span class="n">text</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>You can also run the upstream Python example directly from the directory where
+<code class="docutils literal notranslate"><span class="pre">catt_eo_model_onnx</span></code> was extracted:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="o">[</span><span class="w"> </span>-d<span class="w"> </span>sherpa-onnx<span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">||</span><span class="w"> </span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/k2-fsa/sherpa-onnx
+python3<span class="w"> </span>./sherpa-onnx/python-api-examples/add-diacritics.py
+</pre></div>
+</div>
+</section>
+<section id="c-api">
+<h2>C API<a class="headerlink" href="#c-api" title="Permalink to this heading"></a></h2>
+<p>See <a class="reference internal" href="../c-api/index.html#sherpa-onnx-c-api"><span class="std std-ref">C API</span></a> for building the C API library. Set
+<code class="docutils literal notranslate"><span class="pre">config.model.catt_encoder</span></code> and <code class="docutils literal notranslate"><span class="pre">config.model.catt_decoder</span></code>, then free the
+returned text with <code class="docutils literal notranslate"><span class="pre">SherpaOfflineDiacritizationFreeText()</span></code>:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdint.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;string.h&gt;</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"sherpa-onnx/c-api/c-api.h"</span>
+
+<span class="kt">int32_t</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">SherpaOnnxOfflineDiacritizationConfig</span><span class="w"> </span><span class="n">config</span><span class="p">;</span>
+<span class="w">  </span><span class="n">memset</span><span class="p">(</span><span class="o">&amp;</span><span class="n">config</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">config</span><span class="p">));</span>
+<span class="w">  </span><span class="n">config</span><span class="p">.</span><span class="n">model</span><span class="p">.</span><span class="n">catt_encoder</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"./catt_eo_model_onnx/encoder.onnx"</span><span class="p">;</span>
+<span class="w">  </span><span class="n">config</span><span class="p">.</span><span class="n">model</span><span class="p">.</span><span class="n">catt_decoder</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"./catt_eo_model_onnx/decoder.onnx"</span><span class="p">;</span>
+<span class="w">  </span><span class="n">config</span><span class="p">.</span><span class="n">model</span><span class="p">.</span><span class="n">num_threads</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">  </span><span class="n">config</span><span class="p">.</span><span class="n">model</span><span class="p">.</span><span class="n">debug</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">  </span><span class="n">config</span><span class="p">.</span><span class="n">model</span><span class="p">.</span><span class="n">provider</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"cpu"</span><span class="p">;</span>
+
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="n">SherpaOnnxOfflineDiacritization</span><span class="w"> </span><span class="o">*</span><span class="n">diacrt</span><span class="w"> </span><span class="o">=</span>
+<span class="w">      </span><span class="n">SherpaOnnxCreateOfflineDiacritization</span><span class="p">(</span><span class="o">&amp;</span><span class="n">config</span><span class="p">);</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">diacrt</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">NULL</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">fprintf</span><span class="p">(</span><span class="n">stderr</span><span class="p">,</span><span class="w"> </span><span class="s">"Failed to create offline diacritization</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"اللغة العربية من أقدم اللغات السامية"</span><span class="p">;</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">out</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SherpaOfflineDiacritizationAddDiacritics</span><span class="p">(</span><span class="n">diacrt</span><span class="p">,</span><span class="w"> </span><span class="n">text</span><span class="p">);</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">out</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">NULL</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">fprintf</span><span class="p">(</span><span class="n">stderr</span><span class="p">,</span><span class="w"> </span><span class="s">"Failed to add diacritics</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">SherpaOnnxDestroyOfflineDiacritization</span><span class="p">(</span><span class="n">diacrt</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="n">fprintf</span><span class="p">(</span><span class="n">stdout</span><span class="p">,</span><span class="w"> </span><span class="s">"%s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">out</span><span class="p">);</span>
+
+<span class="w">  </span><span class="n">SherpaOfflineDiacritizationFreeText</span><span class="p">(</span><span class="n">out</span><span class="p">);</span>
+<span class="w">  </span><span class="n">SherpaOnnxDestroyOfflineDiacritization</span><span class="p">(</span><span class="n">diacrt</span><span class="p">);</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="configuration-fields">
+<h2>Configuration fields<a class="headerlink" href="#configuration-fields" title="Permalink to this heading"></a></h2>
+<p>The command-line flags are <code class="docutils literal notranslate"><span class="pre">--catt-encoder</span></code> and <code class="docutils literal notranslate"><span class="pre">--catt-decoder</span></code> (plus
+<code class="docutils literal notranslate"><span class="pre">--num-threads</span></code>, <code class="docutils literal notranslate"><span class="pre">--debug</span></code>, and <code class="docutils literal notranslate"><span class="pre">--provider</span></code>). The corresponding model
+configuration fields across supported language bindings are:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>API</p></th>
+<th class="head"><p>Model config class / struct</p></th>
+<th class="head"><p>Encoder / decoder fields</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>C</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SherpaOnnxOfflineDiacritizationModelConfig</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">catt_encoder</span></code>, <code class="docutils literal notranslate"><span class="pre">catt_decoder</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>C++, Python</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">OfflineDiacritizationModelConfig</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">catt_encoder</span></code>, <code class="docutils literal notranslate"><span class="pre">catt_decoder</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Java (builder)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">OfflineDiacritizationModelConfig.Builder</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">setCattEncoder(...)</span></code>, <code class="docutils literal notranslate"><span class="pre">setCattDecoder(...)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Kotlin</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">OfflineDiacritizationModelConfig</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cattEncoder</span></code>, <code class="docutils literal notranslate"><span class="pre">cattDecoder</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="examples">
+<h2>Examples<a class="headerlink" href="#examples" title="Permalink to this heading"></a></h2>
+<p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx">sherpa-onnx</a> provides offline diacritization examples for:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p><strong>C++</strong>:
+<a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/blob/master/cxx-api-examples/offline-diacritization-cxx-api.cc">https://github.com/k2-fsa/sherpa-onnx/blob/master/cxx-api-examples/offline-diacritization-cxx-api.cc</a></p></li>
+<li><p><strong>Python</strong>:
+<a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/blob/master/python-api-examples/add-diacritics.py">https://github.com/k2-fsa/sherpa-onnx/blob/master/python-api-examples/add-diacritics.py</a></p></li>
+<li><p><strong>Java</strong>:
+<a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/blob/master/java-api-examples/OfflineAddDiacritics.java">https://github.com/k2-fsa/sherpa-onnx/blob/master/java-api-examples/OfflineAddDiacritics.java</a>
+(see also <a class="reference internal" href="../java-api/maven-diacritics.html#java-maven-diacritics"><span class="std std-ref">Maven: Diacritics</span></a>, <a class="reference internal" href="../java-api/gradle-diacritics.html#java-gradle-diacritics"><span class="std std-ref">Gradle: Diacritics</span></a>, and
+<a class="reference internal" href="../java-api/gradle-kts-diacritics.html#java-gradle-kts-diacritics"><span class="std std-ref">Gradle KTS: Diacritics</span></a>)</p></li>
+<li><p><strong>Kotlin</strong>:
+<a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/blob/master/kotlin-api-examples/test_offline_diacritization.kt">https://github.com/k2-fsa/sherpa-onnx/blob/master/kotlin-api-examples/test_offline_diacritization.kt</a></p></li>
+</ul>
+</div></blockquote>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../punctuation/pretrained_models.html" class="btn btn-neutral float-left" title="Pre-trained models" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../audio-tagging/index.html" class="btn btn-neutral float-right" title="Audio tagging" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2022-2026, sherpa development team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+ <script type="text/javascript">
+    $(document).ready(function() {
+        $(".toggle > *").hide();
+        $(".toggle .header").show();
+        $(".toggle .header").click(function() {
+            $(this).parent().children().not(".header").toggle(400);
+            $(this).parent().children(".header").toggleClass("open");
+        })
+    });
+</script>
+
+
+</body>
+</html>

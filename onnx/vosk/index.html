@@ -1,0 +1,800 @@
+<!-- see https://stackoverflow.com/questions/2454577/sphinx-restructuredtext-show-hide-code-snippets -->
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vosk (Kaldi nnet3) &mdash; sherpa 1.3 documentation</title>
+      <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
+      <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
+      <link rel="stylesheet" href="../../_static/copybutton.css" type="text/css" />
+      <link rel="stylesheet" href="../../_static/custom.css" type="text/css" />
+      <link rel="stylesheet" href="../../_static/css/user.define.css" type="text/css" />
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
+        <script src="../../_static/jquery.js"></script>
+        <script src="../../_static/underscore.js"></script>
+        <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="../../_static/doctools.js"></script>
+        <script src="../../_static/clipboard.min.js"></script>
+        <script src="../../_static/copybutton.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="拼音词组匹配替换" href="../homophone-replacer/index.html" />
+    <link rel="prev" title="Pre-trained Models" href="../Dolphin/pretrained.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+            <a href="../../index.html" class="icon icon-home"> sherpa
+          </a>
+              <div class="version">
+                1.3
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../intro.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../pdf.html">Download pdf</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../social-groups.html">Social groups</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../huggingface/index.html">Run Next-gen Kaldi in your browser</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../pretrained-models.html">Pre-trained models</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">k2-fsa/sherpa</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../sherpa/index.html">sherpa</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">k2-fsa/sherpa-ncnn</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../ncnn/index.html">sherpa-ncnn</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">k2-fsa/sherpa-onnx</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">sherpa-onnx</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/index.html">Tutorials</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../install/index.html">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../faqs/index.html">Frequently Asked Question (FAQs)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../python/index.html">Python</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/index.html">C API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../java-api/index.html">Java API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../javascript-api/index.html">Javascript API (Node-Addon)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../kotlin-api/index.html">Kotlin API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../swift-api/index.html">Swift API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../go-api/index.html">Go API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../rust-api/index.html">Rust API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../csharp-api/index.html">C# API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pascal-api/index.html">Pascal API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../lazarus/index.html">Lazarus</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../wasm/index.html">WebAssembly</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../android/index.html">Android</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../harmony-os/index.html">HarmonyOS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ios/index.html">iOS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../flutter/index.html">Flutter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tauri/index.html">Tauri Desktop Apps</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../websocket/index.html">WebSocket</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../hotwords/index.html">Hotwords (Contextual biasing)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../kws/index.html">Keyword spotting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../punctuation/index.html">Punctuation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../diacritization/index.html">Diacritization (Arabic Tashkeel)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../audio-tagging/index.html">Audio tagging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../spoken-language-identification/index.html">Spoken language identification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../vad/index.html">VAD</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../medasr/index.html">Google MedASR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../w2v-bert/index.html">w2v-BERT 2.0 CTC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pretrained_models/index.html">Pre-trained models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pretrained_models/whisper/index.html">Whisper</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../moonshine/index.html">Moonshine</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../omnilingual-asr/index.html">Omnilingual ASR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sense-voice/index.html">SenseVoice</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cohere_transcribe/index.html">Cohere Transcribe</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../funasr-nano/index.html">FunASR Nano</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../qwen3-asr/index.html">Qwen3-ASR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../paraformer/index.html">Paraformer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nemo/index.html">NeMo</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../FireRedAsr/index.html">FireRedAsr</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Dolphin/index.html">Dolphin</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Vosk (Kaldi nnet3)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#pre-trained-models">Pre-trained models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#model-directory-layout-and-behavior">Model directory layout and behavior</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#quick-start-cli">Quick start (CLI)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#streaming-english-vosk-model-small-en-us-0-15-onnx-int8">Streaming English (<code class="docutils literal notranslate"><span class="pre">vosk-model-small-en-us-0.15-onnx-int8</span></code>)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#non-streaming-english-vosk-model-small-en-us-0-15-onnx-int8">Non-streaming English (<code class="docutils literal notranslate"><span class="pre">vosk-model-small-en-us-0.15-onnx-int8</span></code>)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#non-streaming-chinese-vosk-model-small-cn-0-22-onnx-int8">Non-streaming Chinese (<code class="docutils literal notranslate"><span class="pre">vosk-model-small-cn-0.22-onnx-int8</span></code>)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#non-streaming-vietnamese-vosk-model-vn-0-4-onnx-int8">Non-streaming Vietnamese (<code class="docutils literal notranslate"><span class="pre">vosk-model-vn-0.4-onnx-int8</span></code>)</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#python-api">Python API</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#streaming-python-api">Streaming Python API</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#non-streaming-python-api">Non-streaming Python API</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#c-api">C API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#other-language-bindings">Other language bindings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#export-your-own-vosk-kaldi-nnet3-model">Export your own Vosk / Kaldi nnet3 model</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../homophone-replacer/index.html">拼音词组匹配替换</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../speaker-diarization/index.html">Speaker Diarization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../speaker-identification/index.html">Speaker Identification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../speech-enhancement/index.html">Speech enhancement</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../source-separation/index.html">Source separation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../qnn/index.html">Qualcomm NPU (QNN, HTP)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../rknn/index.html">rknn</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../spacemit/index.html">SpacemiT CPUs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ascend/index.html">Ascend NPU (昇腾 NPU)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tts/index.html">Text-to-speech (TTS)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../forced-alignment/index.html">Forced alignment</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Triton</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../triton/overview.html">Triton</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">sherpa</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content style-external-links">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home"></a> &raquo;</li>
+          <li><a href="../index.html">sherpa-onnx</a> &raquo;</li>
+      <li>Vosk (Kaldi nnet3)</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/k2-fsa/sherpa/blob/master/docs/source/onnx/vosk/index.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="vosk-kaldi-nnet3">
+<span id="onnx-vosk"></span><h1>Vosk (Kaldi nnet3)<a class="headerlink" href="#vosk-kaldi-nnet3" title="Permalink to this heading"></a></h1>
+<p>This section describes how to use non-streaming and streaming Kaldi nnet3
+speech recognition models exported from <a class="reference external" href="https://alphacephei.com/vosk/models">Vosk</a>
+with <a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx">sherpa-onnx</a>.</p>
+<p>Support for exported Kaldi nnet3 / Vosk ONNX models (both non-streaming and
+streaming, across C, C++, Python, and all language bindings) was added in
+<a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx">sherpa-onnx</a> <code class="docutils literal notranslate"><span class="pre">v2.0.4</span></code> (<code class="docutils literal notranslate"><span class="pre">v2.0.3</span></code> and earlier releases do not include
+<code class="docutils literal notranslate"><span class="pre">--kaldi-model-dir</span></code>, <code class="docutils literal notranslate"><span class="pre">OfflineRecognizer.from_kaldi()</span></code>, or
+<code class="docutils literal notranslate"><span class="pre">OnlineRecognizer.from_kaldi()</span></code>).</p>
+<p>The model implementation in <a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx">sherpa-onnx</a> is in:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/blob/master/sherpa-onnx/csrc/kaldi-model-config.h">https://github.com/k2-fsa/sherpa-onnx/blob/master/sherpa-onnx/csrc/kaldi-model-config.h</a></p></li>
+<li><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/blob/master/sherpa-onnx/csrc/kaldi-model.h">https://github.com/k2-fsa/sherpa-onnx/blob/master/sherpa-onnx/csrc/kaldi-model.h</a></p></li>
+<li><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/blob/master/sherpa-onnx/csrc/kaldi-decoder.h">https://github.com/k2-fsa/sherpa-onnx/blob/master/sherpa-onnx/csrc/kaldi-decoder.h</a></p></li>
+<li><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/blob/master/sherpa-onnx/csrc/kaldi-stream-state.h">https://github.com/k2-fsa/sherpa-onnx/blob/master/sherpa-onnx/csrc/kaldi-stream-state.h</a></p></li>
+<li><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/blob/master/sherpa-onnx/csrc/offline-recognizer-kaldi-impl.h">https://github.com/k2-fsa/sherpa-onnx/blob/master/sherpa-onnx/csrc/offline-recognizer-kaldi-impl.h</a></p></li>
+<li><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/blob/master/sherpa-onnx/csrc/online-recognizer-kaldi-impl.h">https://github.com/k2-fsa/sherpa-onnx/blob/master/sherpa-onnx/csrc/online-recognizer-kaldi-impl.h</a></p></li>
+</ul>
+</div></blockquote>
+<section id="pre-trained-models">
+<h2>Pre-trained models<a class="headerlink" href="#pre-trained-models" title="Permalink to this heading"></a></h2>
+<p>Pre-trained Vosk ONNX models are hosted in both locations below:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>GitHub Releases: <a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/releases/tag/asr-models">https://github.com/k2-fsa/sherpa-onnx/releases/tag/asr-models</a></p></li>
+<li><p>Hugging Face Hub (full catalog, including archives larger than 2 GB):
+<a class="reference external" href="https://huggingface.co/csukuangfj/vosk-models-onnx">https://huggingface.co/csukuangfj/vosk-models-onnx</a></p></li>
+</ul>
+</div></blockquote>
+<p>Most models are published in two self-contained archives:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">&lt;name&gt;-onnx.zip</span></code>: float32 acoustic model (<code class="docutils literal notranslate"><span class="pre">am/final.onnx</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&lt;name&gt;-onnx-int8.zip</span></code>: per-channel QInt8 quantized acoustic model
+(<code class="docutils literal notranslate"><span class="pre">am/final.int8.onnx</span></code>, with the input affine kept in float32)</p></li>
+</ul>
+</div></blockquote>
+<p><code class="docutils literal notranslate"><span class="pre">vosk-model-small-ko-0.22</span></code> is published as float32 only
+(<code class="docutils literal notranslate"><span class="pre">vosk-model-small-ko-0.22-onnx.zip</span></code>).</p>
+<table class="docutils align-default" id="id3">
+<caption><span class="caption-number">Table 2 </span><span class="caption-text">Available languages and example models</span><a class="headerlink" href="#id3" title="Permalink to this table"></a></caption>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Language</p></th>
+<th class="head"><p>Example compact / lgraph models</p></th>
+<th class="head"><p>Example full models</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Chinese (<code class="docutils literal notranslate"><span class="pre">cn</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">vosk-model-small-cn-0.22</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">vosk-model-cn-0.22</span></code>, <code class="docutils literal notranslate"><span class="pre">vosk-model-cn-kaldi-multicn-0.15</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>German (<code class="docutils literal notranslate"><span class="pre">de</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">vosk-model-small-de-0.15</span></code>, <code class="docutils literal notranslate"><span class="pre">vosk-model-small-de-zamia-0.3</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">vosk-model-de-0.21</span></code>, <code class="docutils literal notranslate"><span class="pre">vosk-model-de-tuda-0.6-900k</span></code> (HF)</p></td>
+</tr>
+<tr class="row-even"><td><p>English (<code class="docutils literal notranslate"><span class="pre">en</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">vosk-model-small-en-us-0.15</span></code>, <code class="docutils literal notranslate"><span class="pre">vosk-model-en-us-0.22-lgraph</span></code>, <code class="docutils literal notranslate"><span class="pre">vosk-model-small-en-in-0.4</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">vosk-model-en-us-0.22</span></code>, <code class="docutils literal notranslate"><span class="pre">vosk-model-en-us-0.42-gigaspeech</span></code> (HF), <code class="docutils literal notranslate"><span class="pre">vosk-model-en-in-0.5</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>French (<code class="docutils literal notranslate"><span class="pre">fr</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">vosk-model-small-fr-0.22</span></code>, <code class="docutils literal notranslate"><span class="pre">vosk-model-small-fr-pguyot-0.3</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">vosk-model-fr-0.22</span></code>, <code class="docutils literal notranslate"><span class="pre">vosk-model-fr-0.6-linto-2.2.0</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Japanese (<code class="docutils literal notranslate"><span class="pre">ja</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">vosk-model-small-ja-0.22</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">vosk-model-ja-0.22</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Korean (<code class="docutils literal notranslate"><span class="pre">ko</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">vosk-model-small-ko-0.22</span></code> (float32 only)</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>Ukrainian (<code class="docutils literal notranslate"><span class="pre">uk</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">vosk-model-small-uk-v3-nano</span></code>, <code class="docutils literal notranslate"><span class="pre">vosk-model-small-uk-v3-small</span></code>, <code class="docutils literal notranslate"><span class="pre">vosk-model-uk-v3-lgraph</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">vosk-model-uk-v3</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Vietnamese (<code class="docutils literal notranslate"><span class="pre">vn</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">vosk-model-small-vn-0.4</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">vosk-model-vn-0.4</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="model-directory-layout-and-behavior">
+<h2>Model directory layout and behavior<a class="headerlink" href="#model-directory-layout-and-behavior" title="Permalink to this heading"></a></h2>
+<p>Exported Vosk ONNX models keep the standard Vosk v2 directory layout, so you
+only pass the model directory (<code class="docutils literal notranslate"><span class="pre">--kaldi-model-dir</span></code> / <code class="docutils literal notranslate"><span class="pre">model_dir</span></code>) and do
+not need a separate <code class="docutils literal notranslate"><span class="pre">tokens.txt</span></code> file:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>model_dir/
+├── am/
+│   ├── final.onnx or final.int8.onnx   # required (int8 preferred if both exist)
+│   └── transition_model.mdl            # required (Kaldi TransitionModel)
+├── conf/
+│   ├── model.conf                      # optional decoder options
+│   └── mfcc.conf                       # optional MFCC options
+├── ivector/
+│   ├── final.ie                        # required i-vector extractor
+│   ├── final.dubm                      # required UBM (DiagGmm)
+│   ├── final.mat                       # required LDA matrix
+│   ├── global_cmvn.stats               # required global CMVN stats
+│   ├── splice.conf                     # optional (default left/right context: 4/4)
+│   └── online_cmvn.conf                # optional running-CMVN options
+└── graph/
+    ├── HCLG.fst                        # large models (takes precedence if present)
+    ├── HCLr.fst + Gr.fst + disambig_tid.int  # lgraph / compact models
+    └── words.txt                       # optional fallback word symbol table
+</pre></div>
+</div>
+<p>Key runtime details:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p><strong>Acoustic model selection</strong>: if both <code class="docutils literal notranslate"><span class="pre">am/final.int8.onnx</span></code> and
+<code class="docutils literal notranslate"><span class="pre">am/final.onnx</span></code> exist in <code class="docutils literal notranslate"><span class="pre">model_dir/am/</span></code>, <code class="docutils literal notranslate"><span class="pre">am/final.int8.onnx</span></code> is
+loaded automatically. Recurrent acoustic models (<code class="docutils literal notranslate"><span class="pre">recurrent=1</span></code> in ONNX
+metadata, such as <code class="docutils literal notranslate"><span class="pre">vosk-model-en-us-0.42-gigaspeech</span></code>) are supported in
+both non-streaming mode (one-shot with zero initial state) and streaming
+mode (carrying recurrent state across chunks).</p></li>
+<li><p><strong>Features and resampling</strong>: audio at any sample rate is resampled
+automatically to the model’s <code class="docutils literal notranslate"><span class="pre">sample_rate</span></code> (which must match
+<code class="docutils literal notranslate"><span class="pre">conf/mfcc.conf</span></code>). MFCC features are extracted with
+<code class="docutils literal notranslate"><span class="pre">kaldi-native-fbank</span></code> <code class="docutils literal notranslate"><span class="pre">OnlineMfcc</span></code> at int16 scale with <code class="docutils literal notranslate"><span class="pre">dither=0.0</span></code>
+for deterministic output (<code class="docutils literal notranslate"><span class="pre">--allow-upsample</span></code>, <code class="docutils literal notranslate"><span class="pre">--allow-downsample</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">--dither</span></code> in <code class="docutils literal notranslate"><span class="pre">conf/mfcc.conf</span></code> are ignored).</p></li>
+<li><p><strong>Streaming decoding and endpointing</strong>: <code class="docutils literal notranslate"><span class="pre">OnlineRecognizer</span></code> runs chunked
+looped-computation decoding (one chunk per <code class="docutils literal notranslate"><span class="pre">DecodeStreams()</span></code> call so
+callers can check <code class="docutils literal notranslate"><span class="pre">IsEndpoint()</span></code> between chunks) with online i-vector
+silence weighting using <code class="docutils literal notranslate"><span class="pre">--endpoint.silence-phones</span></code> from
+<code class="docutils literal notranslate"><span class="pre">conf/model.conf</span></code> (silence weight <code class="docutils literal notranslate"><span class="pre">1e-3</span></code>). Endpoint detection uses
+<code class="docutils literal notranslate"><span class="pre">OnlineRecognizerConfig</span></code>’s endpoint rules (<code class="docutils literal notranslate"><span class="pre">enable_endpoint</span></code>,
+<code class="docutils literal notranslate"><span class="pre">rule1</span></code>, <code class="docutils literal notranslate"><span class="pre">rule2</span></code>, <code class="docutils literal notranslate"><span class="pre">rule3</span></code>) together with <code class="docutils literal notranslate"><span class="pre">--endpoint.silence-phones</span></code>
+to count trailing silence; other <code class="docutils literal notranslate"><span class="pre">--endpoint.*</span></code> keys in
+<code class="docutils literal notranslate"><span class="pre">conf/model.conf</span></code> are ignored. Streaming Kaldi models flush the final
+chunk on <code class="docutils literal notranslate"><span class="pre">InputFinished()</span></code> and do not require trailing silence padding.</p></li>
+<li><p><strong>Decoding graphs and concurrency</strong>: if <code class="docutils literal notranslate"><span class="pre">graph/HCLG.fst</span></code> is present, it
+is loaded as a read-only FST and concurrent <code class="docutils literal notranslate"><span class="pre">Decode()</span></code> calls run without
+locking. Otherwise, <code class="docutils literal notranslate"><span class="pre">graph/HCLr.fst</span></code> and <code class="docutils literal notranslate"><span class="pre">graph/Gr.fst</span></code> are composed
+lazily with lookahead using <code class="docutils literal notranslate"><span class="pre">graph/disambig_tid.int</span></code>, and graph
+operations serialize on an internal mutex because the lazy FST caches
+expanded states. Different streams may decode concurrently, while a single
+stream should be driven by one thread at a time. Word symbols come from the
+graph’s embedded output symbol table when present, with <code class="docutils literal notranslate"><span class="pre">graph/words.txt</span></code>
+used only as a fallback.</p></li>
+<li><p><strong>Per-stream decode options</strong>: defaults are loaded from <code class="docutils literal notranslate"><span class="pre">conf/model.conf</span></code>
+(or Kaldi defaults when unset: <code class="docutils literal notranslate"><span class="pre">beam=13.0</span></code>, <code class="docutils literal notranslate"><span class="pre">max_active=3000</span></code>,
+<code class="docutils literal notranslate"><span class="pre">min_active=0</span></code>, <code class="docutils literal notranslate"><span class="pre">lattice_beam=8.0</span></code>, <code class="docutils literal notranslate"><span class="pre">acoustic_scale=0.1</span></code>,
+<code class="docutils literal notranslate"><span class="pre">frames_per_chunk=24</span></code>), and <code class="docutils literal notranslate"><span class="pre">graph_scale</span></code> defaults to <code class="docutils literal notranslate"><span class="pre">0.9</span></code>. Both
+<code class="docutils literal notranslate"><span class="pre">OfflineStream::SetOption</span></code> and <code class="docutils literal notranslate"><span class="pre">OnlineStream::SetOption</span></code> (Python
+<code class="docutils literal notranslate"><span class="pre">stream.set_option(key,</span> <span class="pre">value)</span></code>) accept <code class="docutils literal notranslate"><span class="pre">&quot;beam&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;max_active&quot;</span></code>,
+<code class="docutils literal notranslate"><span class="pre">&quot;min_active&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;lattice_beam&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;acoustic_scale&quot;</span></code>,
+<code class="docutils literal notranslate"><span class="pre">&quot;graph_scale&quot;</span></code>, and <code class="docutils literal notranslate"><span class="pre">&quot;remove_cjk_space&quot;</span></code> (<code class="docutils literal notranslate"><span class="pre">&quot;1&quot;</span></code> by default removes
+spaces between CJK characters; <code class="docutils literal notranslate"><span class="pre">&quot;0&quot;</span></code> disables it).
+<code class="docutils literal notranslate"><span class="pre">OnlineStream::SetOption</span></code> also accepts <code class="docutils literal notranslate"><span class="pre">&quot;frames_per_chunk&quot;</span></code> (rounded up
+to a multiple of the network modulus and subsampling factor; set it before
+the first <code class="docutils literal notranslate"><span class="pre">IsReady()</span></code> or <code class="docutils literal notranslate"><span class="pre">Decode()</span></code> call). Unknown keys are ignored.</p></li>
+<li><p><strong>Empty inputs and post-processing</strong>: empty audio or audio too short to
+produce any MFCC frames skips inference and returns an empty result.
+Inverse text normalization (<code class="docutils literal notranslate"><span class="pre">rule_fsts</span></code> / <code class="docutils literal notranslate"><span class="pre">rule_fars</span></code>) and homophone
+replacement (<code class="docutils literal notranslate"><span class="pre">hr</span></code>) are supported in both non-streaming and streaming
+modes.</p></li>
+<li><p><strong>Filesystem loading</strong>: models are read directly from a filesystem
+directory and cannot be loaded through an Android <code class="docutils literal notranslate"><span class="pre">AAssetManager</span></code> or
+HarmonyOS <code class="docutils literal notranslate"><span class="pre">NativeResourceManager</span></code>. On Android or HarmonyOS, copy the
+model directory to local storage first and pass its filesystem path without
+an asset manager (see the Android demos under <code class="docutils literal notranslate"><span class="pre">scripts/apk/</span></code>).</p></li>
+</ul>
+</div></blockquote>
+</section>
+<section id="quick-start-cli">
+<h2>Quick start (CLI)<a class="headerlink" href="#quick-start-cli" title="Permalink to this heading"></a></h2>
+<p>Adjust <code class="docutils literal notranslate"><span class="pre">/path/to/sherpa-onnx/build/bin/sherpa-onnx-offline</span></code> and
+<code class="docutils literal notranslate"><span class="pre">/path/to/sherpa-onnx/build/bin/sherpa-onnx</span></code> in the commands below to match
+your <code class="docutils literal notranslate"><span class="pre">sherpa-onnx</span> <span class="pre">&gt;=</span> <span class="pre">2.0.4</span></code> installation or source build.</p>
+<section id="streaming-english-vosk-model-small-en-us-0-15-onnx-int8">
+<h3>Streaming English (<code class="docutils literal notranslate"><span class="pre">vosk-model-small-en-us-0.15-onnx-int8</span></code>)<a class="headerlink" href="#streaming-english-vosk-model-small-en-us-0-15-onnx-int8" title="Permalink to this heading"></a></h3>
+<p>Download and extract the compact English int8 model:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>wget<span class="w"> </span>https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/vosk-model-small-en-us-0.15-onnx-int8.zip
+unzip<span class="w"> </span>vosk-model-small-en-us-0.15-onnx-int8.zip
+rm<span class="w"> </span>vosk-model-small-en-us-0.15-onnx-int8.zip
+</pre></div>
+</div>
+<p>Run streaming decoding with <code class="docutils literal notranslate"><span class="pre">sherpa-onnx</span></code>. Pass <code class="docutils literal notranslate"><span class="pre">--left-padding=0</span></code> and
+<code class="docutils literal notranslate"><span class="pre">--right-padding=0</span></code> because <code class="docutils literal notranslate"><span class="pre">sherpa-onnx</span></code> adds <code class="docutils literal notranslate"><span class="pre">0.5</span> <span class="pre">s</span></code> left and <code class="docutils literal notranslate"><span class="pre">0.8</span> <span class="pre">s</span></code>
+right silence padding by default, whereas Vosk models decode raw audio directly
+and flush on <code class="docutils literal notranslate"><span class="pre">InputFinished()</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>/path/to/sherpa-onnx/build/bin/sherpa-onnx<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--kaldi-model-dir<span class="o">=</span>./vosk-model-small-en-us-0.15-onnx-int8<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--num-threads<span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--left-padding<span class="o">=</span><span class="m">0</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--right-padding<span class="o">=</span><span class="m">0</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>./vosk-model-small-en-us-0.15-onnx-int8/test_wavs/en.wav
+</pre></div>
+</div>
+<p>You should see output similar to the following:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">sherpa</span><span class="o">-</span><span class="n">onnx</span><span class="o">/</span><span class="n">csrc</span><span class="o">/</span><span class="n">parse</span><span class="o">-</span><span class="n">options</span><span class="o">.</span><span class="n">cc</span><span class="p">:</span><span class="n">Read</span><span class="p">:</span><span class="mi">379</span> <span class="o">/</span><span class="n">path</span><span class="o">/</span><span class="n">to</span><span class="o">/</span><span class="n">sherpa</span><span class="o">-</span><span class="n">onnx</span><span class="o">/</span><span class="n">build</span><span class="o">/</span><span class="nb">bin</span><span class="o">/</span><span class="n">sherpa</span><span class="o">-</span><span class="n">onnx</span> <span class="o">--</span><span class="n">kaldi</span><span class="o">-</span><span class="n">model</span><span class="o">-</span><span class="nb">dir</span><span class="o">=./</span><span class="n">vosk</span><span class="o">-</span><span class="n">model</span><span class="o">-</span><span class="n">small</span><span class="o">-</span><span class="n">en</span><span class="o">-</span><span class="n">us</span><span class="o">-</span><span class="mf">0.15</span><span class="o">-</span><span class="n">onnx</span><span class="o">-</span><span class="n">int8</span> <span class="o">--</span><span class="n">num</span><span class="o">-</span><span class="n">threads</span><span class="o">=</span><span class="mi">1</span> <span class="o">--</span><span class="n">left</span><span class="o">-</span><span class="n">padding</span><span class="o">=</span><span class="mi">0</span> <span class="o">--</span><span class="n">right</span><span class="o">-</span><span class="n">padding</span><span class="o">=</span><span class="mi">0</span> <span class="o">./</span><span class="n">vosk</span><span class="o">-</span><span class="n">model</span><span class="o">-</span><span class="n">small</span><span class="o">-</span><span class="n">en</span><span class="o">-</span><span class="n">us</span><span class="o">-</span><span class="mf">0.15</span><span class="o">-</span><span class="n">onnx</span><span class="o">-</span><span class="n">int8</span><span class="o">/</span><span class="n">test_wavs</span><span class="o">/</span><span class="n">en</span><span class="o">.</span><span class="n">wav</span>
+
+<span class="n">OnlineRecognizerConfig</span><span class="p">(</span><span class="n">feat_config</span><span class="o">=</span><span class="n">FeatureExtractorConfig</span><span class="p">(</span><span class="n">sampling_rate</span><span class="o">=</span><span class="mi">16000</span><span class="p">,</span> <span class="n">feature_dim</span><span class="o">=</span><span class="mi">80</span><span class="p">,</span> <span class="n">low_freq</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">high_freq</span><span class="o">=-</span><span class="mi">400</span><span class="p">,</span> <span class="n">dither</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">normalize_samples</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">snip_edges</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">is_mfcc</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">num_ceps</span><span class="o">=</span><span class="mi">13</span><span class="p">,</span> <span class="n">use_energy</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span> <span class="n">model_config</span><span class="o">=</span><span class="n">OnlineModelConfig</span><span class="p">(</span><span class="n">transducer</span><span class="o">=</span><span class="n">OnlineTransducerModelConfig</span><span class="p">(</span><span class="n">encoder</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span> <span class="n">decoder</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span> <span class="n">joiner</span><span class="o">=</span><span class="s2">""</span><span class="p">),</span> <span class="n">paraformer</span><span class="o">=</span><span class="n">OnlineParaformerModelConfig</span><span class="p">(</span><span class="n">encoder</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span> <span class="n">decoder</span><span class="o">=</span><span class="s2">""</span><span class="p">),</span> <span class="n">wenet_ctc</span><span class="o">=</span><span class="n">OnlineWenetCtcModelConfig</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span> <span class="n">chunk_size</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span> <span class="n">num_left_chunks</span><span class="o">=</span><span class="mi">4</span><span class="p">),</span> <span class="n">zipformer2_ctc</span><span class="o">=</span><span class="n">OnlineZipformer2CtcModelConfig</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">""</span><span class="p">),</span> <span class="n">nemo_ctc</span><span class="o">=</span><span class="n">OnlineNeMoCtcModelConfig</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">""</span><span class="p">),</span> <span class="n">t_one_ctc</span><span class="o">=</span><span class="n">OnlineToneCtcModelConfig</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">""</span><span class="p">),</span> <span class="n">kaldi</span><span class="o">=</span><span class="n">KaldiModelConfig</span><span class="p">(</span><span class="n">model_dir</span><span class="o">=</span><span class="s2">"./vosk-model-small-en-us-0.15-onnx-int8"</span><span class="p">),</span> <span class="n">provider_config</span><span class="o">=</span><span class="n">ProviderConfig</span><span class="p">(</span><span class="n">device</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">provider</span><span class="o">=</span><span class="s2">"cpu"</span><span class="p">,</span> <span class="n">cuda_config</span><span class="o">=</span><span class="n">CudaConfig</span><span class="p">(</span><span class="n">cudnn_conv_algo_search</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span> <span class="n">trt_config</span><span class="o">=</span><span class="n">TensorrtConfig</span><span class="p">(</span><span class="n">trt_max_workspace_size</span><span class="o">=</span><span class="mi">2147483647</span><span class="p">,</span> <span class="n">trt_max_partition_iterations</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">trt_min_subgraph_size</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">trt_fp16_enable</span><span class="o">=</span><span class="s2">"True"</span><span class="p">,</span> <span class="n">trt_detailed_build_log</span><span class="o">=</span><span class="s2">"False"</span><span class="p">,</span> <span class="n">trt_engine_cache_enable</span><span class="o">=</span><span class="s2">"True"</span><span class="p">,</span> <span class="n">trt_engine_cache_path</span><span class="o">=</span><span class="s2">"."</span><span class="p">,</span> <span class="n">trt_timing_cache_enable</span><span class="o">=</span><span class="s2">"True"</span><span class="p">,</span> <span class="n">trt_timing_cache_path</span><span class="o">=</span><span class="s2">"."</span><span class="p">,</span><span class="n">trt_dump_subgraphs</span><span class="o">=</span><span class="s2">"False"</span> <span class="p">)),</span> <span class="n">tokens</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span> <span class="n">num_threads</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">warm_up</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">debug</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">model_type</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span> <span class="n">modeling_unit</span><span class="o">=</span><span class="s2">"cjkchar"</span><span class="p">,</span> <span class="n">bpe_vocab</span><span class="o">=</span><span class="s2">""</span><span class="p">),</span> <span class="n">lm_config</span><span class="o">=</span><span class="n">OnlineLMConfig</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">lodr_scale</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span> <span class="n">lodr_fst</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span> <span class="n">lodr_backoff_id</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span> <span class="n">shallow_fusion</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span> <span class="n">endpoint_config</span><span class="o">=</span><span class="n">EndpointConfig</span><span class="p">(</span><span class="n">rule1</span><span class="o">=</span><span class="n">EndpointRule</span><span class="p">(</span><span class="n">must_contain_nonsilence</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">min_trailing_silence</span><span class="o">=</span><span class="mf">2.4</span><span class="p">,</span> <span class="n">min_utterance_length</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span> <span class="n">rule2</span><span class="o">=</span><span class="n">EndpointRule</span><span class="p">(</span><span class="n">must_contain_nonsilence</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">min_trailing_silence</span><span class="o">=</span><span class="mf">1.2</span><span class="p">,</span> <span class="n">min_utterance_length</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span> <span class="n">rule3</span><span class="o">=</span><span class="n">EndpointRule</span><span class="p">(</span><span class="n">must_contain_nonsilence</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">min_trailing_silence</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">min_utterance_length</span><span class="o">=</span><span class="mi">20</span><span class="p">)),</span> <span class="n">ctc_fst_decoder_config</span><span class="o">=</span><span class="n">OnlineCtcFstDecoderConfig</span><span class="p">(</span><span class="n">graph</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span> <span class="n">max_active</span><span class="o">=</span><span class="mi">3000</span><span class="p">),</span> <span class="n">enable_endpoint</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">max_active_paths</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">hotwords_score</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span> <span class="n">hotwords_file</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span> <span class="n">decoding_method</span><span class="o">=</span><span class="s2">"greedy_search"</span><span class="p">,</span> <span class="n">blank_penalty</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">temperature_scale</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">rule_fsts</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span> <span class="n">rule_fars</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span> <span class="n">reset_encoder</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">hr</span><span class="o">=</span><span class="n">HomophoneReplacerConfig</span><span class="p">(</span><span class="n">lexicon</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span> <span class="n">rule_fsts</span><span class="o">=</span><span class="s2">""</span><span class="p">))</span>
+<span class="n">Start</span> <span class="n">to</span> <span class="n">create</span> <span class="n">recognizer</span>
+<span class="n">Recognizer</span> <span class="n">created</span> <span class="ow">in</span> <span class="mf">0.20645</span> <span class="n">s</span>
+<span class="n">sherpa</span><span class="o">-</span><span class="n">onnx</span><span class="o">/</span><span class="n">csrc</span><span class="o">/</span><span class="n">features</span><span class="o">.</span><span class="n">cc</span><span class="p">:</span><span class="n">AcceptWaveformImpl</span><span class="p">:</span><span class="mi">130</span> <span class="n">Creating</span> <span class="n">a</span> <span class="n">resampler</span><span class="p">:</span>
+   <span class="n">in_sample_rate</span><span class="p">:</span> <span class="mi">24000</span>
+   <span class="n">output_sample_rate</span><span class="p">:</span> <span class="mi">16000</span>
+
+<span class="n">First</span> <span class="n">run</span> <span class="n">RTF</span><span class="p">:</span> <span class="mf">0.135</span> <span class="p">(</span><span class="mf">0.520</span> <span class="n">s</span> <span class="o">/</span> <span class="mf">3.845</span> <span class="n">s</span><span class="p">)</span>
+<span class="o">./</span><span class="n">vosk</span><span class="o">-</span><span class="n">model</span><span class="o">-</span><span class="n">small</span><span class="o">-</span><span class="n">en</span><span class="o">-</span><span class="n">us</span><span class="o">-</span><span class="mf">0.15</span><span class="o">-</span><span class="n">onnx</span><span class="o">-</span><span class="n">int8</span><span class="o">/</span><span class="n">test_wavs</span><span class="o">/</span><span class="n">en</span><span class="o">.</span><span class="n">wav</span>
+<span class="n">Number</span> <span class="n">of</span> <span class="n">threads</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="n">Elapsed</span> <span class="n">seconds</span><span class="p">:</span> <span class="mf">0.52</span><span class="p">,</span> <span class="n">Audio</span> <span class="n">duration</span> <span class="p">(</span><span class="n">s</span><span class="p">):</span> <span class="mf">3.8</span><span class="p">,</span> <span class="n">Real</span> <span class="n">time</span> <span class="n">factor</span> <span class="p">(</span><span class="n">RTF</span><span class="p">)</span> <span class="o">=</span> <span class="mf">0.52</span><span class="o">/</span><span class="mf">3.8</span> <span class="o">=</span> <span class="mf">0.14</span>
+<span class="n">ask</span> <span class="ow">not</span> <span class="n">what</span> <span class="n">your</span> <span class="n">country</span> <span class="n">can</span> <span class="n">do</span> <span class="k">for</span> <span class="n">you</span> <span class="n">ask</span> <span class="n">what</span> <span class="n">you</span> <span class="n">can</span> <span class="n">do</span> <span class="k">for</span> <span class="n">your</span> <span class="n">country</span>
+<span class="p">{</span> <span class="s2">"text"</span><span class="p">:</span> <span class="s2">"ask not what your country can do for you ask what you can do for your country"</span><span class="p">,</span> <span class="s2">"tokens"</span><span class="p">:</span> <span class="p">[],</span> <span class="s2">"timestamps"</span><span class="p">:</span> <span class="p">[],</span> <span class="s2">"ys_probs"</span><span class="p">:</span> <span class="p">[],</span> <span class="s2">"lm_probs"</span><span class="p">:</span> <span class="p">[],</span> <span class="s2">"context_scores"</span><span class="p">:</span> <span class="p">[],</span> <span class="s2">"segment"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"words"</span><span class="p">:</span> <span class="p">[],</span> <span class="s2">"num_trailing_blanks"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"start_time"</span><span class="p">:</span> <span class="mf">0.00</span><span class="p">,</span> <span class="s2">"is_final"</span><span class="p">:</span> <span class="n">false</span><span class="p">,</span> <span class="s2">"is_eof"</span><span class="p">:</span> <span class="n">false</span><span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="non-streaming-english-vosk-model-small-en-us-0-15-onnx-int8">
+<h3>Non-streaming English (<code class="docutils literal notranslate"><span class="pre">vosk-model-small-en-us-0.15-onnx-int8</span></code>)<a class="headerlink" href="#non-streaming-english-vosk-model-small-en-us-0-15-onnx-int8" title="Permalink to this heading"></a></h3>
+<p>Decode the same model in one-shot non-streaming mode with
+<code class="docutils literal notranslate"><span class="pre">sherpa-onnx-offline</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>/path/to/sherpa-onnx/build/bin/sherpa-onnx-offline<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--kaldi-model-dir<span class="o">=</span>./vosk-model-small-en-us-0.15-onnx-int8<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>./vosk-model-small-en-us-0.15-onnx-int8/test_wavs/en.wav
+</pre></div>
+</div>
+<p>You should see output similar to the following:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>sherpa-onnx/csrc/parse-options.cc:Read:379 /path/to/sherpa-onnx/build/bin/sherpa-onnx-offline --kaldi-model-dir=./vosk-model-small-en-us-0.15-onnx-int8 ./vosk-model-small-en-us-0.15-onnx-int8/test_wavs/en.wav
+
+OfflineRecognizerConfig(feat_config=FeatureExtractorConfig(sampling_rate=16000, feature_dim=80, low_freq=20, high_freq=-400, dither=0, normalize_samples=True, snip_edges=False, is_mfcc=False, num_ceps=13, use_energy=True), model_config=OfflineModelConfig(transducer=OfflineTransducerModelConfig(encoder_filename="", decoder_filename="", joiner_filename=""), paraformer=OfflineParaformerModelConfig(model=""), nemo_ctc=OfflineNemoEncDecCtcModelConfig(model=""), whisper=OfflineWhisperModelConfig(encoder="", decoder="", language="", task="transcribe", tail_paddings=-1, enable_token_timestamps=False, enable_segment_timestamps=False, ), fire_red_asr=OfflineFireRedAsrModelConfig(encoder="", decoder=""), tdnn=OfflineTdnnModelConfig(model=""), zipformer_ctc=OfflineZipformerCtcModelConfig(model=""), wenet_ctc=OfflineWenetCtcModelConfig(model=""), sense_voice=OfflineSenseVoiceModelConfig(model="", language="auto", use_itn=False), moonshine=OfflineMoonshineModelConfig(preprocessor="", encoder="", uncached_decoder="", cached_decoder="", merged_decoder="", decoder="", ), dolphin=OfflineDolphinModelConfig(model=""), canary=OfflineCanaryModelConfig(encoder="", decoder="", src_lang="", tgt_lang="", use_pnc=True), cohere_transcribe=OfflineCohereTranscribeModelConfig(encoder="", decoder="", language="", use_punct=True, use_itn=True), omnilingual=OfflineOmnilingualAsrCtcModelConfig(model=""), funasr_nano=OfflineFunASRNanoModelConfig(encoder_adaptor="", llm="", embedding="", tokenizer="", system_prompt="You are a helpful assistant.", user_prompt="语音转写：", max_new_tokens=512, temperature=1e-06, top_p=0.8, seed=42, language="", itn=True, hotwords=""), medasr=OfflineMedAsrCtcModelConfig(model=""), fire_red_asr_ctc=OfflineFireRedAsrCtcModelConfig(model=""), qwen3_asr=OfflineQwen3ASRModelConfig(conv_frontend="", encoder="", decoder="", tokenizer="", hotwords="", max_total_len=512, max_new_tokens=128, temperature=1e-06, top_p=0.8, seed=42), w2v_bert_ctc=OfflineW2vBertCtcModelConfig(model=""), kaldi=KaldiModelConfig(model_dir="./vosk-model-small-en-us-0.15-onnx-int8"), telespeech_ctc="", tokens="", num_threads=2, debug=False, provider="cpu", model_type="", modeling_unit="cjkchar", bpe_vocab=""), lm_config=OfflineLMConfig(model="", scale=0.5, lodr_scale=0.01, lodr_fst="", lodr_backoff_id=-1), ctc_fst_decoder_config=OfflineCtcFstDecoderConfig(graph="", max_active=3000), decoding_method="greedy_search", max_active_paths=4, hotwords_file="", hotwords_score=1.5, blank_penalty=0, rule_fsts="", rule_fars="", hr=HomophoneReplacerConfig(lexicon="", rule_fsts=""))
+Creating recognizer ...
+recognizer created in 0.225 s
+Started
+sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+Done!
+
+./vosk-model-small-en-us-0.15-onnx-int8/test_wavs/en.wav
+----
+num threads: 2
+decoding method: greedy_search
+Elapsed seconds: 0.569 s
+Real time factor (RTF): 0.569 / 3.845 = 0.148
+{"lang": "", "lang_probs": [], "emotion": "", "event": "", "text": "ask not what your country can do for you ask what you can do for your country", "timestamps": [], "durations": [], "tokens":[], "ys_log_probs": [], "words": []}
+</pre></div>
+</div>
+</section>
+<section id="non-streaming-chinese-vosk-model-small-cn-0-22-onnx-int8">
+<h3>Non-streaming Chinese (<code class="docutils literal notranslate"><span class="pre">vosk-model-small-cn-0.22-onnx-int8</span></code>)<a class="headerlink" href="#non-streaming-chinese-vosk-model-small-cn-0-22-onnx-int8" title="Permalink to this heading"></a></h3>
+<p>Download and extract the compact Chinese int8 model:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>wget<span class="w"> </span>https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/vosk-model-small-cn-0.22-onnx-int8.zip
+unzip<span class="w"> </span>vosk-model-small-cn-0.22-onnx-int8.zip
+rm<span class="w"> </span>vosk-model-small-cn-0.22-onnx-int8.zip
+</pre></div>
+</div>
+<p>Decode the bundled test audio:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>/path/to/sherpa-onnx/build/bin/sherpa-onnx-offline<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--kaldi-model-dir<span class="o">=</span>./vosk-model-small-cn-0.22-onnx-int8<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>./vosk-model-small-cn-0.22-onnx-int8/test_wavs/zh.wav
+</pre></div>
+</div>
+<p>You should see output similar to the following:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>sherpa-onnx/csrc/parse-options.cc:Read:379 /path/to/sherpa-onnx/build/bin/sherpa-onnx-offline --kaldi-model-dir=./vosk-model-small-cn-0.22-onnx-int8 ./vosk-model-small-cn-0.22-onnx-int8/test_wavs/zh.wav
+
+OfflineRecognizerConfig(feat_config=FeatureExtractorConfig(sampling_rate=16000, feature_dim=80, low_freq=20, high_freq=-400, dither=0, normalize_samples=True, snip_edges=False, is_mfcc=False, num_ceps=13, use_energy=True), model_config=OfflineModelConfig(transducer=OfflineTransducerModelConfig(encoder_filename="", decoder_filename="", joiner_filename=""), paraformer=OfflineParaformerModelConfig(model=""), nemo_ctc=OfflineNemoEncDecCtcModelConfig(model=""), whisper=OfflineWhisperModelConfig(encoder="", decoder="", language="", task="transcribe", tail_paddings=-1, enable_token_timestamps=False, enable_segment_timestamps=False, ), fire_red_asr=OfflineFireRedAsrModelConfig(encoder="", decoder=""), tdnn=OfflineTdnnModelConfig(model=""), zipformer_ctc=OfflineZipformerCtcModelConfig(model=""), wenet_ctc=OfflineWenetCtcModelConfig(model=""), sense_voice=OfflineSenseVoiceModelConfig(model="", language="auto", use_itn=False), moonshine=OfflineMoonshineModelConfig(preprocessor="", encoder="", uncached_decoder="", cached_decoder="", merged_decoder="", decoder="", ), dolphin=OfflineDolphinModelConfig(model=""), canary=OfflineCanaryModelConfig(encoder="", decoder="", src_lang="", tgt_lang="", use_pnc=True), cohere_transcribe=OfflineCohereTranscribeModelConfig(encoder="", decoder="", language="", use_punct=True, use_itn=True), omnilingual=OfflineOmnilingualAsrCtcModelConfig(model=""), funasr_nano=OfflineFunASRNanoModelConfig(encoder_adaptor="", llm="", embedding="", tokenizer="", system_prompt="You are a helpful assistant.", user_prompt="语音转写：", max_new_tokens=512, temperature=1e-06, top_p=0.8, seed=42, language="", itn=True, hotwords=""), medasr=OfflineMedAsrCtcModelConfig(model=""), fire_red_asr_ctc=OfflineFireRedAsrCtcModelConfig(model=""), qwen3_asr=OfflineQwen3ASRModelConfig(conv_frontend="", encoder="", decoder="", tokenizer="", hotwords="", max_total_len=512, max_new_tokens=128, temperature=1e-06, top_p=0.8, seed=42), w2v_bert_ctc=OfflineW2vBertCtcModelConfig(model=""), kaldi=KaldiModelConfig(model_dir="./vosk-model-small-cn-0.22-onnx-int8"), telespeech_ctc="", tokens="", num_threads=2, debug=False, provider="cpu", model_type="", modeling_unit="cjkchar", bpe_vocab=""), lm_config=OfflineLMConfig(model="", scale=0.5, lodr_scale=0.01, lodr_fst="", lodr_backoff_id=-1), ctc_fst_decoder_config=OfflineCtcFstDecoderConfig(graph="", max_active=3000), decoding_method="greedy_search", max_active_paths=4, hotwords_file="", hotwords_score=1.5, blank_penalty=0, rule_fsts="", rule_fars="", hr=HomophoneReplacerConfig(lexicon="", rule_fsts=""))
+Creating recognizer ...
+recognizer created in 0.191 s
+Started
+sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+Done!
+
+./vosk-model-small-cn-0.22-onnx-int8/test_wavs/zh.wav
+{"lang": "", "lang_probs": [], "emotion": "", "event": "", "text": "不要问你的国家能为你做什么而要问你能为你的国家促使呢", "timestamps": [], "durations": [], "tokens":[], "ys_log_probs": [], "words": []}
+----
+num threads: 2
+decoding method: greedy_search
+Elapsed seconds: 0.932 s
+Real time factor (RTF): 0.932 / 4.759 = 0.196
+First run RTF: 0.196 (0.932 s / 4.759 s)
+</pre></div>
+</div>
+</section>
+<section id="non-streaming-vietnamese-vosk-model-vn-0-4-onnx-int8">
+<h3>Non-streaming Vietnamese (<code class="docutils literal notranslate"><span class="pre">vosk-model-vn-0.4-onnx-int8</span></code>)<a class="headerlink" href="#non-streaming-vietnamese-vosk-model-vn-0-4-onnx-int8" title="Permalink to this heading"></a></h3>
+<p>Download and extract the Vietnamese int8 model:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>wget<span class="w"> </span>https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/vosk-model-vn-0.4-onnx-int8.zip
+unzip<span class="w"> </span>vosk-model-vn-0.4-onnx-int8.zip
+rm<span class="w"> </span>vosk-model-vn-0.4-onnx-int8.zip
+</pre></div>
+</div>
+<p>Decode the bundled test audio:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>/path/to/sherpa-onnx/build/bin/sherpa-onnx-offline<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--kaldi-model-dir<span class="o">=</span>./vosk-model-vn-0.4-onnx-int8<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>./vosk-model-vn-0.4-onnx-int8/test_wavs/vi.wav
+</pre></div>
+</div>
+<p>You should see output similar to the following:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>sherpa-onnx/csrc/parse-options.cc:Read:379 /path/to/sherpa-onnx/build/bin/sherpa-onnx-offline --kaldi-model-dir=./vosk-model-vn-0.4-onnx-int8 ./vosk-model-vn-0.4-onnx-int8/test_wavs/vi.wav
+
+OfflineRecognizerConfig(feat_config=FeatureExtractorConfig(sampling_rate=16000, feature_dim=80, low_freq=20, high_freq=-400, dither=0, normalize_samples=True, snip_edges=False, is_mfcc=False, num_ceps=13, use_energy=True), model_config=OfflineModelConfig(transducer=OfflineTransducerModelConfig(encoder_filename="", decoder_filename="", joiner_filename=""), paraformer=OfflineParaformerModelConfig(model=""), nemo_ctc=OfflineNemoEncDecCtcModelConfig(model=""), whisper=OfflineWhisperModelConfig(encoder="", decoder="", language="", task="transcribe", tail_paddings=-1, enable_token_timestamps=False, enable_segment_timestamps=False, ), fire_red_asr=OfflineFireRedAsrModelConfig(encoder="", decoder=""), tdnn=OfflineTdnnModelConfig(model=""), zipformer_ctc=OfflineZipformerCtcModelConfig(model=""), wenet_ctc=OfflineWenetCtcModelConfig(model=""), sense_voice=OfflineSenseVoiceModelConfig(model="", language="auto", use_itn=False), moonshine=OfflineMoonshineModelConfig(preprocessor="", encoder="", uncached_decoder="", cached_decoder="", merged_decoder="", decoder="", ), dolphin=OfflineDolphinModelConfig(model=""), canary=OfflineCanaryModelConfig(encoder="", decoder="", src_lang="", tgt_lang="", use_pnc=True), cohere_transcribe=OfflineCohereTranscribeModelConfig(encoder="", decoder="", language="", use_punct=True, use_itn=True), omnilingual=OfflineOmnilingualAsrCtcModelConfig(model=""), funasr_nano=OfflineFunASRNanoModelConfig(encoder_adaptor="", llm="", embedding="", tokenizer="", system_prompt="You are a helpful assistant.", user_prompt="语音转写：", max_new_tokens=512, temperature=1e-06, top_p=0.8, seed=42, language="", itn=True, hotwords=""), medasr=OfflineMedAsrCtcModelConfig(model=""), fire_red_asr_ctc=OfflineFireRedAsrCtcModelConfig(model=""), qwen3_asr=OfflineQwen3ASRModelConfig(conv_frontend="", encoder="", decoder="", tokenizer="", hotwords="", max_total_len=512, max_new_tokens=128, temperature=1e-06, top_p=0.8, seed=42), w2v_bert_ctc=OfflineW2vBertCtcModelConfig(model=""), kaldi=KaldiModelConfig(model_dir="./vosk-model-vn-0.4-onnx-int8"), telespeech_ctc="", tokens="", num_threads=2, debug=False, provider="cpu", model_type="", modeling_unit="cjkchar", bpe_vocab=""), lm_config=OfflineLMConfig(model="", scale=0.5, lodr_scale=0.01, lodr_fst="", lodr_backoff_id=-1), ctc_fst_decoder_config=OfflineCtcFstDecoderConfig(graph="", max_active=3000), decoding_method="greedy_search", max_active_paths=4, hotwords_file="", hotwords_score=1.5, blank_penalty=0, rule_fsts="", rule_fars="", hr=HomophoneReplacerConfig(lexicon="", rule_fsts=""))
+Creating recognizer ...
+recognizer created in 0.140 s
+Started
+Done!
+
+./vosk-model-vn-0.4-onnx-int8/test_wavs/vi.wav
+----
+num threads: 2
+decoding method: greedy_search
+Elapsed seconds: 0.071 s
+Real time factor (RTF): 0.071 / 4.017 = 0.018
+{"lang": "", "lang_probs": [], "emotion": "", "event": "", "text": "nhưng hồi đất nước có thì làm gì cho bà thấy hỏi bạn có thể làm gì cho đất nước", "timestamps": [], "durations": [], "tokens":[], "ys_log_probs": [], "words": []}
+</pre></div>
+</div>
+</section>
+</section>
+<section id="python-api">
+<h2>Python API<a class="headerlink" href="#python-api" title="Permalink to this heading"></a></h2>
+<p>Install <code class="docutils literal notranslate"><span class="pre">sherpa-onnx</span> <span class="pre">&gt;=</span> <span class="pre">2.0.4</span></code> and <code class="docutils literal notranslate"><span class="pre">soundfile</span></code> (or build from source; see
+<a class="reference internal" href="../python/install.html#install-sherpa-onnx-python"><span class="std std-ref">Install the Python Package</span></a>):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"sherpa-onnx&gt;=2.0.4"</span><span class="w"> </span>soundfile
+</pre></div>
+</div>
+<section id="streaming-python-api">
+<h3>Streaming Python API<a class="headerlink" href="#streaming-python-api" title="Permalink to this heading"></a></h3>
+<p>After downloading and extracting <code class="docutils literal notranslate"><span class="pre">vosk-model-small-en-us-0.15-onnx-int8.zip</span></code>,
+decode incrementally with <code class="docutils literal notranslate"><span class="pre">OnlineRecognizer.from_kaldi()</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sherpa_onnx</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">soundfile</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sf</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">load_audio</span><span class="p">(</span><span class="n">filename</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+    <span class="n">audio</span><span class="p">,</span> <span class="n">sample_rate</span> <span class="o">=</span> <span class="n">sf</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="s2">"float32"</span><span class="p">,</span> <span class="n">always_2d</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">ascontiguousarray</span><span class="p">(</span><span class="n">audio</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]),</span> <span class="n">sample_rate</span>
+
+
+<span class="n">model_dir</span> <span class="o">=</span> <span class="s2">"./vosk-model-small-en-us-0.15-onnx-int8"</span>
+<span class="n">recognizer</span> <span class="o">=</span> <span class="n">sherpa_onnx</span><span class="o">.</span><span class="n">OnlineRecognizer</span><span class="o">.</span><span class="n">from_kaldi</span><span class="p">(</span>
+    <span class="n">model_dir</span><span class="o">=</span><span class="n">model_dir</span><span class="p">,</span>
+    <span class="n">num_threads</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+    <span class="n">provider</span><span class="o">=</span><span class="s2">"cpu"</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">samples</span><span class="p">,</span> <span class="n">sample_rate</span> <span class="o">=</span> <span class="n">load_audio</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">model_dir</span><span class="si">}</span><span class="s2">/test_wavs/en.wav"</span><span class="p">)</span>
+<span class="n">stream</span> <span class="o">=</span> <span class="n">recognizer</span><span class="o">.</span><span class="n">create_stream</span><span class="p">()</span>
+<span class="c1"># Optional per-stream overrides (set frames_per_chunk before the first decode):</span>
+<span class="c1"># stream.set_option("frames_per_chunk", "24")</span>
+<span class="c1"># stream.set_option("remove_cjk_space", "1")</span>
+<span class="n">stream</span><span class="o">.</span><span class="n">accept_waveform</span><span class="p">(</span><span class="n">sample_rate</span><span class="o">=</span><span class="n">sample_rate</span><span class="p">,</span> <span class="n">waveform</span><span class="o">=</span><span class="n">samples</span><span class="p">)</span>
+<span class="c1"># No silence padding is needed for Kaldi models.</span>
+<span class="n">stream</span><span class="o">.</span><span class="n">input_finished</span><span class="p">()</span>
+
+<span class="k">while</span> <span class="n">recognizer</span><span class="o">.</span><span class="n">is_ready</span><span class="p">(</span><span class="n">stream</span><span class="p">):</span>
+    <span class="n">recognizer</span><span class="o">.</span><span class="n">decode_stream</span><span class="p">(</span><span class="n">stream</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">recognizer</span><span class="o">.</span><span class="n">get_result</span><span class="p">(</span><span class="n">stream</span><span class="p">))</span>
+</pre></div>
+</div>
+</section>
+<section id="non-streaming-python-api">
+<h3>Non-streaming Python API<a class="headerlink" href="#non-streaming-python-api" title="Permalink to this heading"></a></h3>
+<p>Decode files in one shot with <code class="docutils literal notranslate"><span class="pre">OfflineRecognizer.from_kaldi()</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sherpa_onnx</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">soundfile</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sf</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">load_audio</span><span class="p">(</span><span class="n">filename</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+    <span class="n">audio</span><span class="p">,</span> <span class="n">sample_rate</span> <span class="o">=</span> <span class="n">sf</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="s2">"float32"</span><span class="p">,</span> <span class="n">always_2d</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">ascontiguousarray</span><span class="p">(</span><span class="n">audio</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]),</span> <span class="n">sample_rate</span>
+
+
+<span class="n">model_dir</span> <span class="o">=</span> <span class="s2">"./vosk-model-small-en-us-0.15-onnx-int8"</span>
+<span class="n">recognizer</span> <span class="o">=</span> <span class="n">sherpa_onnx</span><span class="o">.</span><span class="n">OfflineRecognizer</span><span class="o">.</span><span class="n">from_kaldi</span><span class="p">(</span>
+    <span class="n">model_dir</span><span class="o">=</span><span class="n">model_dir</span><span class="p">,</span>
+    <span class="n">num_threads</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+    <span class="n">provider</span><span class="o">=</span><span class="s2">"cpu"</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">samples</span><span class="p">,</span> <span class="n">sample_rate</span> <span class="o">=</span> <span class="n">load_audio</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">model_dir</span><span class="si">}</span><span class="s2">/test_wavs/en.wav"</span><span class="p">)</span>
+<span class="n">stream</span> <span class="o">=</span> <span class="n">recognizer</span><span class="o">.</span><span class="n">create_stream</span><span class="p">()</span>
+<span class="c1"># Optional per-stream decoder overrides:</span>
+<span class="c1"># stream.set_option("beam", "13.0")</span>
+<span class="c1"># stream.set_option("max_active", "3000")</span>
+<span class="n">stream</span><span class="o">.</span><span class="n">accept_waveform</span><span class="p">(</span><span class="n">sample_rate</span><span class="o">=</span><span class="n">sample_rate</span><span class="p">,</span> <span class="n">waveform</span><span class="o">=</span><span class="n">samples</span><span class="p">)</span>
+<span class="n">recognizer</span><span class="o">.</span><span class="n">decode_stream</span><span class="p">(</span><span class="n">stream</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">stream</span><span class="o">.</span><span class="n">result</span><span class="o">.</span><span class="n">text</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>You can also run the upstream Python examples directly from the directory where
+<code class="docutils literal notranslate"><span class="pre">vosk-model-small-en-us-0.15-onnx-int8</span></code> was extracted. If you already have a
+local <code class="docutils literal notranslate"><span class="pre">sherpa-onnx</span></code> checkout from <code class="docutils literal notranslate"><span class="pre">v2.0.3</span></code> or earlier, update it to
+<code class="docutils literal notranslate"><span class="pre">v2.0.4</span></code> or later so that <code class="docutils literal notranslate"><span class="pre">online-kaldi-decode-files.py</span></code> and
+<code class="docutils literal notranslate"><span class="pre">offline-kaldi-decode-files.py</span></code> are present:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>!<span class="w"> </span>-d<span class="w"> </span>sherpa-onnx<span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">  </span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/k2-fsa/sherpa-onnx
+<span class="k">fi</span>
+<span class="c1"># If sherpa-onnx already existed from v2.0.3 or earlier, update it to v2.0.4+</span>
+<span class="c1"># first (for example, `git -C sherpa-onnx pull` on master).</span>
+<span class="c1"># Streaming:</span>
+ls<span class="w"> </span>./sherpa-onnx/python-api-examples/online-kaldi-decode-files.py<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>python3<span class="w"> </span>./sherpa-onnx/python-api-examples/online-kaldi-decode-files.py
+<span class="c1"># Non-streaming:</span>
+ls<span class="w"> </span>./sherpa-onnx/python-api-examples/offline-kaldi-decode-files.py<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>python3<span class="w"> </span>./sherpa-onnx/python-api-examples/offline-kaldi-decode-files.py
+</pre></div>
+</div>
+</section>
+</section>
+<section id="c-api">
+<h2>C API<a class="headerlink" href="#c-api" title="Permalink to this heading"></a></h2>
+<p>In <code class="docutils literal notranslate"><span class="pre">sherpa-onnx</span> <span class="pre">&gt;=</span> <span class="pre">2.0.4</span></code>, set <code class="docutils literal notranslate"><span class="pre">recognizer_config.model_config.kaldi.model_dir</span></code>
+on <code class="docutils literal notranslate"><span class="pre">SherpaOnnxOnlineRecognizerConfig</span></code> (streaming) or
+<code class="docutils literal notranslate"><span class="pre">SherpaOnnxOfflineRecognizerConfig</span></code> (non-streaming).</p>
+<p>Minimal streaming C API example:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;string.h&gt;</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"sherpa-onnx/c-api/c-api.h"</span>
+
+<span class="kt">int32_t</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">model_dir</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"vosk-model-small-en-us-0.15-onnx-int8"</span><span class="p">;</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">wav_filename</span><span class="w"> </span><span class="o">=</span>
+<span class="w">      </span><span class="s">"vosk-model-small-en-us-0.15-onnx-int8/test_wavs/en.wav"</span><span class="p">;</span>
+
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="n">SherpaOnnxWave</span><span class="w"> </span><span class="o">*</span><span class="n">wave</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SherpaOnnxReadWave</span><span class="p">(</span><span class="n">wav_filename</span><span class="p">);</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">wave</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">NULL</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">fprintf</span><span class="p">(</span><span class="n">stderr</span><span class="p">,</span><span class="w"> </span><span class="s">"Failed to read %s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">wav_filename</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="n">SherpaOnnxOnlineRecognizerConfig</span><span class="w"> </span><span class="n">config</span><span class="p">;</span>
+<span class="w">  </span><span class="n">memset</span><span class="p">(</span><span class="o">&amp;</span><span class="n">config</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">config</span><span class="p">));</span>
+<span class="w">  </span><span class="n">config</span><span class="p">.</span><span class="n">model_config</span><span class="p">.</span><span class="n">num_threads</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">  </span><span class="n">config</span><span class="p">.</span><span class="n">model_config</span><span class="p">.</span><span class="n">provider</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"cpu"</span><span class="p">;</span>
+<span class="w">  </span><span class="n">config</span><span class="p">.</span><span class="n">model_config</span><span class="p">.</span><span class="n">kaldi</span><span class="p">.</span><span class="n">model_dir</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">model_dir</span><span class="p">;</span>
+
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="n">SherpaOnnxOnlineRecognizer</span><span class="w"> </span><span class="o">*</span><span class="n">recognizer</span><span class="w"> </span><span class="o">=</span>
+<span class="w">      </span><span class="n">SherpaOnnxCreateOnlineRecognizer</span><span class="p">(</span><span class="o">&amp;</span><span class="n">config</span><span class="p">);</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">recognizer</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">NULL</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">fprintf</span><span class="p">(</span><span class="n">stderr</span><span class="p">,</span><span class="w"> </span><span class="s">"Failed to create online recognizer</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">SherpaOnnxFreeWave</span><span class="p">(</span><span class="n">wave</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="n">SherpaOnnxOnlineStream</span><span class="w"> </span><span class="o">*</span><span class="n">stream</span><span class="w"> </span><span class="o">=</span>
+<span class="w">      </span><span class="n">SherpaOnnxCreateOnlineStream</span><span class="p">(</span><span class="n">recognizer</span><span class="p">);</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">stream</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">NULL</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">fprintf</span><span class="p">(</span><span class="n">stderr</span><span class="p">,</span><span class="w"> </span><span class="s">"Failed to create online stream</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">SherpaOnnxDestroyOnlineRecognizer</span><span class="p">(</span><span class="n">recognizer</span><span class="p">);</span>
+<span class="w">    </span><span class="n">SherpaOnnxFreeWave</span><span class="p">(</span><span class="n">wave</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="n">SherpaOnnxOnlineStreamAcceptWaveform</span><span class="p">(</span><span class="n">stream</span><span class="p">,</span><span class="w"> </span><span class="n">wave</span><span class="o">-&gt;</span><span class="n">sample_rate</span><span class="p">,</span>
+<span class="w">                                       </span><span class="n">wave</span><span class="o">-&gt;</span><span class="n">samples</span><span class="p">,</span><span class="w"> </span><span class="n">wave</span><span class="o">-&gt;</span><span class="n">num_samples</span><span class="p">);</span>
+<span class="w">  </span><span class="n">SherpaOnnxOnlineStreamInputFinished</span><span class="p">(</span><span class="n">stream</span><span class="p">);</span>
+<span class="w">  </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">SherpaOnnxIsOnlineStreamReady</span><span class="p">(</span><span class="n">recognizer</span><span class="p">,</span><span class="w"> </span><span class="n">stream</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">SherpaOnnxDecodeOnlineStream</span><span class="p">(</span><span class="n">recognizer</span><span class="p">,</span><span class="w"> </span><span class="n">stream</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="n">SherpaOnnxOnlineRecognizerResult</span><span class="w"> </span><span class="o">*</span><span class="n">result</span><span class="w"> </span><span class="o">=</span>
+<span class="w">      </span><span class="n">SherpaOnnxGetOnlineStreamResult</span><span class="p">(</span><span class="n">recognizer</span><span class="p">,</span><span class="w"> </span><span class="n">stream</span><span class="p">);</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">result</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="nb">NULL</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">result</span><span class="o">-&gt;</span><span class="n">text</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="nb">NULL</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">fprintf</span><span class="p">(</span><span class="n">stdout</span><span class="p">,</span><span class="w"> </span><span class="s">"%s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">result</span><span class="o">-&gt;</span><span class="n">text</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">result</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="nb">NULL</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">SherpaOnnxDestroyOnlineRecognizerResult</span><span class="p">(</span><span class="n">result</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="n">SherpaOnnxDestroyOnlineStream</span><span class="p">(</span><span class="n">stream</span><span class="p">);</span>
+<span class="w">  </span><span class="n">SherpaOnnxDestroyOnlineRecognizer</span><span class="p">(</span><span class="n">recognizer</span><span class="p">);</span>
+<span class="w">  </span><span class="n">SherpaOnnxFreeWave</span><span class="p">(</span><span class="n">wave</span><span class="p">);</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Complete C API examples:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Streaming: <a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/blob/master/c-api-examples/streaming-vosk-c-api.c">https://github.com/k2-fsa/sherpa-onnx/blob/master/c-api-examples/streaming-vosk-c-api.c</a></p></li>
+<li><p>Non-streaming: <a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/blob/master/c-api-examples/vosk-c-api.c">https://github.com/k2-fsa/sherpa-onnx/blob/master/c-api-examples/vosk-c-api.c</a></p></li>
+</ul>
+</div></blockquote>
+</section>
+<section id="other-language-bindings">
+<h2>Other language bindings<a class="headerlink" href="#other-language-bindings" title="Permalink to this heading"></a></h2>
+<p>Complete streaming and non-streaming Vosk examples are included in
+<a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx">sherpa-onnx</a> <code class="docutils literal notranslate"><span class="pre">v2.0.4</span></code> and later for all supported bindings:</p>
+<table class="docutils align-default" id="id4">
+<caption><span class="caption-number">Table 3 </span><span class="caption-text">Language binding examples for Vosk ASR</span><a class="headerlink" href="#id4" title="Permalink to this table"></a></caption>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Language / Platform</p></th>
+<th class="head"><p>Streaming example</p></th>
+<th class="head"><p>Non-streaming example</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>C++</p></td>
+<td><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/blob/master/cxx-api-examples/streaming-vosk-cxx-api.cc">streaming-vosk-cxx-api.cc</a></p></td>
+<td><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/blob/master/cxx-api-examples/vosk-cxx-api.cc">vosk-cxx-api.cc</a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Java</p></td>
+<td><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/blob/master/java-api-examples/StreamingDecodeFileVosk.java">StreamingDecodeFileVosk.java</a></p></td>
+<td><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/blob/master/java-api-examples/NonStreamingDecodeFileVosk.java">NonStreamingDecodeFileVosk.java</a></p></td>
+</tr>
+<tr class="row-even"><td><p>Kotlin</p></td>
+<td><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/blob/master/kotlin-api-examples/test_online_vosk.kt">test_online_vosk.kt</a></p></td>
+<td><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/blob/master/kotlin-api-examples/test_offline_vosk.kt">test_offline_vosk.kt</a></p></td>
+</tr>
+<tr class="row-odd"><td><p>JavaScript (Node.js addon)</p></td>
+<td><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/blob/master/nodejs-addon-examples/test_asr_streaming_vosk.js">test_asr_streaming_vosk.js</a></p></td>
+<td><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/blob/master/nodejs-addon-examples/test_asr_non_streaming_vosk.js">test_asr_non_streaming_vosk.js</a></p></td>
+</tr>
+<tr class="row-even"><td><p>JavaScript (WebAssembly)</p></td>
+<td><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/blob/master/nodejs-examples/test-online-vosk.js">test-online-vosk.js</a></p></td>
+<td><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/blob/master/nodejs-examples/test-offline-vosk.js">test-offline-vosk.js</a></p></td>
+</tr>
+<tr class="row-odd"><td><p>C# (.NET)</p></td>
+<td><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/tree/master/dotnet-examples/streaming-vosk-decode-files">dotnet-examples/streaming-vosk-decode-files</a></p></td>
+<td><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/tree/master/dotnet-examples/non-streaming-vosk-decode-files">dotnet-examples/non-streaming-vosk-decode-files</a></p></td>
+</tr>
+<tr class="row-even"><td><p>Swift</p></td>
+<td><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/blob/master/swift-api-examples/vosk-online.swift">vosk-online.swift</a></p></td>
+<td><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/blob/master/swift-api-examples/vosk-offline.swift">vosk-offline.swift</a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Go</p></td>
+<td><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/tree/master/go-api-examples/streaming-vosk-decode-files">go-api-examples/streaming-vosk-decode-files</a></p></td>
+<td><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/tree/master/go-api-examples/non-streaming-vosk-decode-files">go-api-examples/non-streaming-vosk-decode-files</a></p></td>
+</tr>
+<tr class="row-even"><td><p>Dart</p></td>
+<td><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/blob/master/dart-api-examples/streaming-asr/run-vosk.sh">streaming-asr/run-vosk.sh</a></p></td>
+<td><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/blob/master/dart-api-examples/non-streaming-asr/run-vosk.sh">non-streaming-asr/run-vosk.sh</a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Rust</p></td>
+<td><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/blob/master/rust-api-examples/examples/streaming_vosk.rs">streaming_vosk.rs</a></p></td>
+<td><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/blob/master/rust-api-examples/examples/offline_vosk.rs">offline_vosk.rs</a></p></td>
+</tr>
+<tr class="row-even"><td><p>Pascal</p></td>
+<td><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/blob/master/pascal-api-examples/streaming-asr/vosk.pas">streaming-asr/vosk.pas</a></p></td>
+<td><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/blob/master/pascal-api-examples/non-streaming-asr/vosk.pas">non-streaming-asr/vosk.pas</a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Android APKs</p></td>
+<td><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/blob/master/scripts/apk/vosk_models.py">scripts/apk/vosk_models.py</a></p></td>
+<td><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/blob/master/scripts/apk/README.md">scripts/apk/README.md</a></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="export-your-own-vosk-kaldi-nnet3-model">
+<h2>Export your own Vosk / Kaldi nnet3 model<a class="headerlink" href="#export-your-own-vosk-kaldi-nnet3-model" title="Permalink to this heading"></a></h2>
+<p>To export another Vosk model (or your own Kaldi nnet3 acoustic model with a
+Vosk directory layout) to ONNX, use the conversion pipeline in
+<a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/tree/master/scripts/vosk">https://github.com/k2-fsa/sherpa-onnx/tree/master/scripts/vosk</a>:</p>
+<blockquote>
+<div><ol class="arabic simple">
+<li><p>If the model uses the older flat Vosk v1 directory layout (<code class="docutils literal notranslate"><span class="pre">final.mdl</span></code>
+at the top level with no <code class="docutils literal notranslate"><span class="pre">conf/</span></code> directory), run
+<code class="docutils literal notranslate"><span class="pre">normalize_model_dir.py</span></code> first to rearrange it into the standard v2
+layout.</p></li>
+<li><p>Run <code class="docutils literal notranslate"><span class="pre">export_torch.py</span></code> to parse <code class="docutils literal notranslate"><span class="pre">am/final.mdl</span></code> into PyTorch weights
+(<code class="docutils literal notranslate"><span class="pre">am/am.pt</span></code>) and extract <code class="docutils literal notranslate"><span class="pre">am/transition_model.mdl</span></code>.</p></li>
+<li><p>Run <code class="docutils literal notranslate"><span class="pre">export_onnx.py</span></code> to export <code class="docutils literal notranslate"><span class="pre">am/final.onnx</span></code> and
+<code class="docutils literal notranslate"><span class="pre">am/final.int8.onnx</span></code> with embedded metadata and parity checks.</p></li>
+</ol>
+</div></blockquote>
+<p>Kaldi binaries (<code class="docutils literal notranslate"><span class="pre">KALDI_ROOT</span></code>) are only required during export and reference
+verification, not at runtime in <a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx">sherpa-onnx</a>. See
+<a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/blob/master/scripts/vosk/README.md">https://github.com/k2-fsa/sherpa-onnx/blob/master/scripts/vosk/README.md</a>
+for the complete dependency list and step-by-step instructions.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../Dolphin/pretrained.html" class="btn btn-neutral float-left" title="Pre-trained Models" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../homophone-replacer/index.html" class="btn btn-neutral float-right" title="拼音词组匹配替换" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2022-2026, sherpa development team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+ <script type="text/javascript">
+    $(document).ready(function() {
+        $(".toggle > *").hide();
+        $(".toggle .header").show();
+        $(".toggle .header").click(function() {
+            $(this).parent().children().not(".header").toggle(400);
+            $(this).parent().children(".header").toggleClass("open");
+        })
+    });
+</script>
+
+
+</body>
+</html>

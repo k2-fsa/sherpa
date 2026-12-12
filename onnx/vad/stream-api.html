@@ -1,0 +1,626 @@
+<!-- see https://stackoverflow.com/questions/2454577/sphinx-restructuredtext-show-hide-code-snippets -->
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stream-based VAD API (Sharable Detector) &mdash; sherpa 1.3 documentation</title>
+      <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
+      <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
+      <link rel="stylesheet" href="../../_static/copybutton.css" type="text/css" />
+      <link rel="stylesheet" href="../../_static/custom.css" type="text/css" />
+      <link rel="stylesheet" href="../../_static/css/user.define.css" type="text/css" />
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
+        <script src="../../_static/jquery.js"></script>
+        <script src="../../_static/underscore.js"></script>
+        <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="../../_static/doctools.js"></script>
+        <script src="../../_static/clipboard.min.js"></script>
+        <script src="../../_static/copybutton.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="silero-vad" href="silero-vad.html" />
+    <link rel="prev" title="VAD" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+            <a href="../../index.html" class="icon icon-home"> sherpa
+          </a>
+              <div class="version">
+                1.3
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../intro.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../pdf.html">Download pdf</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../social-groups.html">Social groups</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../huggingface/index.html">Run Next-gen Kaldi in your browser</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../pretrained-models.html">Pre-trained models</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">k2-fsa/sherpa</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../sherpa/index.html">sherpa</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">k2-fsa/sherpa-ncnn</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../ncnn/index.html">sherpa-ncnn</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">k2-fsa/sherpa-onnx</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">sherpa-onnx</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/index.html">Tutorials</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../install/index.html">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../faqs/index.html">Frequently Asked Question (FAQs)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../python/index.html">Python</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/index.html">C API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../java-api/index.html">Java API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../javascript-api/index.html">Javascript API (Node-Addon)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../kotlin-api/index.html">Kotlin API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../swift-api/index.html">Swift API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../go-api/index.html">Go API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../rust-api/index.html">Rust API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../csharp-api/index.html">C# API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pascal-api/index.html">Pascal API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../lazarus/index.html">Lazarus</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../wasm/index.html">WebAssembly</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../android/index.html">Android</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../harmony-os/index.html">HarmonyOS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ios/index.html">iOS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../flutter/index.html">Flutter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tauri/index.html">Tauri Desktop Apps</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../websocket/index.html">WebSocket</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../hotwords/index.html">Hotwords (Contextual biasing)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../kws/index.html">Keyword spotting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../punctuation/index.html">Punctuation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../diacritization/index.html">Diacritization (Arabic Tashkeel)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../audio-tagging/index.html">Audio tagging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../spoken-language-identification/index.html">Spoken language identification</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">VAD</a><ul class="current">
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Stream-based VAD API (Sharable Detector)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#sample-rate-and-automatic-resampling">Sample rate and automatic resampling</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#stream-lifecycle-flushing-and-concurrency">Stream lifecycle, flushing, and concurrency</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#python-api-example">Python API example</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#c-api-example">C++ API example</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id1">C API example</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#stream-scoped-vad-api-reference">Stream-scoped VAD API reference</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reference-examples">Reference examples</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="silero-vad.html">silero-vad</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ten-vad.html">ten-vad</a></li>
+<li class="toctree-l3"><a class="reference internal" href="firered-vad.html">FireRedVAD</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../medasr/index.html">Google MedASR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../w2v-bert/index.html">w2v-BERT 2.0 CTC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pretrained_models/index.html">Pre-trained models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pretrained_models/whisper/index.html">Whisper</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../moonshine/index.html">Moonshine</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../omnilingual-asr/index.html">Omnilingual ASR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sense-voice/index.html">SenseVoice</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cohere_transcribe/index.html">Cohere Transcribe</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../funasr-nano/index.html">FunASR Nano</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../qwen3-asr/index.html">Qwen3-ASR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../paraformer/index.html">Paraformer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nemo/index.html">NeMo</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../FireRedAsr/index.html">FireRedAsr</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Dolphin/index.html">Dolphin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../vosk/index.html">Vosk (Kaldi nnet3)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../homophone-replacer/index.html">拼音词组匹配替换</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../speaker-diarization/index.html">Speaker Diarization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../speaker-identification/index.html">Speaker Identification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../speech-enhancement/index.html">Speech enhancement</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../source-separation/index.html">Source separation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../qnn/index.html">Qualcomm NPU (QNN, HTP)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../rknn/index.html">rknn</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../spacemit/index.html">SpacemiT CPUs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ascend/index.html">Ascend NPU (昇腾 NPU)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tts/index.html">Text-to-speech (TTS)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../forced-alignment/index.html">Forced alignment</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Triton</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../triton/overview.html">Triton</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">sherpa</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content style-external-links">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home"></a> &raquo;</li>
+          <li><a href="../index.html">sherpa-onnx</a> &raquo;</li>
+          <li><a href="index.html">VAD</a> &raquo;</li>
+      <li>Stream-based VAD API (Sharable Detector)</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/k2-fsa/sherpa/blob/master/docs/source/onnx/vad/stream-api.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="stream-based-vad-api-sharable-detector">
+<span id="sherpa-onnx-vad-stream-api"></span><h1>Stream-based VAD API (Sharable Detector)<a class="headerlink" href="#stream-based-vad-api-sharable-detector" title="Permalink to this heading"></a></h1>
+<p>Previously, <code class="docutils literal notranslate"><span class="pre">VoiceActivityDetector</span></code> kept its recurrent state inside the
+detector instance, so every concurrent audio input required its own detector
+and its own loaded ONNX model.</p>
+<p>The stream-based VAD API lets a single <code class="docutils literal notranslate"><span class="pre">VoiceActivityDetector</span></code> share its
+loaded model (<a class="reference external" href="https://github.com/snakers4/silero-vad">silero-vad</a>, <a class="reference external" href="https://github.com/TEN-framework/ten-vad">ten-vad</a>, or <a class="reference external" href="https://github.com/FireRedTeam/FireRedVAD">FireRedVAD</a>) across multiple
+independent <code class="docutils literal notranslate"><span class="pre">OnlineStream</span></code> instances. Each stream holds its own audio buffer,
+resampler, recurrent VAD state, and completed speech segment queue.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The stream-based VAD APIs were added on <a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx">sherpa-onnx</a> <code class="docutils literal notranslate"><span class="pre">master</span></code> after
+<code class="docutils literal notranslate"><span class="pre">v2.0.4</span></code>
+(<a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/pull/4256">PR #4256</a>,
+<a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/pull/4457">PR #4457</a>, and
+<a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/pull/4465">PR #4465</a>).</p>
+</div>
+<section id="sample-rate-and-automatic-resampling">
+<h2>Sample rate and automatic resampling<a class="headerlink" href="#sample-rate-and-automatic-resampling" title="Permalink to this heading"></a></h2>
+<ul class="simple">
+<li><p>The VAD model’s internal sample rate is read from the ONNX model metadata
+and defaults to <code class="docutils literal notranslate"><span class="pre">16000</span></code> Hz when the metadata does not include a
+<code class="docutils literal notranslate"><span class="pre">sample_rate</span></code> entry.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">VadModelConfig.sample_rate</span></code> is deprecated and ignored. Query the loaded
+model’s sample rate instead:</p>
+<ul>
+<li><p>Python: <code class="docutils literal notranslate"><span class="pre">vad.sample_rate</span></code></p></li>
+<li><p>C++ (<code class="docutils literal notranslate"><span class="pre">sherpa_onnx::cxx</span></code>): <code class="docutils literal notranslate"><span class="pre">vad.SampleRate()</span></code></p></li>
+<li><p>C: <code class="docutils literal notranslate"><span class="pre">SherpaOnnxVoiceActivityDetectorSampleRate(vad)</span></code></p></li>
+</ul>
+</li>
+<li><p>Pass the input audio’s actual sample rate when feeding samples to a VAD
+stream (<code class="docutils literal notranslate"><span class="pre">stream.accept_waveform(input_sample_rate,</span> <span class="pre">samples)</span></code> /
+<code class="docutils literal notranslate"><span class="pre">stream.AcceptWaveform(input_sample_rate,</span> <span class="pre">samples,</span> <span class="pre">n)</span></code> /
+<code class="docutils literal notranslate"><span class="pre">SherpaOnnxOnlineStreamAcceptWaveform(stream,</span> <span class="pre">input_sample_rate,</span> <span class="pre">samples,</span> <span class="pre">n)</span></code>).
+The stream accepts arbitrary chunk sizes and resamples internally to the
+model sample rate when needed. Keep a fixed input sample rate for a given
+stream: changing the input sample rate after a resampler has been created
+terminates the process. To reuse a stream at a different input rate, flush
+and drain its segments and then call <code class="docutils literal notranslate"><span class="pre">reset(stream)</span></code> (or create a new
+stream).</p></li>
+<li><p>Returned <code class="docutils literal notranslate"><span class="pre">SpeechSegment</span></code> samples and <code class="docutils literal notranslate"><span class="pre">start</span></code> sample indices always use
+the <strong>VAD model sample rate</strong>, not the input sample rate.</p></li>
+</ul>
+</section>
+<section id="stream-lifecycle-flushing-and-concurrency">
+<h2>Stream lifecycle, flushing, and concurrency<a class="headerlink" href="#stream-lifecycle-flushing-and-concurrency" title="Permalink to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>Create one <code class="docutils literal notranslate"><span class="pre">VoiceActivityDetector</span></code> from <code class="docutils literal notranslate"><span class="pre">VadModelConfig</span></code> and
+<code class="docutils literal notranslate"><span class="pre">buffer_size_in_seconds</span></code>.</p></li>
+<li><p>Create one stream per audio input with <code class="docutils literal notranslate"><span class="pre">create_stream()</span></code> /
+<code class="docutils literal notranslate"><span class="pre">CreateStream()</span></code> / <code class="docutils literal notranslate"><span class="pre">SherpaOnnxVoiceActivityDetectorCreateStream()</span></code>.
+A stream must only be used with the detector that created it.</p></li>
+<li><p>Feed chunks of float32 samples in <code class="docutils literal notranslate"><span class="pre">[-1,</span> <span class="pre">1]</span></code> with their input sample rate.</p></li>
+<li><p>Process ready model windows in a loop with <code class="docutils literal notranslate"><span class="pre">is_ready(stream)</span></code> and
+<code class="docutils literal notranslate"><span class="pre">process(stream)</span></code>, and drain completed segments with <code class="docutils literal notranslate"><span class="pre">empty(stream)</span></code>,
+<code class="docutils literal notranslate"><span class="pre">front_of(stream)</span></code> (C++ <code class="docutils literal notranslate"><span class="pre">Front(&amp;stream)</span></code> / C
+<code class="docutils literal notranslate"><span class="pre">SherpaOnnxVoiceActivityDetectorFrontWithStream()</span></code>), and <code class="docutils literal notranslate"><span class="pre">pop(stream)</span></code>.</p></li>
+<li><p>At end of input, call <code class="docutils literal notranslate"><span class="pre">flush(stream)</span></code> and drain the segment queue again.
+<code class="docutils literal notranslate"><span class="pre">flush(stream)</span></code> marks input finished, releases the resampler tail,
+processes remaining windows, and finalizes any ongoing speech segment
+(calling <code class="docutils literal notranslate"><span class="pre">input_finished()</span></code> separately is not required). Note that
+<code class="docutils literal notranslate"><span class="pre">flush(stream)</span></code> can queue a final segment even when <code class="docutils literal notranslate"><span class="pre">is_ready(stream)</span></code>
+is false.</p></li>
+<li><p>After <code class="docutils literal notranslate"><span class="pre">flush(stream)</span></code>, further audio fed to that stream is ignored with a
+warning until <code class="docutils literal notranslate"><span class="pre">reset(stream)</span></code> is called.</p></li>
+</ol>
+<p><strong>Concurrency:</strong> Different streams belonging to the same detector may be
+processed from different threads; model inference is serialized internally by
+the detector. Operations on the same stream (such as reading, popping, or
+resetting segments) must be synchronized by the caller.</p>
+<p><strong>Empty-queue behavior:</strong></p>
+<ul class="simple">
+<li><p><strong>C API:</strong> <code class="docutils literal notranslate"><span class="pre">SherpaOnnxVoiceActivityDetectorFrontWithStream()</span></code> returns
+<code class="docutils literal notranslate"><span class="pre">NULL</span></code> (and logs a warning) when the queue is empty;
+<code class="docutils literal notranslate"><span class="pre">SherpaOnnxVoiceActivityDetectorCurrentSegmentWithStream()</span></code> returns
+<code class="docutils literal notranslate"><span class="pre">NULL</span></code> quietly when no speech is active, and
+<code class="docutils literal notranslate"><span class="pre">SherpaOnnxVoiceActivityDetectorPopWithStream()</span></code> is a no-op on an empty
+queue. Free every non-<code class="docutils literal notranslate"><span class="pre">NULL</span></code> segment with
+<code class="docutils literal notranslate"><span class="pre">SherpaOnnxDestroySpeechSegment()</span></code>, destroy every stream with
+<code class="docutils literal notranslate"><span class="pre">SherpaOnnxDestroyOnlineStream()</span></code> before destroying the detector, and free
+the detector with <code class="docutils literal notranslate"><span class="pre">SherpaOnnxDestroyVoiceActivityDetector()</span></code>.</p></li>
+<li><p><strong>C++ wrapper:</strong> <code class="docutils literal notranslate"><span class="pre">sherpa_onnx::cxx::VoiceActivityDetector::Front(&amp;stream)</span></code>
+and <code class="docutils literal notranslate"><span class="pre">CurrentSegment(&amp;stream)</span></code> return a <code class="docutils literal notranslate"><span class="pre">SpeechSegment</span></code> with empty
+<code class="docutils literal notranslate"><span class="pre">samples</span></code> (<code class="docutils literal notranslate"><span class="pre">start</span> <span class="pre">==</span> <span class="pre">0</span></code>). <code class="docutils literal notranslate"><span class="pre">Pop(&amp;stream)</span></code> is a no-op on an empty queue.</p></li>
+<li><p><strong>Python:</strong> <code class="docutils literal notranslate"><span class="pre">front_of(stream)</span></code> and <code class="docutils literal notranslate"><span class="pre">current_segment_of(stream)</span></code> return
+owned copies that survive queue changes, with <code class="docutils literal notranslate"><span class="pre">start</span> <span class="pre">==</span> <span class="pre">-1</span></code> and empty
+<code class="docutils literal notranslate"><span class="pre">samples</span></code> when unavailable. <code class="docutils literal notranslate"><span class="pre">pop(stream)</span></code> is a no-op on an empty queue.</p></li>
+</ul>
+</section>
+<section id="python-api-example">
+<h2>Python API example<a class="headerlink" href="#python-api-example" title="Permalink to this heading"></a></h2>
+<p>The example below feeds arbitrary chunks at any input sample rate, drives
+ready VAD windows incrementally, flushes at end of input, and writes the
+concatenated speech segments at <code class="docutils literal notranslate"><span class="pre">vad.sample_rate</span></code>. To process multiple audio
+inputs with one model, call <code class="docutils literal notranslate"><span class="pre">vad.create_stream()</span></code> once per input.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sherpa_onnx</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">soundfile</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sf</span>
+
+<span class="n">config</span> <span class="o">=</span> <span class="n">sherpa_onnx</span><span class="o">.</span><span class="n">VadModelConfig</span><span class="p">()</span>
+<span class="n">config</span><span class="o">.</span><span class="n">silero_vad</span><span class="o">.</span><span class="n">model</span> <span class="o">=</span> <span class="s2">"./silero_vad.onnx"</span>
+<span class="n">config</span><span class="o">.</span><span class="n">silero_vad</span><span class="o">.</span><span class="n">threshold</span> <span class="o">=</span> <span class="mf">0.5</span>
+<span class="n">config</span><span class="o">.</span><span class="n">silero_vad</span><span class="o">.</span><span class="n">min_silence_duration</span> <span class="o">=</span> <span class="mf">0.25</span>
+<span class="n">config</span><span class="o">.</span><span class="n">silero_vad</span><span class="o">.</span><span class="n">min_speech_duration</span> <span class="o">=</span> <span class="mf">0.25</span>
+<span class="n">config</span><span class="o">.</span><span class="n">silero_vad</span><span class="o">.</span><span class="n">max_speech_duration</span> <span class="o">=</span> <span class="mf">5.0</span>
+
+<span class="n">vad</span> <span class="o">=</span> <span class="n">sherpa_onnx</span><span class="o">.</span><span class="n">VoiceActivityDetector</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">buffer_size_in_seconds</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span>
+<span class="n">stream</span> <span class="o">=</span> <span class="n">vad</span><span class="o">.</span><span class="n">create_stream</span><span class="p">()</span>
+
+<span class="n">samples</span><span class="p">,</span> <span class="n">input_sample_rate</span> <span class="o">=</span> <span class="n">sf</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s2">"./input.wav"</span><span class="p">,</span> <span class="n">always_2d</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="s2">"float32"</span><span class="p">)</span>
+<span class="n">samples</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ascontiguousarray</span><span class="p">(</span><span class="n">samples</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">])</span>
+
+<span class="n">chunk_size</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="mf">0.1</span> <span class="o">*</span> <span class="n">input_sample_rate</span><span class="p">)</span>  <span class="c1"># 100 ms chunks</span>
+<span class="n">speech_samples</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">offset</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">samples</span><span class="p">),</span> <span class="n">chunk_size</span><span class="p">):</span>
+    <span class="n">stream</span><span class="o">.</span><span class="n">accept_waveform</span><span class="p">(</span><span class="n">input_sample_rate</span><span class="p">,</span> <span class="n">samples</span><span class="p">[</span><span class="n">offset</span> <span class="p">:</span> <span class="n">offset</span> <span class="o">+</span> <span class="n">chunk_size</span><span class="p">])</span>
+    <span class="k">while</span> <span class="n">vad</span><span class="o">.</span><span class="n">is_ready</span><span class="p">(</span><span class="n">stream</span><span class="p">):</span>
+        <span class="n">vad</span><span class="o">.</span><span class="n">process</span><span class="p">(</span><span class="n">stream</span><span class="p">)</span>
+        <span class="k">while</span> <span class="ow">not</span> <span class="n">vad</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="n">stream</span><span class="p">):</span>
+            <span class="n">segment</span> <span class="o">=</span> <span class="n">vad</span><span class="o">.</span><span class="n">front_of</span><span class="p">(</span><span class="n">stream</span><span class="p">)</span>
+            <span class="n">vad</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">stream</span><span class="p">)</span>
+            <span class="n">speech_samples</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">segment</span><span class="o">.</span><span class="n">samples</span><span class="p">)</span>
+
+<span class="n">vad</span><span class="o">.</span><span class="n">flush</span><span class="p">(</span><span class="n">stream</span><span class="p">)</span>
+<span class="k">while</span> <span class="ow">not</span> <span class="n">vad</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="n">stream</span><span class="p">):</span>
+    <span class="n">segment</span> <span class="o">=</span> <span class="n">vad</span><span class="o">.</span><span class="n">front_of</span><span class="p">(</span><span class="n">stream</span><span class="p">)</span>
+    <span class="n">vad</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">stream</span><span class="p">)</span>
+    <span class="n">speech_samples</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">segment</span><span class="o">.</span><span class="n">samples</span><span class="p">)</span>
+
+<span class="c1"># Speech segment samples use the VAD model sample rate, not input_sample_rate.</span>
+<span class="n">sf</span><span class="o">.</span><span class="n">write</span><span class="p">(</span>
+    <span class="s2">"./output.wav"</span><span class="p">,</span>
+    <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">speech_samples</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">),</span>
+    <span class="n">samplerate</span><span class="o">=</span><span class="n">vad</span><span class="o">.</span><span class="n">sample_rate</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="c-api-example">
+<h2>C++ API example<a class="headerlink" href="#c-api-example" title="Permalink to this heading"></a></h2>
+<p>Using <code class="docutils literal notranslate"><span class="pre">sherpa-onnx/c-api/cxx-api.h</span></code> (<code class="docutils literal notranslate"><span class="pre">sherpa_onnx::cxx</span></code>):</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;algorithm&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cstdint&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cstdio&gt;</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"sherpa-onnx/c-api/cxx-api.h"</span>
+
+<span class="kt">int32_t</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">sherpa_onnx</span><span class="o">::</span><span class="nn">cxx</span><span class="p">;</span>
+
+<span class="w">  </span><span class="n">VadModelConfig</span><span class="w"> </span><span class="n">config</span><span class="p">;</span>
+<span class="w">  </span><span class="n">config</span><span class="p">.</span><span class="n">silero_vad</span><span class="p">.</span><span class="n">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"./silero_vad.onnx"</span><span class="p">;</span>
+<span class="w">  </span><span class="n">config</span><span class="p">.</span><span class="n">silero_vad</span><span class="p">.</span><span class="n">threshold</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.3f</span><span class="p">;</span>
+<span class="w">  </span><span class="n">config</span><span class="p">.</span><span class="n">silero_vad</span><span class="p">.</span><span class="n">min_silence_duration</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.5f</span><span class="p">;</span>
+<span class="w">  </span><span class="n">config</span><span class="p">.</span><span class="n">silero_vad</span><span class="p">.</span><span class="n">min_speech_duration</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.25f</span><span class="p">;</span>
+<span class="w">  </span><span class="n">config</span><span class="p">.</span><span class="n">silero_vad</span><span class="p">.</span><span class="n">max_speech_duration</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">20.0f</span><span class="p">;</span>
+<span class="w">  </span><span class="n">config</span><span class="p">.</span><span class="n">silero_vad</span><span class="p">.</span><span class="n">window_size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">512</span><span class="p">;</span>
+
+<span class="w">  </span><span class="n">VoiceActivityDetector</span><span class="w"> </span><span class="n">vad</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">VoiceActivityDetector</span><span class="o">::</span><span class="n">Create</span><span class="p">(</span><span class="n">config</span><span class="p">,</span><span class="w"> </span><span class="mf">20.0f</span><span class="p">);</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">vad</span><span class="p">.</span><span class="n">Get</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="n">OnlineStream</span><span class="w"> </span><span class="n">vad_stream</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">vad</span><span class="p">.</span><span class="n">CreateStream</span><span class="p">();</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">vad_stream</span><span class="p">.</span><span class="n">Get</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="kt">int32_t</span><span class="w"> </span><span class="n">model_sample_rate</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">vad</span><span class="p">.</span><span class="n">SampleRate</span><span class="p">();</span>
+
+<span class="w">  </span><span class="n">Wave</span><span class="w"> </span><span class="n">wave</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ReadWave</span><span class="p">(</span><span class="s">"./lei-jun-test.wav"</span><span class="p">);</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">wave</span><span class="p">.</span><span class="n">samples</span><span class="p">.</span><span class="n">empty</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="kt">int32_t</span><span class="w"> </span><span class="n">chunk_size</span><span class="w"> </span><span class="o">=</span>
+<span class="w">      </span><span class="n">std</span><span class="o">::</span><span class="n">max</span><span class="o">&lt;</span><span class="kt">int32_t</span><span class="o">&gt;</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="kt">int32_t</span><span class="o">&gt;</span><span class="p">(</span><span class="n">wave</span><span class="p">.</span><span class="n">sample_rate</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">0.1f</span><span class="p">));</span>
+
+<span class="w">  </span><span class="kt">size_t</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">  </span><span class="kt">bool</span><span class="w"> </span><span class="n">is_eof</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span>
+<span class="w">  </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">is_eof</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">wave</span><span class="p">.</span><span class="n">samples</span><span class="p">.</span><span class="n">size</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="kt">int32_t</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">min</span><span class="o">&lt;</span><span class="kt">size_t</span><span class="o">&gt;</span><span class="p">(</span><span class="n">chunk_size</span><span class="p">,</span><span class="w"> </span><span class="n">wave</span><span class="p">.</span><span class="n">samples</span><span class="p">.</span><span class="n">size</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">i</span><span class="p">);</span>
+<span class="w">      </span><span class="n">vad_stream</span><span class="p">.</span><span class="n">AcceptWaveform</span><span class="p">(</span><span class="n">wave</span><span class="p">.</span><span class="n">sample_rate</span><span class="p">,</span><span class="w"> </span><span class="n">wave</span><span class="p">.</span><span class="n">samples</span><span class="p">.</span><span class="n">data</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">);</span>
+<span class="w">      </span><span class="n">i</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">n</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="n">vad</span><span class="p">.</span><span class="n">Flush</span><span class="p">(</span><span class="o">&amp;</span><span class="n">vad_stream</span><span class="p">);</span>
+<span class="w">      </span><span class="n">is_eof</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">vad</span><span class="p">.</span><span class="n">IsReady</span><span class="p">(</span><span class="o">&amp;</span><span class="n">vad_stream</span><span class="p">)</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="o">!</span><span class="n">vad</span><span class="p">.</span><span class="n">IsEmpty</span><span class="p">(</span><span class="o">&amp;</span><span class="n">vad_stream</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">vad</span><span class="p">.</span><span class="n">IsReady</span><span class="p">(</span><span class="o">&amp;</span><span class="n">vad_stream</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">vad</span><span class="p">.</span><span class="n">Process</span><span class="p">(</span><span class="o">&amp;</span><span class="n">vad_stream</span><span class="p">);</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">      </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">vad</span><span class="p">.</span><span class="n">IsEmpty</span><span class="p">(</span><span class="o">&amp;</span><span class="n">vad_stream</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">SpeechSegment</span><span class="w"> </span><span class="n">segment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">vad</span><span class="p">.</span><span class="n">Front</span><span class="p">(</span><span class="o">&amp;</span><span class="n">vad_stream</span><span class="p">);</span>
+<span class="w">        </span><span class="n">vad</span><span class="p">.</span><span class="n">Pop</span><span class="p">(</span><span class="o">&amp;</span><span class="n">vad_stream</span><span class="p">);</span>
+<span class="w">        </span><span class="kt">double</span><span class="w"> </span><span class="n">start_s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">segment</span><span class="p">.</span><span class="n">start</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;</span><span class="p">(</span><span class="n">model_sample_rate</span><span class="p">);</span>
+<span class="w">        </span><span class="kt">double</span><span class="w"> </span><span class="n">end_s</span><span class="w"> </span><span class="o">=</span>
+<span class="w">            </span><span class="n">start_s</span><span class="w"> </span><span class="o">+</span>
+<span class="w">            </span><span class="n">segment</span><span class="p">.</span><span class="n">samples</span><span class="p">.</span><span class="n">size</span><span class="p">()</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;</span><span class="p">(</span><span class="n">model_sample_rate</span><span class="p">);</span>
+<span class="w">        </span><span class="n">std</span><span class="o">::</span><span class="n">printf</span><span class="p">(</span><span class="s">"%.3f -- %.3f</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">start_s</span><span class="p">,</span><span class="w"> </span><span class="n">end_s</span><span class="p">);</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="id1">
+<h2>C API example<a class="headerlink" href="#id1" title="Permalink to this heading"></a></h2>
+<p>Using <code class="docutils literal notranslate"><span class="pre">sherpa-onnx/c-api/c-api.h</span></code>:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdint.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;string.h&gt;</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"sherpa-onnx/c-api/c-api.h"</span>
+
+<span class="kt">int32_t</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="n">SherpaOnnxWave</span><span class="w"> </span><span class="o">*</span><span class="n">wave</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SherpaOnnxReadWave</span><span class="p">(</span><span class="s">"./lei-jun-test.wav"</span><span class="p">);</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">wave</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="n">SherpaOnnxVadModelConfig</span><span class="w"> </span><span class="n">config</span><span class="p">;</span>
+<span class="w">  </span><span class="n">memset</span><span class="p">(</span><span class="o">&amp;</span><span class="n">config</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">config</span><span class="p">));</span>
+<span class="w">  </span><span class="n">config</span><span class="p">.</span><span class="n">silero_vad</span><span class="p">.</span><span class="n">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"./silero_vad.onnx"</span><span class="p">;</span>
+<span class="w">  </span><span class="n">config</span><span class="p">.</span><span class="n">silero_vad</span><span class="p">.</span><span class="n">threshold</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.25f</span><span class="p">;</span>
+<span class="w">  </span><span class="n">config</span><span class="p">.</span><span class="n">silero_vad</span><span class="p">.</span><span class="n">min_silence_duration</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.5f</span><span class="p">;</span>
+<span class="w">  </span><span class="n">config</span><span class="p">.</span><span class="n">silero_vad</span><span class="p">.</span><span class="n">min_speech_duration</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.5f</span><span class="p">;</span>
+<span class="w">  </span><span class="n">config</span><span class="p">.</span><span class="n">silero_vad</span><span class="p">.</span><span class="n">max_speech_duration</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">10.0f</span><span class="p">;</span>
+<span class="w">  </span><span class="n">config</span><span class="p">.</span><span class="n">silero_vad</span><span class="p">.</span><span class="n">window_size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">512</span><span class="p">;</span>
+<span class="w">  </span><span class="n">config</span><span class="p">.</span><span class="n">num_threads</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="n">SherpaOnnxVoiceActivityDetector</span><span class="w"> </span><span class="o">*</span><span class="n">vad</span><span class="w"> </span><span class="o">=</span>
+<span class="w">      </span><span class="n">SherpaOnnxCreateVoiceActivityDetector</span><span class="p">(</span><span class="o">&amp;</span><span class="n">config</span><span class="p">,</span><span class="w"> </span><span class="mf">30.0f</span><span class="p">);</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">vad</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">SherpaOnnxFreeWave</span><span class="p">(</span><span class="n">wave</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="n">SherpaOnnxOnlineStream</span><span class="w"> </span><span class="o">*</span><span class="n">stream</span><span class="w"> </span><span class="o">=</span>
+<span class="w">      </span><span class="n">SherpaOnnxVoiceActivityDetectorCreateStream</span><span class="p">(</span><span class="n">vad</span><span class="p">);</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">stream</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">SherpaOnnxDestroyVoiceActivityDetector</span><span class="p">(</span><span class="n">vad</span><span class="p">);</span>
+<span class="w">    </span><span class="n">SherpaOnnxFreeWave</span><span class="p">(</span><span class="n">wave</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="kt">int32_t</span><span class="w"> </span><span class="n">model_sample_rate</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SherpaOnnxVoiceActivityDetectorSampleRate</span><span class="p">(</span><span class="n">vad</span><span class="p">);</span>
+
+<span class="w">  </span><span class="n">SherpaOnnxOnlineStreamAcceptWaveform</span><span class="p">(</span>
+<span class="w">      </span><span class="n">stream</span><span class="p">,</span><span class="w"> </span><span class="n">wave</span><span class="o">-&gt;</span><span class="n">sample_rate</span><span class="p">,</span><span class="w"> </span><span class="n">wave</span><span class="o">-&gt;</span><span class="n">samples</span><span class="p">,</span><span class="w"> </span><span class="n">wave</span><span class="o">-&gt;</span><span class="n">num_samples</span><span class="p">);</span>
+<span class="w">  </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">SherpaOnnxVoiceActivityDetectorIsReady</span><span class="p">(</span><span class="n">vad</span><span class="p">,</span><span class="w"> </span><span class="n">stream</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">SherpaOnnxVoiceActivityDetectorProcess</span><span class="p">(</span><span class="n">vad</span><span class="p">,</span><span class="w"> </span><span class="n">stream</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">SherpaOnnxVoiceActivityDetectorEmptyWithStream</span><span class="p">(</span><span class="n">vad</span><span class="p">,</span><span class="w"> </span><span class="n">stream</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">SherpaOnnxSpeechSegment</span><span class="w"> </span><span class="o">*</span><span class="n">segment</span><span class="w"> </span><span class="o">=</span>
+<span class="w">        </span><span class="n">SherpaOnnxVoiceActivityDetectorFrontWithStream</span><span class="p">(</span><span class="n">vad</span><span class="p">,</span><span class="w"> </span><span class="n">stream</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">segment</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="kt">double</span><span class="w"> </span><span class="n">start_s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">double</span><span class="p">)</span><span class="n">segment</span><span class="o">-&gt;</span><span class="n">start</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">model_sample_rate</span><span class="p">;</span>
+<span class="w">      </span><span class="kt">double</span><span class="w"> </span><span class="n">end_s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">start_s</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="kt">double</span><span class="p">)</span><span class="n">segment</span><span class="o">-&gt;</span><span class="n">n</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">model_sample_rate</span><span class="p">;</span>
+<span class="w">      </span><span class="n">printf</span><span class="p">(</span><span class="s">"%.3f -- %.3f</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">start_s</span><span class="p">,</span><span class="w"> </span><span class="n">end_s</span><span class="p">);</span>
+<span class="w">      </span><span class="n">SherpaOnnxDestroySpeechSegment</span><span class="p">(</span><span class="n">segment</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">SherpaOnnxVoiceActivityDetectorPopWithStream</span><span class="p">(</span><span class="n">vad</span><span class="p">,</span><span class="w"> </span><span class="n">stream</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="n">SherpaOnnxVoiceActivityDetectorFlushWithStream</span><span class="p">(</span><span class="n">vad</span><span class="p">,</span><span class="w"> </span><span class="n">stream</span><span class="p">);</span>
+<span class="w">  </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">SherpaOnnxVoiceActivityDetectorEmptyWithStream</span><span class="p">(</span><span class="n">vad</span><span class="p">,</span><span class="w"> </span><span class="n">stream</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">SherpaOnnxSpeechSegment</span><span class="w"> </span><span class="o">*</span><span class="n">segment</span><span class="w"> </span><span class="o">=</span>
+<span class="w">        </span><span class="n">SherpaOnnxVoiceActivityDetectorFrontWithStream</span><span class="p">(</span><span class="n">vad</span><span class="p">,</span><span class="w"> </span><span class="n">stream</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">segment</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="kt">double</span><span class="w"> </span><span class="n">start_s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">double</span><span class="p">)</span><span class="n">segment</span><span class="o">-&gt;</span><span class="n">start</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">model_sample_rate</span><span class="p">;</span>
+<span class="w">      </span><span class="kt">double</span><span class="w"> </span><span class="n">end_s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">start_s</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="kt">double</span><span class="p">)</span><span class="n">segment</span><span class="o">-&gt;</span><span class="n">n</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">model_sample_rate</span><span class="p">;</span>
+<span class="w">      </span><span class="n">printf</span><span class="p">(</span><span class="s">"%.3f -- %.3f</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">start_s</span><span class="p">,</span><span class="w"> </span><span class="n">end_s</span><span class="p">);</span>
+<span class="w">      </span><span class="n">SherpaOnnxDestroySpeechSegment</span><span class="p">(</span><span class="n">segment</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">SherpaOnnxVoiceActivityDetectorPopWithStream</span><span class="p">(</span><span class="n">vad</span><span class="p">,</span><span class="w"> </span><span class="n">stream</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="n">SherpaOnnxDestroyOnlineStream</span><span class="p">(</span><span class="n">stream</span><span class="p">);</span>
+<span class="w">  </span><span class="n">SherpaOnnxDestroyVoiceActivityDetector</span><span class="p">(</span><span class="n">vad</span><span class="p">);</span>
+<span class="w">  </span><span class="n">SherpaOnnxFreeWave</span><span class="p">(</span><span class="n">wave</span><span class="p">);</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="stream-scoped-vad-api-reference">
+<h2>Stream-scoped VAD API reference<a class="headerlink" href="#stream-scoped-vad-api-reference" title="Permalink to this heading"></a></h2>
+<p>The legacy single-stream detector-owned methods are deprecated in the C
+(<code class="docutils literal notranslate"><span class="pre">c-api.h</span></code>) and C++ wrapper (<code class="docutils literal notranslate"><span class="pre">cxx-api.h</span></code>, <code class="docutils literal notranslate"><span class="pre">sherpa_onnx::cxx</span></code>) APIs and
+retained for compatibility. Use the stream-scoped methods below:</p>
+<table class="docutils align-default" id="id4">
+<caption><span class="caption-number">Table 1 </span><span class="caption-text">Stream-scoped VAD API reference</span><a class="headerlink" href="#id4" title="Permalink to this table"></a></caption>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Operation</p></th>
+<th class="head"><p>Python (stream-scoped)</p></th>
+<th class="head"><p>C++ <code class="docutils literal notranslate"><span class="pre">sherpa_onnx::cxx</span></code></p></th>
+<th class="head"><p>C API</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Create stream</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">vad.create_stream()</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">vad.CreateStream()</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SherpaOnnxVoiceActivityDetectorCreateStream(vad)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Model sample rate</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">vad.sample_rate</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">vad.SampleRate()</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SherpaOnnxVoiceActivityDetectorSampleRate(vad)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Feed audio</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">stream.accept_waveform(sr,</span> <span class="pre">samples)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">stream.AcceptWaveform(sr,</span> <span class="pre">samples,</span> <span class="pre">n)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SherpaOnnxOnlineStreamAcceptWaveform(stream,</span> <span class="pre">sr,</span> <span class="pre">samples,</span> <span class="pre">n)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Check ready / run window</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">vad.is_ready(stream)</span></code> / <code class="docutils literal notranslate"><span class="pre">vad.process(stream)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">vad.IsReady(&amp;stream)</span></code> / <code class="docutils literal notranslate"><span class="pre">vad.Process(&amp;stream)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SherpaOnnxVoiceActivityDetectorIsReady(vad,</span> <span class="pre">stream)</span></code> / <code class="docutils literal notranslate"><span class="pre">SherpaOnnxVoiceActivityDetectorProcess(vad,</span> <span class="pre">stream)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Check empty queue</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">vad.empty(stream)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">vad.IsEmpty(&amp;stream)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SherpaOnnxVoiceActivityDetectorEmptyWithStream(vad,</span> <span class="pre">stream)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Speech active</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">vad.is_speech_detected(stream)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">vad.IsDetected(&amp;stream)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SherpaOnnxVoiceActivityDetectorDetectedWithStream(vad,</span> <span class="pre">stream)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Read front segment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">vad.front_of(stream)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">vad.Front(&amp;stream)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SherpaOnnxVoiceActivityDetectorFrontWithStream(vad,</span> <span class="pre">stream)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Read ongoing segment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">vad.current_segment_of(stream)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">vad.CurrentSegment(&amp;stream)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SherpaOnnxVoiceActivityDetectorCurrentSegmentWithStream(vad,</span> <span class="pre">stream)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Pop / clear queue</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">vad.pop(stream)</span></code> / <code class="docutils literal notranslate"><span class="pre">vad.clear(stream)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">vad.Pop(&amp;stream)</span></code> / <code class="docutils literal notranslate"><span class="pre">vad.Clear(&amp;stream)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SherpaOnnxVoiceActivityDetectorPopWithStream(vad,</span> <span class="pre">stream)</span></code> / <code class="docutils literal notranslate"><span class="pre">SherpaOnnxVoiceActivityDetectorClearWithStream(vad,</span> <span class="pre">stream)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Flush / reset stream</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">vad.flush(stream)</span></code> / <code class="docutils literal notranslate"><span class="pre">vad.reset(stream)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">vad.Flush(&amp;stream)</span></code> / <code class="docutils literal notranslate"><span class="pre">vad.Reset(&amp;stream)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SherpaOnnxVoiceActivityDetectorFlushWithStream(vad,</span> <span class="pre">stream)</span></code> / <code class="docutils literal notranslate"><span class="pre">SherpaOnnxVoiceActivityDetectorResetWithStream(vad,</span> <span class="pre">stream)</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="reference-examples">
+<h2>Reference examples<a class="headerlink" href="#reference-examples" title="Permalink to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Language</p></th>
+<th class="head"><p>Example</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Python</p></td>
+<td><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/blob/master/python-api-examples/vad-remove-non-speech-segments-from-file.py">vad-remove-non-speech-segments-from-file.py</a></p></td>
+<td><p>Remove silence from a wave file using <code class="docutils literal notranslate"><span class="pre">vad.create_stream()</span></code> and <code class="docutils literal notranslate"><span class="pre">vad.flush(stream)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Python</p></td>
+<td><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/blob/master/python-api-examples/vad-remove-non-speech-segments.py">vad-remove-non-speech-segments.py</a></p></td>
+<td><p>Incremental microphone VAD using <code class="docutils literal notranslate"><span class="pre">is_ready(stream)</span></code> and <code class="docutils literal notranslate"><span class="pre">process(stream)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Python</p></td>
+<td><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/blob/master/python-api-examples/vad-with-non-streaming-asr.py">vad-with-non-streaming-asr.py</a></p></td>
+<td><p>Real-time microphone VAD combined with non-streaming ASR</p></td>
+</tr>
+<tr class="row-odd"><td><p>C++</p></td>
+<td><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/blob/master/cxx-api-examples/vad-cxx-api.cc">vad-cxx-api.cc</a></p></td>
+<td><p>Remove silence from a wave file with Silero VAD or Ten VAD</p></td>
+</tr>
+<tr class="row-even"><td><p>C++</p></td>
+<td><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/blob/master/cxx-api-examples/vad-sense-voice-cxx-api.cc">vad-sense-voice-cxx-api.cc</a></p></td>
+<td><p>Stream-based VAD combined with SenseVoice non-streaming ASR</p></td>
+</tr>
+<tr class="row-odd"><td><p>C</p></td>
+<td><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/blob/master/c-api-examples/vad-sense-voice-c-api.c">vad-sense-voice-c-api.c</a></p></td>
+<td><p>Stream-based C API VAD with SenseVoice ASR</p></td>
+</tr>
+<tr class="row-even"><td><p>C</p></td>
+<td><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/blob/master/c-api-examples/vad-moonshine-c-api.c">vad-moonshine-c-api.c</a></p></td>
+<td><p>Stream-based C API VAD with Moonshine ASR</p></td>
+</tr>
+<tr class="row-odd"><td><p>C</p></td>
+<td><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/blob/master/c-api-examples/vad-whisper-c-api.c">vad-whisper-c-api.c</a></p></td>
+<td><p>Stream-based C API VAD with Whisper ASR</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="VAD" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="silero-vad.html" class="btn btn-neutral float-right" title="silero-vad" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2022-2026, sherpa development team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+ <script type="text/javascript">
+    $(document).ready(function() {
+        $(".toggle > *").hide();
+        $(".toggle .header").show();
+        $(".toggle .header").click(function() {
+            $(this).parent().children().not(".header").toggle(400);
+            $(this).parent().children(".header").toggleClass("open");
+        })
+    });
+</script>
+
+
+</body>
+</html>

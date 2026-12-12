@@ -1,0 +1,481 @@
+<!-- see https://stackoverflow.com/questions/2454577/sphinx-restructuredtext-show-hide-code-snippets -->
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stream-based Speaker Diarization API (Per-Stream Options) &mdash; sherpa 1.3 documentation</title>
+      <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
+      <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
+      <link rel="stylesheet" href="../../_static/copybutton.css" type="text/css" />
+      <link rel="stylesheet" href="../../_static/custom.css" type="text/css" />
+      <link rel="stylesheet" href="../../_static/css/user.define.css" type="text/css" />
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
+        <script src="../../_static/jquery.js"></script>
+        <script src="../../_static/underscore.js"></script>
+        <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="../../_static/doctools.js"></script>
+        <script src="../../_static/clipboard.min.js"></script>
+        <script src="../../_static/copybutton.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Hugginface space for speaker diarization" href="hf.html" />
+    <link rel="prev" title="Pre-trained models" href="models.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+            <a href="../../index.html" class="icon icon-home"> sherpa
+          </a>
+              <div class="version">
+                1.3
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../intro.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../pdf.html">Download pdf</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../social-groups.html">Social groups</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../huggingface/index.html">Run Next-gen Kaldi in your browser</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../pretrained-models.html">Pre-trained models</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">k2-fsa/sherpa</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../sherpa/index.html">sherpa</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">k2-fsa/sherpa-ncnn</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../ncnn/index.html">sherpa-ncnn</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">k2-fsa/sherpa-onnx</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">sherpa-onnx</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/index.html">Tutorials</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../install/index.html">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../faqs/index.html">Frequently Asked Question (FAQs)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../python/index.html">Python</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/index.html">C API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../java-api/index.html">Java API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../javascript-api/index.html">Javascript API (Node-Addon)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../kotlin-api/index.html">Kotlin API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../swift-api/index.html">Swift API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../go-api/index.html">Go API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../rust-api/index.html">Rust API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../csharp-api/index.html">C# API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pascal-api/index.html">Pascal API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../lazarus/index.html">Lazarus</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../wasm/index.html">WebAssembly</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../android/index.html">Android</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../harmony-os/index.html">HarmonyOS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ios/index.html">iOS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../flutter/index.html">Flutter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tauri/index.html">Tauri Desktop Apps</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../websocket/index.html">WebSocket</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../hotwords/index.html">Hotwords (Contextual biasing)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../kws/index.html">Keyword spotting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../punctuation/index.html">Punctuation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../diacritization/index.html">Diacritization (Arabic Tashkeel)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../audio-tagging/index.html">Audio tagging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../spoken-language-identification/index.html">Spoken language identification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../vad/index.html">VAD</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../medasr/index.html">Google MedASR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../w2v-bert/index.html">w2v-BERT 2.0 CTC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pretrained_models/index.html">Pre-trained models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pretrained_models/whisper/index.html">Whisper</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../moonshine/index.html">Moonshine</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../omnilingual-asr/index.html">Omnilingual ASR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sense-voice/index.html">SenseVoice</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cohere_transcribe/index.html">Cohere Transcribe</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../funasr-nano/index.html">FunASR Nano</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../qwen3-asr/index.html">Qwen3-ASR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../paraformer/index.html">Paraformer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nemo/index.html">NeMo</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../FireRedAsr/index.html">FireRedAsr</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Dolphin/index.html">Dolphin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../vosk/index.html">Vosk (Kaldi nnet3)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../homophone-replacer/index.html">拼音词组匹配替换</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Speaker Diarization</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="models.html">Pre-trained models</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Stream-based Speaker Diarization API (Per-Stream Options)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#supported-per-stream-options">Supported per-stream options</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#stream-lifecycle-and-resampling">Stream lifecycle and resampling</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#c-api-example">C API example</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#dart-flutter-api-example">Dart / Flutter API example</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#api-summary">API summary</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="hf.html">Hugginface space for speaker diarization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="android.html">Android APKs for speaker diarization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html">C API examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cpp.html">C++ API examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="csharp.html">C# API examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dart.html">Dart API examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go.html">Go API examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="java.html">Java API examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="javascript.html">JavaScript API examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="kotlin.html">Kotlin API examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pascal.html">Pascal API examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="python.html">Python API examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust.html">Rust API examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="swift.html">Swift API examples</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../speaker-identification/index.html">Speaker Identification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../speech-enhancement/index.html">Speech enhancement</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../source-separation/index.html">Source separation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../qnn/index.html">Qualcomm NPU (QNN, HTP)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../rknn/index.html">rknn</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../spacemit/index.html">SpacemiT CPUs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ascend/index.html">Ascend NPU (昇腾 NPU)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tts/index.html">Text-to-speech (TTS)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../forced-alignment/index.html">Forced alignment</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Triton</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../triton/overview.html">Triton</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">sherpa</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content style-external-links">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home"></a> &raquo;</li>
+          <li><a href="../index.html">sherpa-onnx</a> &raquo;</li>
+          <li><a href="index.html">Speaker Diarization</a> &raquo;</li>
+      <li>Stream-based Speaker Diarization API (Per-Stream Options)</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/k2-fsa/sherpa/blob/master/docs/source/onnx/speaker-diarization/stream-api.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="stream-based-speaker-diarization-api-per-stream-options">
+<span id="sherpa-onnx-speaker-diarization-stream-api"></span><h1>Stream-based Speaker Diarization API (Per-Stream Options)<a class="headerlink" href="#stream-based-speaker-diarization-api-per-stream-options" title="Permalink to this heading"></a></h1>
+<p>By default, <code class="docutils literal notranslate"><span class="pre">OfflineSpeakerDiarization::Process()</span></code> takes raw samples and reads
+<code class="docutils literal notranslate"><span class="pre">min_duration_on</span></code>, <code class="docutils literal notranslate"><span class="pre">min_duration_off</span></code>, and <code class="docutils literal notranslate"><span class="pre">window_shift_ratio</span></code> from the
+configuration fixed when creating the diarizer.</p>
+<p>The stream-based offline speaker diarization API lets a single
+<code class="docutils literal notranslate"><span class="pre">OfflineSpeakerDiarization</span></code> instance process multiple recordings via
+independent <code class="docutils literal notranslate"><span class="pre">OfflineStream</span></code> objects, with optional per-recording Pyannote
+settings configured through <code class="docutils literal notranslate"><span class="pre">SetOption()</span></code> / <code class="docutils literal notranslate"><span class="pre">SherpaOnnxOfflineStreamSetOption()</span></code>
+/ <code class="docutils literal notranslate"><span class="pre">OfflineStream.setOption()</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Stream-based offline speaker diarization was introduced in <code class="docutils literal notranslate"><span class="pre">sherpa-onnx</span></code>
+<code class="docutils literal notranslate"><span class="pre">v2.0.4</span></code> (C++ core in
+<a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/pull/4244">PR #4244</a> and
+<a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/pull/4255">PR #4255</a>, C API and
+Dart/Flutter bindings in
+<a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/pull/4308">PR #4308</a>). It is
+currently available in the C++ core (<code class="docutils literal notranslate"><span class="pre">sherpa-onnx/csrc</span></code>), C API, and
+Dart/Flutter APIs.</p>
+</div>
+<section id="supported-per-stream-options">
+<h2>Supported per-stream options<a class="headerlink" href="#supported-per-stream-options" title="Permalink to this heading"></a></h2>
+<p>All option values are passed as strings via <code class="docutils literal notranslate"><span class="pre">SetOption(key,</span> <span class="pre">value)</span></code> and parsed
+as floats. Invalid values fall back to the corresponding default: values
+accepted by float conversion that fail range checks (including <code class="docutils literal notranslate"><span class="pre">NaN</span></code>) log an
+error, whereas values rejected during float parsing (such as non-numeric
+strings, overflow, or <code class="docutils literal notranslate"><span class="pre">ERANGE</span></code> underflow/subnormals) fall back silently for
+<code class="docutils literal notranslate"><span class="pre">min_active_ratio</span></code>, <code class="docutils literal notranslate"><span class="pre">min_duration_on</span></code>, and <code class="docutils literal notranslate"><span class="pre">min_duration_off</span></code>, and log an
+error for <code class="docutils literal notranslate"><span class="pre">window_shift_ratio</span></code>.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Option key</p></th>
+<th class="head"><p>Valid range</p></th>
+<th class="head"><p>Default when unset</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">min_active_ratio</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">1]</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.2</span></code></p></td>
+<td><p>Minimum fraction of a window containing clean speech for its embedding
+to be clustered directly. Set to <code class="docutils literal notranslate"><span class="pre">&quot;0&quot;</span></code> to cluster all embeddings.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">min_duration_on</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&gt;=</span> <span class="pre">0</span></code> (seconds)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">config.min_duration_on</span></code></p></td>
+<td><p>Minimum speech segment duration in seconds; shorter segments are
+discarded.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">min_duration_off</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&gt;=</span> <span class="pre">0</span></code> (seconds)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">config.min_duration_off</span></code></p></td>
+<td><p>Minimum gap duration in seconds; shorter same-speaker silences may be
+merged.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">window_shift_ratio</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(0,</span> <span class="pre">1]</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">config.segmentation.pyannote.window_shift_ratio</span></code></p></td>
+<td><p>Fraction of the Pyannote segmentation model window used as step size.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="stream-lifecycle-and-resampling">
+<h2>Stream lifecycle and resampling<a class="headerlink" href="#stream-lifecycle-and-resampling" title="Permalink to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>Create an <code class="docutils literal notranslate"><span class="pre">OfflineSpeakerDiarization</span></code> instance once from
+<code class="docutils literal notranslate"><span class="pre">OfflineSpeakerDiarizationConfig</span></code>.</p></li>
+<li><p>Create one <code class="docutils literal notranslate"><span class="pre">OfflineStream</span></code> per recording via <code class="docutils literal notranslate"><span class="pre">CreateStream()</span></code> /
+<code class="docutils literal notranslate"><span class="pre">SherpaOnnxOfflineSpeakerDiarizationCreateOfflineStream()</span></code> /
+<code class="docutils literal notranslate"><span class="pre">sd.createStream()</span></code>.</p></li>
+<li><p>Optionally call <code class="docutils literal notranslate"><span class="pre">SetOption()</span></code> / <code class="docutils literal notranslate"><span class="pre">SherpaOnnxOfflineStreamSetOption()</span></code> /
+<code class="docutils literal notranslate"><span class="pre">stream.setOption()</span></code> for any of the Pyannote keys above.</p></li>
+<li><p>Feed mono PCM samples normalized to <code class="docutils literal notranslate"><span class="pre">[-1,</span> <span class="pre">1]</span></code> together with the input
+sample rate using <code class="docutils literal notranslate"><span class="pre">AcceptWaveform()</span></code> / <code class="docutils literal notranslate"><span class="pre">SherpaOnnxAcceptWaveformOffline()</span></code>
+/ <code class="docutils literal notranslate"><span class="pre">stream.acceptWaveform()</span></code>. The offline stream resamples internally to the
+diarizer’s sample rate if needed.</p></li>
+<li><p>Run diarization with <code class="docutils literal notranslate"><span class="pre">Process(stream)</span></code> /
+<code class="docutils literal notranslate"><span class="pre">SherpaOnnxOfflineSpeakerDiarizationProcessStream()</span></code> (or the callback
+variants). The caller retains ownership of the stream and must destroy it
+when finished.</p></li>
+</ol>
+</section>
+<section id="c-api-example">
+<h2>C API example<a class="headerlink" href="#c-api-example" title="Permalink to this heading"></a></h2>
+<p>Using <code class="docutils literal notranslate"><span class="pre">sherpa-onnx/c-api/c-api.h</span></code>:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;string.h&gt;</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"sherpa-onnx/c-api/c-api.h"</span>
+
+<span class="k">static</span><span class="w"> </span><span class="kt">int32_t</span><span class="w"> </span><span class="nf">ProgressCallback</span><span class="p">(</span><span class="kt">int32_t</span><span class="w"> </span><span class="n">num_processed_chunks</span><span class="p">,</span>
+<span class="w">                                </span><span class="kt">int32_t</span><span class="w"> </span><span class="n">num_total_chunks</span><span class="p">,</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">arg</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">arg</span><span class="p">;</span>
+<span class="w">  </span><span class="kt">float</span><span class="w"> </span><span class="n">progress</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">100.0f</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">num_processed_chunks</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">num_total_chunks</span><span class="p">;</span>
+<span class="w">  </span><span class="n">fprintf</span><span class="p">(</span><span class="n">stderr</span><span class="p">,</span><span class="w"> </span><span class="s">"Progress: %.2f%%</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">progress</span><span class="p">);</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">SherpaOnnxOfflineSpeakerDiarizationConfig</span><span class="w"> </span><span class="n">config</span><span class="p">;</span>
+<span class="w">  </span><span class="n">memset</span><span class="p">(</span><span class="o">&amp;</span><span class="n">config</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">config</span><span class="p">));</span>
+<span class="w">  </span><span class="n">config</span><span class="p">.</span><span class="n">segmentation</span><span class="p">.</span><span class="n">pyannote</span><span class="p">.</span><span class="n">model</span><span class="w"> </span><span class="o">=</span>
+<span class="w">      </span><span class="s">"./sherpa-onnx-pyannote-segmentation-3-0/model.onnx"</span><span class="p">;</span>
+<span class="w">  </span><span class="n">config</span><span class="p">.</span><span class="n">embedding</span><span class="p">.</span><span class="n">model</span><span class="w"> </span><span class="o">=</span>
+<span class="w">      </span><span class="s">"./3dspeaker_speech_eres2net_base_sv_zh-cn_3dspeaker_16k.onnx"</span><span class="p">;</span>
+<span class="w">  </span><span class="n">config</span><span class="p">.</span><span class="n">clustering</span><span class="p">.</span><span class="n">num_clusters</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span>
+
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="n">SherpaOnnxOfflineSpeakerDiarization</span><span class="w"> </span><span class="o">*</span><span class="n">sd</span><span class="w"> </span><span class="o">=</span>
+<span class="w">      </span><span class="n">SherpaOnnxCreateOfflineSpeakerDiarization</span><span class="p">(</span><span class="o">&amp;</span><span class="n">config</span><span class="p">);</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">sd</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">fprintf</span><span class="p">(</span><span class="n">stderr</span><span class="p">,</span><span class="w"> </span><span class="s">"Failed to create speaker diarizer</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="n">SherpaOnnxWave</span><span class="w"> </span><span class="o">*</span><span class="n">wave</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SherpaOnnxReadWave</span><span class="p">(</span><span class="s">"./0-four-speakers-zh.wav"</span><span class="p">);</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">wave</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">fprintf</span><span class="p">(</span><span class="n">stderr</span><span class="p">,</span><span class="w"> </span><span class="s">"Failed to read wave file</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">SherpaOnnxDestroyOfflineSpeakerDiarization</span><span class="p">(</span><span class="n">sd</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="n">SherpaOnnxOfflineStream</span><span class="w"> </span><span class="o">*</span><span class="n">stream</span><span class="w"> </span><span class="o">=</span>
+<span class="w">      </span><span class="n">SherpaOnnxOfflineSpeakerDiarizationCreateOfflineStream</span><span class="p">(</span><span class="n">sd</span><span class="p">);</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">stream</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">fprintf</span><span class="p">(</span><span class="n">stderr</span><span class="p">,</span><span class="w"> </span><span class="s">"Failed to create diarization stream</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">SherpaOnnxFreeWave</span><span class="p">(</span><span class="n">wave</span><span class="p">);</span>
+<span class="w">    </span><span class="n">SherpaOnnxDestroyOfflineSpeakerDiarization</span><span class="p">(</span><span class="n">sd</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="n">SherpaOnnxOfflineStreamSetOption</span><span class="p">(</span><span class="n">stream</span><span class="p">,</span><span class="w"> </span><span class="s">"min_active_ratio"</span><span class="p">,</span><span class="w"> </span><span class="s">"0"</span><span class="p">);</span>
+<span class="w">  </span><span class="n">SherpaOnnxOfflineStreamSetOption</span><span class="p">(</span><span class="n">stream</span><span class="p">,</span><span class="w"> </span><span class="s">"window_shift_ratio"</span><span class="p">,</span><span class="w"> </span><span class="s">"0.2"</span><span class="p">);</span>
+<span class="w">  </span><span class="n">SherpaOnnxAcceptWaveformOffline</span><span class="p">(</span><span class="n">stream</span><span class="p">,</span><span class="w"> </span><span class="n">wave</span><span class="o">-&gt;</span><span class="n">sample_rate</span><span class="p">,</span><span class="w"> </span><span class="n">wave</span><span class="o">-&gt;</span><span class="n">samples</span><span class="p">,</span>
+<span class="w">                                  </span><span class="n">wave</span><span class="o">-&gt;</span><span class="n">num_samples</span><span class="p">);</span>
+
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="n">SherpaOnnxOfflineSpeakerDiarizationResult</span><span class="w"> </span><span class="o">*</span><span class="n">result</span><span class="w"> </span><span class="o">=</span>
+<span class="w">      </span><span class="n">SherpaOnnxOfflineSpeakerDiarizationProcessStreamWithCallback</span><span class="p">(</span>
+<span class="w">          </span><span class="n">sd</span><span class="p">,</span><span class="w"> </span><span class="n">stream</span><span class="p">,</span><span class="w"> </span><span class="n">ProgressCallback</span><span class="p">,</span><span class="w"> </span><span class="nb">NULL</span><span class="p">);</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">result</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int32_t</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SherpaOnnxOfflineSpeakerDiarizationResultGetNumSegments</span><span class="p">(</span><span class="n">result</span><span class="p">);</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">SherpaOnnxOfflineSpeakerDiarizationSegment</span><span class="w"> </span><span class="o">*</span><span class="n">segments</span><span class="w"> </span><span class="o">=</span>
+<span class="w">        </span><span class="n">SherpaOnnxOfflineSpeakerDiarizationResultSortByStartTime</span><span class="p">(</span><span class="n">result</span><span class="p">);</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int32_t</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="n">printf</span><span class="p">(</span><span class="s">"%.3f -- %.3f speaker_%02d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">segments</span><span class="p">[</span><span class="n">i</span><span class="p">].</span><span class="n">start</span><span class="p">,</span>
+<span class="w">             </span><span class="n">segments</span><span class="p">[</span><span class="n">i</span><span class="p">].</span><span class="n">end</span><span class="p">,</span><span class="w"> </span><span class="n">segments</span><span class="p">[</span><span class="n">i</span><span class="p">].</span><span class="n">speaker</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">SherpaOnnxOfflineSpeakerDiarizationDestroySegment</span><span class="p">(</span><span class="n">segments</span><span class="p">);</span>
+<span class="w">    </span><span class="n">SherpaOnnxOfflineSpeakerDiarizationDestroyResult</span><span class="p">(</span><span class="n">result</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="n">SherpaOnnxDestroyOfflineStream</span><span class="p">(</span><span class="n">stream</span><span class="p">);</span>
+<span class="w">  </span><span class="n">SherpaOnnxFreeWave</span><span class="p">(</span><span class="n">wave</span><span class="p">);</span>
+<span class="w">  </span><span class="n">SherpaOnnxDestroyOfflineSpeakerDiarization</span><span class="p">(</span><span class="n">sd</span><span class="p">);</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>See also
+<code class="docutils literal notranslate"><span class="pre">SherpaOnnxOfflineSpeakerDiarizationProcessStream(sd,</span> <span class="pre">stream)</span></code> (without a
+progress callback) and
+<code class="docutils literal notranslate"><span class="pre">SherpaOnnxOfflineSpeakerDiarizationProcessStreamWithCallbackNoArg(sd,</span> <span class="pre">stream,</span> <span class="pre">callback)</span></code>
+in <a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/blob/master/sherpa-onnx/c-api/c-api.h">c-api.h</a>.</p>
+</section>
+<section id="dart-flutter-api-example">
+<h2>Dart / Flutter API example<a class="headerlink" href="#dart-flutter-api-example" title="Permalink to this heading"></a></h2>
+<div class="highlight-dart notranslate"><div class="highlight"><pre><span></span><span class="kd">final</span><span class="w"> </span><span class="n">stream</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sd</span><span class="p">.</span><span class="n">createStream</span><span class="p">();</span>
+<span class="n">stream</span><span class="p">.</span><span class="n">setOption</span><span class="p">(</span><span class="nl">key:</span><span class="w"> </span><span class="s1">'min_active_ratio'</span><span class="p">,</span><span class="w"> </span><span class="nl">value:</span><span class="w"> </span><span class="s1">'0'</span><span class="p">);</span>
+<span class="n">stream</span><span class="p">.</span><span class="n">setOption</span><span class="p">(</span><span class="nl">key:</span><span class="w"> </span><span class="s1">'min_duration_on'</span><span class="p">,</span><span class="w"> </span><span class="nl">value:</span><span class="w"> </span><span class="s1">'0.2'</span><span class="p">);</span>
+<span class="n">stream</span><span class="p">.</span><span class="n">setOption</span><span class="p">(</span><span class="nl">key:</span><span class="w"> </span><span class="s1">'min_duration_off'</span><span class="p">,</span><span class="w"> </span><span class="nl">value:</span><span class="w"> </span><span class="s1">'0.5'</span><span class="p">);</span>
+<span class="n">stream</span><span class="p">.</span><span class="n">setOption</span><span class="p">(</span><span class="nl">key:</span><span class="w"> </span><span class="s1">'window_shift_ratio'</span><span class="p">,</span><span class="w"> </span><span class="nl">value:</span><span class="w"> </span><span class="s1">'0.2'</span><span class="p">);</span>
+
+<span class="n">stream</span><span class="p">.</span><span class="n">acceptWaveform</span><span class="p">(</span>
+<span class="w">  </span><span class="nl">samples:</span><span class="w"> </span><span class="n">waveData</span><span class="p">.</span><span class="n">samples</span><span class="p">,</span>
+<span class="w">  </span><span class="nl">sampleRate:</span><span class="w"> </span><span class="n">waveData</span><span class="p">.</span><span class="n">sampleRate</span><span class="p">,</span>
+<span class="p">);</span>
+
+<span class="kd">final</span><span class="w"> </span><span class="n">segments</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sd</span><span class="p">.</span><span class="n">processStream</span><span class="p">(</span><span class="nl">stream:</span><span class="w"> </span><span class="n">stream</span><span class="p">);</span>
+<span class="c1">// Or with progress updates:</span>
+<span class="c1">// final segments = sd.processStreamWithCallback(</span>
+<span class="c1">//   stream: stream,</span>
+<span class="c1">//   callback: (int numProcessedChunks, int numTotalChunks) {</span>
+<span class="c1">//     return 0;</span>
+<span class="c1">//   },</span>
+<span class="c1">// );</span>
+
+<span class="n">stream</span><span class="p">.</span><span class="n">free</span><span class="p">();</span>
+</pre></div>
+</div>
+<p>For the complete runnable Dart example, see
+<a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/blob/master/dart-api-examples/speaker-diarization/bin/speaker-diarization.dart">speaker-diarization.dart</a>.</p>
+</section>
+<section id="api-summary">
+<h2>API summary<a class="headerlink" href="#api-summary" title="Permalink to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Operation</p></th>
+<th class="head"><p>C API</p></th>
+<th class="head"><p>C++ core (<code class="docutils literal notranslate"><span class="pre">sherpa_onnx</span></code>)</p></th>
+<th class="head"><p>Dart / Flutter</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Create stream</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SherpaOnnxOfflineSpeakerDiarizationCreateOfflineStream(sd)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sd.CreateStream()</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sd.createStream()</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Set option</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SherpaOnnxOfflineStreamSetOption(stream,</span> <span class="pre">key,</span> <span class="pre">val)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">stream-&gt;SetOption(key,</span> <span class="pre">val)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">stream.setOption(key:</span> <span class="pre">key,</span> <span class="pre">value:</span> <span class="pre">val)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Feed samples</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SherpaOnnxAcceptWaveformOffline(stream,</span> <span class="pre">sr,</span> <span class="pre">samples,</span> <span class="pre">n)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">stream-&gt;AcceptWaveform(sr,</span> <span class="pre">samples,</span> <span class="pre">n)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">stream.acceptWaveform(samples:</span> <span class="pre">s,</span> <span class="pre">sampleRate:</span> <span class="pre">sr)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Process stream</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SherpaOnnxOfflineSpeakerDiarizationProcessStream(sd,</span> <span class="pre">stream)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sd.Process(stream.get())</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sd.processStream(stream:</span> <span class="pre">stream)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Process with callback</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SherpaOnnxOfflineSpeakerDiarizationProcessStreamWithCallback(...)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sd.Process(stream.get(),</span> <span class="pre">cb,</span> <span class="pre">arg)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sd.processStreamWithCallback(stream:</span> <span class="pre">stream,</span> <span class="pre">callback:</span> <span class="pre">cb)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Destroy stream</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SherpaOnnxDestroyOfflineStream(stream)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">std::unique_ptr</span></code> RAII</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">stream.free()</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>Source files:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/blob/master/sherpa-onnx/c-api/c-api.h">sherpa-onnx/c-api/c-api.h</a></p></li>
+<li><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/blob/master/sherpa-onnx/csrc/offline-speaker-diarization.h">sherpa-onnx/csrc/offline-speaker-diarization.h</a></p></li>
+<li><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/blob/master/flutter/sherpa_onnx/lib/src/offline_speaker_diarization.dart">flutter/sherpa_onnx/lib/src/offline_speaker_diarization.dart</a></p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="models.html" class="btn btn-neutral float-left" title="Pre-trained models" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="hf.html" class="btn btn-neutral float-right" title="Hugginface space for speaker diarization" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2022-2026, sherpa development team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+ <script type="text/javascript">
+    $(document).ready(function() {
+        $(".toggle > *").hide();
+        $(".toggle .header").show();
+        $(".toggle .header").click(function() {
+            $(this).parent().children().not(".header").toggle(400);
+            $(this).parent().children(".header").toggleClass("open");
+        })
+    });
+</script>
+
+
+</body>
+</html>

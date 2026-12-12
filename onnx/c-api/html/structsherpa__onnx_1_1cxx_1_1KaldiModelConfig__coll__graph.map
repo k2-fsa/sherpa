@@ -1,0 +1,7 @@
+<map id="sherpa_onnx::cxx::KaldiModelConfig" name="sherpa_onnx::cxx::KaldiModelConfig">
+<area shape="rect" id="Node000001" title="Exported Kaldi nnet3 (Vosk ONNX) model, shared by online/offline ASR." alt="" coords="5,200,222,245"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="70,99,157,127"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="115,141,116,200,111,199,112,145"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="44,5,183,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="114,63,116,99,111,98,113,68"/>
+</map>

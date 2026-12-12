@@ -1,0 +1,420 @@
+<!-- see https://stackoverflow.com/questions/2454577/sphinx-restructuredtext-show-hide-code-snippets -->
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pre-trained models and CLI &mdash; sherpa 1.3 documentation</title>
+      <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
+      <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
+      <link rel="stylesheet" href="../../_static/copybutton.css" type="text/css" />
+      <link rel="stylesheet" href="../../_static/custom.css" type="text/css" />
+      <link rel="stylesheet" href="../../_static/css/user.define.css" type="text/css" />
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
+        <script src="../../_static/jquery.js"></script>
+        <script src="../../_static/underscore.js"></script>
+        <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="../../_static/doctools.js"></script>
+        <script src="../../_static/clipboard.min.js"></script>
+        <script src="../../_static/copybutton.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Python API" href="python-api.html" />
+    <link rel="prev" title="Forced alignment" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+            <a href="../../index.html" class="icon icon-home"> sherpa
+          </a>
+              <div class="version">
+                1.3
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../intro.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../pdf.html">Download pdf</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../social-groups.html">Social groups</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../huggingface/index.html">Run Next-gen Kaldi in your browser</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../pretrained-models.html">Pre-trained models</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">k2-fsa/sherpa</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../sherpa/index.html">sherpa</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">k2-fsa/sherpa-ncnn</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../ncnn/index.html">sherpa-ncnn</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">k2-fsa/sherpa-onnx</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">sherpa-onnx</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/index.html">Tutorials</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../install/index.html">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../faqs/index.html">Frequently Asked Question (FAQs)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../python/index.html">Python</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/index.html">C API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../java-api/index.html">Java API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../javascript-api/index.html">Javascript API (Node-Addon)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../kotlin-api/index.html">Kotlin API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../swift-api/index.html">Swift API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../go-api/index.html">Go API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../rust-api/index.html">Rust API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../csharp-api/index.html">C# API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pascal-api/index.html">Pascal API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../lazarus/index.html">Lazarus</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../wasm/index.html">WebAssembly</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../android/index.html">Android</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../harmony-os/index.html">HarmonyOS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ios/index.html">iOS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../flutter/index.html">Flutter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tauri/index.html">Tauri Desktop Apps</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../websocket/index.html">WebSocket</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../hotwords/index.html">Hotwords (Contextual biasing)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../kws/index.html">Keyword spotting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../punctuation/index.html">Punctuation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../diacritization/index.html">Diacritization (Arabic Tashkeel)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../audio-tagging/index.html">Audio tagging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../spoken-language-identification/index.html">Spoken language identification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../vad/index.html">VAD</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../medasr/index.html">Google MedASR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../w2v-bert/index.html">w2v-BERT 2.0 CTC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pretrained_models/index.html">Pre-trained models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pretrained_models/whisper/index.html">Whisper</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../moonshine/index.html">Moonshine</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../omnilingual-asr/index.html">Omnilingual ASR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sense-voice/index.html">SenseVoice</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cohere_transcribe/index.html">Cohere Transcribe</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../funasr-nano/index.html">FunASR Nano</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../qwen3-asr/index.html">Qwen3-ASR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../paraformer/index.html">Paraformer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nemo/index.html">NeMo</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../FireRedAsr/index.html">FireRedAsr</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Dolphin/index.html">Dolphin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../vosk/index.html">Vosk (Kaldi nnet3)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../homophone-replacer/index.html">拼音词组匹配替换</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../speaker-diarization/index.html">Speaker Diarization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../speaker-identification/index.html">Speaker Identification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../speech-enhancement/index.html">Speech enhancement</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../source-separation/index.html">Source separation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../qnn/index.html">Qualcomm NPU (QNN, HTP)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../rknn/index.html">rknn</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../spacemit/index.html">SpacemiT CPUs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ascend/index.html">Ascend NPU (昇腾 NPU)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tts/index.html">Text-to-speech (TTS)</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Forced alignment</a><ul class="current">
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Pre-trained models and CLI</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#pre-trained-models">Pre-trained models</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#package-contents-and-lexicon-format">Package contents and lexicon format</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#quick-start-cli">Quick start (CLI)</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="python-api.html">Python API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c-api.html">C API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="android.html">Android</a></li>
+<li class="toctree-l3"><a class="reference internal" href="web.html">Web demo</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Triton</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../triton/overview.html">Triton</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">sherpa</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content style-external-links">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home"></a> &raquo;</li>
+          <li><a href="../index.html">sherpa-onnx</a> &raquo;</li>
+          <li><a href="index.html">Forced alignment</a> &raquo;</li>
+      <li>Pre-trained models and CLI</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/k2-fsa/sherpa/blob/master/docs/source/onnx/forced-alignment/models.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="pre-trained-models-and-cli">
+<span id="sherpa-onnx-forced-alignment-models"></span><h1>Pre-trained models and CLI<a class="headerlink" href="#pre-trained-models-and-cli" title="Permalink to this heading"></a></h1>
+<p>This section lists the pre-trained forced-alignment model packages available
+for <a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx">sherpa-onnx</a> and shows how to run them with the <code class="docutils literal notranslate"><span class="pre">sherpa-onnx-fa</span></code>
+command-line tool.</p>
+<p>Forced alignment support (<code class="docutils literal notranslate"><span class="pre">sherpa-onnx-fa</span></code>, Python, C, and other language
+APIs) is included in <code class="docutils literal notranslate"><span class="pre">sherpa-onnx</span> <span class="pre">&gt;=</span> <span class="pre">2.0.2</span></code>. The implementation in
+<a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx">sherpa-onnx</a> is in:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/blob/master/sherpa-onnx/csrc/forced-aligner.h">https://github.com/k2-fsa/sherpa-onnx/blob/master/sherpa-onnx/csrc/forced-aligner.h</a></p></li>
+<li><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/blob/master/sherpa-onnx/csrc/forced-aligner-impl.cc">https://github.com/k2-fsa/sherpa-onnx/blob/master/sherpa-onnx/csrc/forced-aligner-impl.cc</a></p></li>
+<li><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/blob/master/sherpa-onnx/csrc/sherpa-onnx-fa.cc">https://github.com/k2-fsa/sherpa-onnx/blob/master/sherpa-onnx/csrc/sherpa-onnx-fa.cc</a></p></li>
+</ul>
+</div></blockquote>
+<section id="pre-trained-models">
+<h2>Pre-trained models<a class="headerlink" href="#pre-trained-models" title="Permalink to this heading"></a></h2>
+<p>All pre-trained packages are published in the <a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/releases/tag/fa-models">fa-models</a> release
+(<a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/releases/tag/fa-models">https://github.com/k2-fsa/sherpa-onnx/releases/tag/fa-models</a>). Each
+<code class="docutils literal notranslate"><span class="pre">.tar.bz2</span></code> archive is self-contained: it ships the GMM acoustic model, its
+pronunciation lexicon (<code class="docutils literal notranslate"><span class="pre">lexicon.txt</span></code>), a test audio file (<code class="docutils literal notranslate"><span class="pre">en.wav</span></code> or
+<code class="docutils literal notranslate"><span class="pre">zh.wav</span></code>), and a provenance <code class="docutils literal notranslate"><span class="pre">README.md</span></code>.</p>
+<table class="docutils align-default" id="id5">
+<caption><span class="caption-number">Table 6 </span><span class="caption-text">Pre-trained forced-alignment models</span><a class="headerlink" href="#id5" title="Permalink to this table"></a></caption>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Model</p></th>
+<th class="head"><p>Language</p></th>
+<th class="head"><p>Details</p></th>
+<th class="head"><p>Download</p></th>
+<th class="head"><p>Upstream source</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">english-mfa-v2.2.1</span></code></p></td>
+<td><p>English</p></td>
+<td><p>100 MFA IPA phones, v2.2.1 dictionary (~95k words, ~204k lexicon lines)</p></td>
+<td><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/releases/download/fa-models/english-mfa-v2.2.1.tar.bz2">english-mfa-v2.2.1.tar.bz2</a></p></td>
+<td><p><a class="reference external" href="https://github.com/MontrealCorpusTools/mfa-models/releases/tag/acoustic-english_mfa-v2.2.1">acoustic-english_mfa-v2.2.1</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">english-mfa-v3.0.0</span></code></p></td>
+<td><p>English</p></td>
+<td><p>100 MFA IPA phones, v3.0.0 dictionary (~95k words, ~204k lexicon lines)</p></td>
+<td><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/releases/download/fa-models/english-mfa-v3.0.0.tar.bz2">english-mfa-v3.0.0.tar.bz2</a></p></td>
+<td><p><a class="reference external" href="https://github.com/MontrealCorpusTools/mfa-models/releases/tag/acoustic-english_mfa-v3.0.0">acoustic-english_mfa-v3.0.0</a></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">english-mfa-v3.1.0</span></code></p></td>
+<td><p>English</p></td>
+<td><p>100 MFA IPA phones, v3.1.0 core dictionary (~42k words, ~43k lexicon lines)</p></td>
+<td><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/releases/download/fa-models/english-mfa-v3.1.0.tar.bz2">english-mfa-v3.1.0.tar.bz2</a></p></td>
+<td><p><a class="reference external" href="https://github.com/MontrealCorpusTools/mfa-models/releases/tag/acoustic-english_mfa-v3.1.0">acoustic-english_mfa-v3.1.0</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">zh-aishell3-pinyin</span></code></p></td>
+<td><p>Chinese</p></td>
+<td><p>Trained on AISHELL-3 (hanzi-keyed lexicon, pinyin-derived phones)</p></td>
+<td><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/releases/download/fa-models/zh-aishell3-pinyin.tar.bz2">zh-aishell3-pinyin.tar.bz2</a></p></td>
+<td><p><a class="reference external" href="https://github.com/lars76/forced-alignment-chinese/releases/tag/model_files">lars76/forced-alignment-chinese</a></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">zh-biaobei-pinyin</span></code></p></td>
+<td><p>Chinese</p></td>
+<td><p>Trained on biaobei reading corpus (hanzi-keyed lexicon)</p></td>
+<td><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/releases/download/fa-models/zh-biaobei-pinyin.tar.bz2">zh-biaobei-pinyin.tar.bz2</a></p></td>
+<td><p><a class="reference external" href="https://github.com/lars76/forced-alignment-chinese/releases/tag/model_files">lars76/forced-alignment-chinese</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">zh-large-pinyin</span></code></p></td>
+<td><p>Chinese</p></td>
+<td><p>Trained on AISHELL-3 + biaobei + additional data (hanzi-keyed lexicon)</p></td>
+<td><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/releases/download/fa-models/zh-large-pinyin.tar.bz2">zh-large-pinyin.tar.bz2</a></p></td>
+<td><p><a class="reference external" href="https://github.com/lars76/forced-alignment-chinese/releases/tag/model_files">lars76/forced-alignment-chinese</a></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="package-contents-and-lexicon-format">
+<h2>Package contents and lexicon format<a class="headerlink" href="#package-contents-and-lexicon-format" title="Permalink to this heading"></a></h2>
+<p>Each model directory contains:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;model-dir&gt;/
+├── meta.json      # required: feature chain and silence/OOV parameters
+├── final.alimdl   # required: Kaldi TransitionModel + AmDiagGmm (not final.mdl)
+├── tree           # required: Kaldi ContextDependency tree
+├── lda.mat        # required iff the feature chain ends in splice+LDA
+├── phones.txt     # optional: phone symbol table (falls back to meta.json)
+├── lexicon.txt    # pronunciation dictionary (passed separately via --lexicon)
+├── en.wav / zh.wav
+└── README.md
+</pre></div>
+</div>
+<p>Unused files from upstream MFA bundles (<code class="docutils literal notranslate"><span class="pre">final.mdl</span></code>, <code class="docutils literal notranslate"><span class="pre">phone_lm.fst</span></code>,
+<code class="docutils literal notranslate"><span class="pre">graphemes.txt</span></code>, <code class="docutils literal notranslate"><span class="pre">rules.yaml</span></code>, etc.) are ignored.</p>
+<p><code class="docutils literal notranslate"><span class="pre">lexicon.txt</span></code> lists one pronunciation per line:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span> key [probability columns ...] phone1 phone2 ...
+
+- Optional numeric probability columns (as in MFA ``.dict`` files) are
+  skipped by the lexicon parser. Because ``FaLexicon::LoadFromString`` drops
+  every token that parses as a floating-point number anywhere on the line
+  (including the leading key), purely numeric keys such as ``2026`` cannot be
+  defined in ``lexicon.txt`` and numeric transcript tokens are treated as
+  out-of-vocabulary (returning an empty result if every token is OOV). Spell
+  out numbers in transcripts and custom lexicons.
+- Multiple lines with the same key are all kept as parallel paths in the
+  lexicon FST so the acoustic model selects the best pronunciation (for
+  example, Chinese polyphones).
+- Multi-word English phrases or multi-character Chinese entries separate the
+  phones of each unit with `` || `` (for example ``do not || d uː || n ɑː t``
+  or ``银行 || i n || h a ŋ``); single-unit keys do not need `` || ``.
+- Individual out-of-vocabulary words are mapped to the model's ``oov_phone``
+  (for example ``spn``) and logged on stderr. If every token in the
+  transcript is out-of-vocabulary, alignment is skipped and an empty result
+  is returned.
+</pre></div>
+</div>
+</section>
+<section id="quick-start-cli">
+<h2>Quick start (CLI)<a class="headerlink" href="#quick-start-cli" title="Permalink to this heading"></a></h2>
+<p>Build <code class="docutils literal notranslate"><span class="pre">sherpa-onnx-fa</span></code> from source or use a pre-built <code class="docutils literal notranslate"><span class="pre">sherpa-onnx</span> <span class="pre">&gt;=</span> <span class="pre">2.0.2</span></code>
+binary (adjust <code class="docutils literal notranslate"><span class="pre">/path/to/sherpa-onnx/build/bin/sherpa-onnx-fa</span></code> below to match
+your build). Input audio at any sample rate is resampled automatically to the
+model’s sample rate.</p>
+<section id="english-english-mfa-v3-1-0">
+<h3>English (<code class="docutils literal notranslate"><span class="pre">english-mfa-v3.1.0</span></code>)<a class="headerlink" href="#english-english-mfa-v3-1-0" title="Permalink to this heading"></a></h3>
+<p>Download and extract the model package:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>wget<span class="w"> </span>https://github.com/k2-fsa/sherpa-onnx/releases/download/fa-models/english-mfa-v3.1.0.tar.bz2
+tar<span class="w"> </span>xvf<span class="w"> </span>english-mfa-v3.1.0.tar.bz2
+rm<span class="w"> </span>english-mfa-v3.1.0.tar.bz2
+</pre></div>
+</div>
+<p>Run <code class="docutils literal notranslate"><span class="pre">sherpa-onnx-fa</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>/path/to/sherpa-onnx/build/bin/sherpa-onnx-fa<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--model-dir<span class="o">=</span>./english-mfa-v3.1.0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--lexicon<span class="o">=</span>./english-mfa-v3.1.0/lexicon.txt<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--wav<span class="o">=</span>./english-mfa-v3.1.0/en.wav<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--text<span class="o">=</span><span class="s2">"ask not what your country can do for you, ask what you can do for your country."</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--out<span class="o">=</span>en.TextGrid
+</pre></div>
+</div>
+<p>You should see output similar to the following:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">sherpa</span><span class="o">-</span><span class="n">onnx</span><span class="o">/</span><span class="n">csrc</span><span class="o">/</span><span class="n">parse</span><span class="o">-</span><span class="n">options</span><span class="o">.</span><span class="n">cc</span><span class="p">:</span><span class="n">Read</span><span class="p">:</span><span class="mi">379</span> <span class="o">/</span><span class="n">path</span><span class="o">/</span><span class="n">to</span><span class="o">/</span><span class="n">sherpa</span><span class="o">-</span><span class="n">onnx</span><span class="o">/</span><span class="n">build</span><span class="o">/</span><span class="nb">bin</span><span class="o">/</span><span class="n">sherpa</span><span class="o">-</span><span class="n">onnx</span><span class="o">-</span><span class="n">fa</span> <span class="o">--</span><span class="n">model</span><span class="o">-</span><span class="nb">dir</span><span class="o">=./</span><span class="n">english</span><span class="o">-</span><span class="n">mfa</span><span class="o">-</span><span class="n">v3</span><span class="mf">.1.0</span> <span class="o">--</span><span class="n">lexicon</span><span class="o">=./</span><span class="n">english</span><span class="o">-</span><span class="n">mfa</span><span class="o">-</span><span class="n">v3</span><span class="mf">.1.0</span><span class="o">/</span><span class="n">lexicon</span><span class="o">.</span><span class="n">txt</span> <span class="o">--</span><span class="n">wav</span><span class="o">=./</span><span class="n">english</span><span class="o">-</span><span class="n">mfa</span><span class="o">-</span><span class="n">v3</span><span class="mf">.1.0</span><span class="o">/</span><span class="n">en</span><span class="o">.</span><span class="n">wav</span> <span class="s1">'--text=ask not what your country can do for you, ask what you can do for your country.'</span> <span class="o">--</span><span class="n">out</span><span class="o">=</span><span class="n">en</span><span class="o">.</span><span class="n">TextGrid</span>
+
+<span class="n">ForcedAlignerConfig</span><span class="p">(</span><span class="n">model_dir</span><span class="o">=</span><span class="s2">"./english-mfa-v3.1.0"</span><span class="p">,</span> <span class="n">lexicon</span><span class="o">=</span><span class="s2">"./english-mfa-v3.1.0/lexicon.txt"</span><span class="p">,</span> <span class="n">debug</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">ForcedAlignmentOptions</span><span class="p">(</span><span class="n">beam</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">retry_beam</span><span class="o">=</span><span class="mi">40</span><span class="p">,</span> <span class="n">transition_scale</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">self_loop_scale</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span> <span class="n">acoustic_scale</span><span class="o">=</span><span class="mf">0.1</span><span class="p">))</span>
+<span class="n">sherpa</span><span class="o">-</span><span class="n">onnx</span><span class="o">/</span><span class="n">csrc</span><span class="o">/</span><span class="n">fa</span><span class="o">-</span><span class="n">feature</span><span class="o">-</span><span class="n">extractor</span><span class="o">.</span><span class="n">cc</span><span class="p">:</span><span class="n">AcceptWaveform</span><span class="p">:</span><span class="mi">42</span> <span class="n">Creating</span> <span class="n">a</span> <span class="n">resampler</span><span class="p">:</span>
+   <span class="n">in_sample_rate</span><span class="p">:</span> <span class="mi">24000</span>
+   <span class="n">output_sample_rate</span><span class="p">:</span> <span class="mi">16000</span>
+
+<span class="n">TextGrid</span> <span class="n">written</span> <span class="n">to</span> <span class="s1">'en.TextGrid'</span>
+<span class="n">Init</span> <span class="ow">is</span> <span class="n">done</span> <span class="ow">in</span> <span class="mf">0.386</span> <span class="n">s</span>
+<span class="n">Elapsed</span> <span class="n">seconds</span><span class="p">:</span> <span class="mf">0.021</span> <span class="n">s</span>
+<span class="n">Real</span> <span class="n">time</span> <span class="n">factor</span> <span class="p">(</span><span class="n">RTF</span><span class="p">):</span> <span class="mf">0.021</span> <span class="o">/</span> <span class="mf">3.845</span> <span class="o">=</span> <span class="mf">0.006</span>
+<span class="n">phones</span><span class="p">:</span> <span class="mi">55</span><span class="p">,</span> <span class="n">words</span><span class="p">:</span> <span class="mi">21</span>
+</pre></div>
+</div>
+</section>
+<section id="chinese-zh-aishell3-pinyin">
+<h3>Chinese (<code class="docutils literal notranslate"><span class="pre">zh-aishell3-pinyin</span></code>)<a class="headerlink" href="#chinese-zh-aishell3-pinyin" title="Permalink to this heading"></a></h3>
+<p>Download and extract the model package:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>wget<span class="w"> </span>https://github.com/k2-fsa/sherpa-onnx/releases/download/fa-models/zh-aishell3-pinyin.tar.bz2
+tar<span class="w"> </span>xvf<span class="w"> </span>zh-aishell3-pinyin.tar.bz2
+rm<span class="w"> </span>zh-aishell3-pinyin.tar.bz2
+</pre></div>
+</div>
+<p>Run <code class="docutils literal notranslate"><span class="pre">sherpa-onnx-fa</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>/path/to/sherpa-onnx/build/bin/sherpa-onnx-fa<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--model-dir<span class="o">=</span>./zh-aishell3-pinyin<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--lexicon<span class="o">=</span>./zh-aishell3-pinyin/lexicon.txt<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--wav<span class="o">=</span>./zh-aishell3-pinyin/zh.wav<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--text<span class="o">=</span><span class="s2">"不要问你的国家能为你做什么，而要问你能为你的国家做什么。"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--out<span class="o">=</span>zh.TextGrid
+</pre></div>
+</div>
+<p>You should see output similar to the following:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">sherpa</span><span class="o">-</span><span class="n">onnx</span><span class="o">/</span><span class="n">csrc</span><span class="o">/</span><span class="n">parse</span><span class="o">-</span><span class="n">options</span><span class="o">.</span><span class="n">cc</span><span class="p">:</span><span class="n">Read</span><span class="p">:</span><span class="mi">379</span> <span class="o">/</span><span class="n">path</span><span class="o">/</span><span class="n">to</span><span class="o">/</span><span class="n">sherpa</span><span class="o">-</span><span class="n">onnx</span><span class="o">/</span><span class="n">build</span><span class="o">/</span><span class="nb">bin</span><span class="o">/</span><span class="n">sherpa</span><span class="o">-</span><span class="n">onnx</span><span class="o">-</span><span class="n">fa</span> <span class="o">--</span><span class="n">model</span><span class="o">-</span><span class="nb">dir</span><span class="o">=./</span><span class="n">zh</span><span class="o">-</span><span class="n">aishell3</span><span class="o">-</span><span class="n">pinyin</span> <span class="o">--</span><span class="n">lexicon</span><span class="o">=./</span><span class="n">zh</span><span class="o">-</span><span class="n">aishell3</span><span class="o">-</span><span class="n">pinyin</span><span class="o">/</span><span class="n">lexicon</span><span class="o">.</span><span class="n">txt</span> <span class="o">--</span><span class="n">wav</span><span class="o">=./</span><span class="n">zh</span><span class="o">-</span><span class="n">aishell3</span><span class="o">-</span><span class="n">pinyin</span><span class="o">/</span><span class="n">zh</span><span class="o">.</span><span class="n">wav</span> <span class="s1">'--text=不要问你的国家能为你做什么，而要问你能为你的国家做什么。'</span> <span class="o">--</span><span class="n">out</span><span class="o">=</span><span class="n">zh</span><span class="o">.</span><span class="n">TextGrid</span>
+
+<span class="n">ForcedAlignerConfig</span><span class="p">(</span><span class="n">model_dir</span><span class="o">=</span><span class="s2">"./zh-aishell3-pinyin"</span><span class="p">,</span> <span class="n">lexicon</span><span class="o">=</span><span class="s2">"./zh-aishell3-pinyin/lexicon.txt"</span><span class="p">,</span> <span class="n">debug</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">ForcedAlignmentOptions</span><span class="p">(</span><span class="n">beam</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">retry_beam</span><span class="o">=</span><span class="mi">40</span><span class="p">,</span> <span class="n">transition_scale</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">self_loop_scale</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span> <span class="n">acoustic_scale</span><span class="o">=</span><span class="mf">0.1</span><span class="p">))</span>
+<span class="n">sherpa</span><span class="o">-</span><span class="n">onnx</span><span class="o">/</span><span class="n">csrc</span><span class="o">/</span><span class="n">fa</span><span class="o">-</span><span class="n">feature</span><span class="o">-</span><span class="n">extractor</span><span class="o">.</span><span class="n">cc</span><span class="p">:</span><span class="n">AcceptWaveform</span><span class="p">:</span><span class="mi">42</span> <span class="n">Creating</span> <span class="n">a</span> <span class="n">resampler</span><span class="p">:</span>
+   <span class="n">in_sample_rate</span><span class="p">:</span> <span class="mi">24000</span>
+   <span class="n">output_sample_rate</span><span class="p">:</span> <span class="mi">16000</span>
+
+<span class="n">TextGrid</span> <span class="n">written</span> <span class="n">to</span> <span class="s1">'zh.TextGrid'</span>
+<span class="n">Init</span> <span class="ow">is</span> <span class="n">done</span> <span class="ow">in</span> <span class="mf">0.912</span> <span class="n">s</span>
+<span class="n">Elapsed</span> <span class="n">seconds</span><span class="p">:</span> <span class="mf">0.029</span> <span class="n">s</span>
+<span class="n">Real</span> <span class="n">time</span> <span class="n">factor</span> <span class="p">(</span><span class="n">RTF</span><span class="p">):</span> <span class="mf">0.029</span> <span class="o">/</span> <span class="mf">4.759</span> <span class="o">=</span> <span class="mf">0.006</span>
+<span class="n">phones</span><span class="p">:</span> <span class="mi">71</span><span class="p">,</span> <span class="n">words</span><span class="p">:</span> <span class="mi">34</span>
+</pre></div>
+</div>
+</section>
+<section id="cli-options">
+<h3>CLI options<a class="headerlink" href="#cli-options" title="Permalink to this heading"></a></h3>
+<blockquote>
+<div><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">--wav</span></code>: input wave file (also accepted as the first positional
+argument).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--text</span></code> / <code class="docutils literal notranslate"><span class="pre">--text-file</span></code>: transcript of the utterance (inline or from a
+UTF-8 text file).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--out</span></code>: output path for the Praat TextGrid file (prints to stdout when
+empty).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--beam</span></code> (default <code class="docutils literal notranslate"><span class="pre">10</span></code>), <code class="docutils literal notranslate"><span class="pre">--retry-beam</span></code> (default <code class="docutils literal notranslate"><span class="pre">40</span></code>; <code class="docutils literal notranslate"><span class="pre">0</span></code>
+disables retry), <code class="docutils literal notranslate"><span class="pre">--transition-scale</span></code> (default <code class="docutils literal notranslate"><span class="pre">1</span></code>),
+<code class="docutils literal notranslate"><span class="pre">--self-loop-scale</span></code> (default <code class="docutils literal notranslate"><span class="pre">0.1</span></code>), <code class="docutils literal notranslate"><span class="pre">--acoustic-scale</span></code> (default
+<code class="docutils literal notranslate"><span class="pre">0.1</span></code>), and <code class="docutils literal notranslate"><span class="pre">--debug</span></code> (default <code class="docutils literal notranslate"><span class="pre">false</span></code>).</p></li>
+</ul>
+</div></blockquote>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="Forced alignment" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="python-api.html" class="btn btn-neutral float-right" title="Python API" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2022-2026, sherpa development team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+ <script type="text/javascript">
+    $(document).ready(function() {
+        $(".toggle > *").hide();
+        $(".toggle .header").show();
+        $(".toggle .header").click(function() {
+            $(this).parent().children().not(".header").toggle(400);
+            $(this).parent().children(".header").toggleClass("open");
+        })
+    });
+</script>
+
+
+</body>
+</html>
