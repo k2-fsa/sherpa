@@ -226,9 +226,11 @@ Decode a short audio file
 Replace ``--cohere-transcribe-language=en`` and the input WAV file to test
 other supported languages from ``test_wavs/`` (for example ``vi`` with
 ``test_wavs/vi_vn-1675__row_000005.wav`` or ``zh`` with
-``test_wavs/cmn_hans_cn-1759__row_000709.wav``). For the FP32 package, use
-``cohere-encoder.onnx`` and ``cohere-decoder.onnx`` from
-``./sherpa-onnx-cohere-transcribe-2.0-nano/``.
+``test_wavs/cmn_hans_cn-1759__row_000709.wav``). For the FP32 package, update
+all paths (``--tokens``, encoder, decoder, and WAV input) from
+``./sherpa-onnx-cohere-transcribe-2.0-nano-int8/`` to
+``./sherpa-onnx-cohere-transcribe-2.0-nano/``, and use
+``cohere-encoder.onnx`` and ``cohere-decoder.onnx``.
 
 Python API example
 ~~~~~~~~~~~~~~~~~~
