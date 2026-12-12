@@ -3,7 +3,10 @@
 Cohere Transcribe
 =================
 
-This section describes how to use models from `<https://huggingface.co/CohereLabs/cohere-transcribe-03-2026>`_.
+This section describes how to use models from
+`<https://huggingface.co/CohereLabs/cohere-transcribe-03-2026>`_
+and
+`<https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano>`_.
 
 A single model from `Cohere Transcribe`_ supports the following 14 languages:
 
