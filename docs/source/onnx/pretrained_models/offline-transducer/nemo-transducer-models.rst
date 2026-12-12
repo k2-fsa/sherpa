@@ -8,6 +8,8 @@ NeMo transducer-based Models
    See :ref:`install_sherpa_onnx` to install `sherpa-onnx`_
    before you read this section.
 
+.. include:: ./nemo/giga-am-v4-ru-en-2026-11-28.rst
+
 .. include:: ./nemo/parakeet-unified-0.6b-non-streaming.rst
 
 .. include:: ./nemo/parakeet-tdt-0.6b-v3.rst
