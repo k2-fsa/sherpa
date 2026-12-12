@@ -306,6 +306,15 @@ It supports the following 5 languages:
    If you want a ``Cantonese`` ASR model, please choose this model or
    :ref:`sherpa-onnx-wenetspeech-yue-u2pp-conformer-ctc-zh-en-cantonese-int8-2025-09-10`
 
+.. warning::
+
+   After fine-tuning on Cantonese, this model no longer recognizes ``Korean`` reliably.
+   It detects Korean speech as ``<|yue|>`` and outputs Chinese characters, even with
+   ``language="ko"``. This also happens for ``test_wavs/ko.wav`` shipped with the model.
+
+   If you need ``Korean``, please use
+   :ref:`sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17` instead.
+
 .. hint::
 
    For RKNN users, see :ref:`sherpa-onnx-rk3588-20-seconds-sense-voice-zh-en-ja-ko-yue-2025-09-09`.
