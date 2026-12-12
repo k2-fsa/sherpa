@@ -14,6 +14,8 @@ NeMo transducer-based Models
 
 .. include:: ./nemo/parakeet-tdt-0.6b-v2.rst
 
+.. include:: ./nemo/haas-ja-v1.0.rst
+
 .. include:: ./nemo/giga-am-v2-russian-2025-04-19.rst
 
 .. include:: ./nemo/giga-am-russian-2024-10-24.rst
