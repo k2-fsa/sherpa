@@ -1,0 +1,75 @@
+/Users/fangjun/open-source/sherpa-onnx/sherpa-onnx/csrc/parse-options.cc:Read:379 ./build/bin/sherpa-onnx-vad-with-offline-asr --silero-vad-model=./silero_vad.onnx --silero-vad-threshold=0.2 --silero-vad-min-speech-duration=0.25 --silero-vad-min-silence-duration=0.25 --silero-vad-max-speech-duration=10 --cohere-transcribe-encoder=./sherpa-onnx-cohere-transcribe-14-lang-int8-2026-04-01/encoder.int8.onnx --cohere-transcribe-decoder=./sherpa-onnx-cohere-transcribe-14-lang-int8-2026-04-01/decoder.int8.onnx --cohere-transcribe-language=zh --cohere-transcribe-use-punct=1 --cohere-transcribe-use-itn=1 --tokens=./sherpa-onnx-cohere-transcribe-14-lang-int8-2026-04-01/tokens.txt --num-threads=2 ./lei-jun-test.wav
+
+VadModelConfig(silero_vad=SileroVadModelConfig(model="./silero_vad.onnx", threshold=0.2, min_silence_duration=0.25, min_speech_duration=0.25, max_speech_duration=10, window_size=512, neg_threshold=-1), ten_vad=TenVadModelConfig(model="", threshold=0.5, min_silence_duration=0.5, min_speech_duration=0.25, max_speech_duration=20, window_size=256), fire_red_vad=FireRedVadModelConfig(model="", threshold=0.5, min_silence_duration=0.25, min_speech_duration=0.25, max_speech_duration=20), num_threads=1, provider="cpu", debug=False)
+OfflineRecognizerConfig(feat_config=FeatureExtractorConfig(sampling_rate=16000, feature_dim=80, low_freq=20, high_freq=-400, dither=0, normalize_samples=True, snip_edges=False, is_mfcc=False, num_ceps=13, use_energy=True), model_config=OfflineModelConfig(transducer=OfflineTransducerModelConfig(encoder_filename="", decoder_filename="", joiner_filename=""), paraformer=OfflineParaformerModelConfig(model=""), nemo_ctc=OfflineNemoEncDecCtcModelConfig(model=""), whisper=OfflineWhisperModelConfig(encoder="", decoder="", language="", task="transcribe", tail_paddings=-1, enable_token_timestamps=False, enable_segment_timestamps=False, ), fire_red_asr=OfflineFireRedAsrModelConfig(encoder="", decoder=""), tdnn=OfflineTdnnModelConfig(model=""), zipformer_ctc=OfflineZipformerCtcModelConfig(model=""), wenet_ctc=OfflineWenetCtcModelConfig(model=""), sense_voice=OfflineSenseVoiceModelConfig(model="", language="auto", use_itn=False), moonshine=OfflineMoonshineModelConfig(preprocessor="", encoder="", uncached_decoder="", cached_decoder="", merged_decoder="", decoder="", ), dolphin=OfflineDolphinModelConfig(model=""), canary=OfflineCanaryModelConfig(encoder="", decoder="", src_lang="", tgt_lang="", use_pnc=True), cohere_transcribe=OfflineCohereTranscribeModelConfig(encoder="./sherpa-onnx-cohere-transcribe-14-lang-int8-2026-04-01/encoder.int8.onnx", decoder="./sherpa-onnx-cohere-transcribe-14-lang-int8-2026-04-01/decoder.int8.onnx", language="zh", use_punct=True, use_itn=True), omnilingual=OfflineOmnilingualAsrCtcModelConfig(model=""), funasr_nano=OfflineFunASRNanoModelConfig(encoder_adaptor="", llm="", embedding="", tokenizer="", system_prompt="You are a helpful assistant.", user_prompt="语音转写：", max_new_tokens=512, temperature=1e-06, top_p=0.8, seed=42, language="", itn=True, hotwords=""), medasr=OfflineMedAsrCtcModelConfig(model=""), fire_red_asr_ctc=OfflineFireRedAsrCtcModelConfig(model=""), qwen3_asr=OfflineQwen3ASRModelConfig(conv_frontend="", encoder="", decoder="", tokenizer="", hotwords="", max_total_len=512, max_new_tokens=128, temperature=1e-06, top_p=0.8, seed=42), w2v_bert_ctc=OfflineW2vBertCtcModelConfig(model=""), kaldi=KaldiModelConfig(model_dir=""), telespeech_ctc="", tokens="./sherpa-onnx-cohere-transcribe-14-lang-int8-2026-04-01/tokens.txt", num_threads=2, debug=False, provider="cpu", model_type="", modeling_unit="cjkchar", bpe_vocab=""), lm_config=OfflineLMConfig(model="", scale=0.5, lodr_scale=0.01, lodr_fst="", lodr_backoff_id=-1), ctc_fst_decoder_config=OfflineCtcFstDecoderConfig(graph="", max_active=3000), decoding_method="greedy_search", max_active_paths=4, hotwords_file="", hotwords_score=1.5, blank_penalty=0, rule_fsts="", rule_fars="", hr=HomophoneReplacerConfig(lexicon="", rule_fsts=""))
+Creating recognizer ...
+Recognizer created!
+Started
+Reading: ./lei-jun-test.wav
+Started!
+29.758 -- 30.758: 晚上好
+31.038 -- 34.150: 欢迎大家来参加今天晚上的活动。
+34.462 -- 35.878: 谢谢大家
+42.142 -- 44.198: 这是我第四次
+44.478 -- 45.990: 搬年度演讲
+47.006 -- 49.862: 前三次呢因为疫情的原因
+50.494 -- 53.254: 都在小米科技园内举办
+53.598 -- 55.334: 现场的人很少
+56.158 -- 57.510: 这是第四次
+58.174 -- 62.502: 我们仔细想了想我们还是想搬一个比较大的
+62.814 -- 66.886: 然后呢让我们的新朋友老朋友一起聚一聚
+67.742 -- 68.934: 今天的话呢
+69.214 -- 70.822: 我们就在北京的
+71.646 -- 74.822: 国家会议中心呢举办了这么一个活动
+75.454 -- 82.278: 现场呢来了很多人,大概有三千五百人,还有很多很多的朋友呢。
+82.686 -- 85.862: 通过观看直播的方式来参与
+86.334 -- 91.462: 再一次呢对大家的参加表示感谢谢大家
+98.494 -- 99.686: 两个月前
+100.382 -- 104.614: 我参加了今年武汉大学的毕业典礼
+105.918 -- 107.270: 今年的是。
+107.870 -- 111.078: 武汉大学建校一百三十周年
+111.742 -- 112.902: 作为校友
+113.374 -- 114.790: 被母校邀请
+115.198 -- 117.190: 在毕业典礼上
+118.014 -- 119.366: 这对我来说。
+119.806 -- 122.726: 是至高无上的荣誉
+123.646 -- 133.980: 站在讲台的那一刻面对全校师生关于武大的所有的记忆一下子涌现在脑海里
+134.942 -- 139.430: 今天呢我就先和大家聊聊五大往事。
+141.822 -- 143.974: 那还是三十六年前。
+145.918 -- 147.942: 一九八七年。
+148.670 -- 151.558: 我呢考上了武汉大学的计算机系。
+152.670 -- 156.742: 在武汉大学的图书馆里看了一本书
+157.566 -- 161.862: 硅谷之火。建立了我一生的梦想。
+163.294 -- 164.646: 看完书以后
+165.246 -- 166.630: 热血沸
+167.582 -- 169.542: 激动的睡不着觉。
+170.398 -- 171.398: 我还记得。
+171.998 -- 174.694: 那天晚上星光很亮
+175.390 -- 177.862: 我就在武大的操场上。
+178.334 -- 179.814: 就是屏幕上这个
+180.798 -- 185.222: 走了一圈又一圈走了整整一个晚上
+186.462 -- 188.358: 我心里有糖火
+188.894 -- 192.070: 我也想办一个伟大的公司
+193.950 -- 195.014: 就是这样。
+197.630 -- 202.502: 梦想之火在我心里彻底点燃了
+210.782 -- 212.390: 一个大一的心声。
+220.958 -- 222.630: 一个大姨的心声
+223.966 -- 226.886: 一个从县城里出来的年轻人
+228.350 -- 230.598: 怎么也不会,怎么也没有。
+231.550 -- 236.198: 就想穿搬一家伟大的公司,这不就是天荒夜
+237.598 -- 239.782: 这么离谱的一个梦想。
+240.382 -- 242.310: 该如何实现呢
+243.838 -- 246.886: 那天晚上我想了一整晚上。
+247.934 -- 249.158: 说实话。
+250.334 -- 253.990: 越想越糊涂,完全理不清头绪。
+254.942 -- 257.990: 后来我在想哎干脆别想了
+258.366 -- 259.974: 把书念好
+260.382 -- 261.574: 是正式
+262.142 -- 263.078: 所以呢。
+263.358 -- 265.830: 我就下定决心,个个正正读书。
+266.622 -- 267.654: 那么
+268.478 -- 271.558: 我怎么能够把书读的不同反响呢?
+num threads: 2
+decoding method: greedy_search
+Elapsed seconds: 16.839 s
+Real time factor (RTF): 16.839 / 272.448 = 0.062

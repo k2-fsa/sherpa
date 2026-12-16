@@ -1,0 +1,67 @@
+/Users/fangjun/open-source/sherpa-onnx/sherpa-onnx/csrc/parse-options.cc:Read:379 ./build/bin/sherpa-onnx-vad-with-offline-asr --silero-vad-model=./silero_vad.onnx --silero-vad-threshold=0.2 --silero-vad-min-speech-duration=0.25 --silero-vad-min-silence-duration=0.25 --silero-vad-max-speech-duration=10 --cohere-transcribe-encoder=./sherpa-onnx-cohere-transcribe-2.0-nano-int8/cohere-encoder.int8.onnx --cohere-transcribe-decoder=./sherpa-onnx-cohere-transcribe-2.0-nano-int8/cohere-decoder.int8.onnx --cohere-transcribe-language=en --tokens=./sherpa-onnx-cohere-transcribe-2.0-nano-int8/tokens.txt --num-threads=2 ./Obama.wav
+
+VadModelConfig(silero_vad=SileroVadModelConfig(model="./silero_vad.onnx", threshold=0.2, min_silence_duration=0.25, min_speech_duration=0.25, max_speech_duration=10, window_size=512, neg_threshold=-1), ten_vad=TenVadModelConfig(model="", threshold=0.5, min_silence_duration=0.5, min_speech_duration=0.25, max_speech_duration=20, window_size=256), fire_red_vad=FireRedVadModelConfig(model="", threshold=0.5, min_silence_duration=0.25, min_speech_duration=0.25, max_speech_duration=20), num_threads=1, provider="cpu", debug=False)
+OfflineRecognizerConfig(feat_config=FeatureExtractorConfig(sampling_rate=16000, feature_dim=80, low_freq=20, high_freq=-400, dither=0, normalize_samples=True, snip_edges=False, is_mfcc=False, num_ceps=13, use_energy=True), model_config=OfflineModelConfig(transducer=OfflineTransducerModelConfig(encoder_filename="", decoder_filename="", joiner_filename=""), paraformer=OfflineParaformerModelConfig(model=""), nemo_ctc=OfflineNemoEncDecCtcModelConfig(model=""), whisper=OfflineWhisperModelConfig(encoder="", decoder="", language="", task="transcribe", tail_paddings=-1, enable_token_timestamps=False, enable_segment_timestamps=False, ), fire_red_asr=OfflineFireRedAsrModelConfig(encoder="", decoder=""), tdnn=OfflineTdnnModelConfig(model=""), zipformer_ctc=OfflineZipformerCtcModelConfig(model=""), wenet_ctc=OfflineWenetCtcModelConfig(model=""), sense_voice=OfflineSenseVoiceModelConfig(model="", language="auto", use_itn=False), moonshine=OfflineMoonshineModelConfig(preprocessor="", encoder="", uncached_decoder="", cached_decoder="", merged_decoder="", decoder="", ), dolphin=OfflineDolphinModelConfig(model=""), canary=OfflineCanaryModelConfig(encoder="", decoder="", src_lang="", tgt_lang="", use_pnc=True), cohere_transcribe=OfflineCohereTranscribeModelConfig(encoder="./sherpa-onnx-cohere-transcribe-2.0-nano-int8/cohere-encoder.int8.onnx", decoder="./sherpa-onnx-cohere-transcribe-2.0-nano-int8/cohere-decoder.int8.onnx", language="en", use_punct=True, use_itn=True), omnilingual=OfflineOmnilingualAsrCtcModelConfig(model=""), funasr_nano=OfflineFunASRNanoModelConfig(encoder_adaptor="", llm="", embedding="", tokenizer="", system_prompt="You are a helpful assistant.", user_prompt="语音转写：", max_new_tokens=512, temperature=1e-06, top_p=0.8, seed=42, language="", itn=True, hotwords=""), medasr=OfflineMedAsrCtcModelConfig(model=""), fire_red_asr_ctc=OfflineFireRedAsrCtcModelConfig(model=""), qwen3_asr=OfflineQwen3ASRModelConfig(conv_frontend="", encoder="", decoder="", tokenizer="", hotwords="", max_total_len=512, max_new_tokens=128, temperature=1e-06, top_p=0.8, seed=42), w2v_bert_ctc=OfflineW2vBertCtcModelConfig(model=""), kaldi=KaldiModelConfig(model_dir=""), telespeech_ctc="", tokens="./sherpa-onnx-cohere-transcribe-2.0-nano-int8/tokens.txt", num_threads=2, debug=False, provider="cpu", model_type="", modeling_unit="cjkchar", bpe_vocab=""), lm_config=OfflineLMConfig(model="", scale=0.5, lodr_scale=0.01, lodr_fst="", lodr_backoff_id=-1), ctc_fst_decoder_config=OfflineCtcFstDecoderConfig(graph="", max_active=3000), decoding_method="greedy_search", max_active_paths=4, hotwords_file="", hotwords_score=1.5, blank_penalty=0, rule_fsts="", rule_fars="", hr=HomophoneReplacerConfig(lexicon="", rule_fsts=""))
+Creating recognizer ...
+Recognizer created!
+Started
+Reading: ./Obama.wav
+Started!
+7.230 -- 8.198: Thank you.
+8.958 -- 12.134: Thank you everybody. All right, everybody go ahead and have a seat.
+13.086 -- 14.534: How's everybody doing today?
+18.686 -- 22.886: How about Tim Spicer?
+25.918 -- 28.646: I am here with students at
+28.958 -- 31.878: Wakefield High School in Arlington, Virginia.
+32.702 -- 47.900: And we've got students tuning in from all across America, from kindergarten through twelfth grade. And I am just so glad that all could join us today. And I want to thank Wakefield for being such an outstanding host. Give yourselves a big round of applause.
+54.398 -- 55.430: Now I know that
+56.222 -- 58.886: For many of you, today is the first day of school.
+59.582 -- 69.500: And for those of you in kindergarten or starting middle or high school, it's your first day in a new school, so it's understandable if you're a little nervous.
+70.622 -- 76.454: I imagine there's some seniors out there who are feeling pretty good right now. With just one more year to go.
+78.782 -- 80.294: And no matter what grade you're in,
+80.734 -- 83.142: Some of you are probably wishing it were still summer.
+83.454 -- 87.430: And you could have stayed in bed just a little bit longer this morning.
+87.966 -- 89.094: I know that feel.
+91.646 -- 92.806: When I was young,
+93.118 -- 104.412: My family lived overseas. Uh, I lived in Indonesia for a few years. And my mother, she didn't have the money to send me where all the American kids went to school. But she thought it was important for me.
+104.670 -- 106.278: to keep up with
+106.526 -- 118.108: An American education. So she decided to teach me extra lessons herself, Monday through Friday, but because she had to go to work, the only time she could do it was at four thirty in the morning.
+120.030 -- 127.494: Now, as you might imagine, I wasn't too happy about getting up that early. A lot of times I'd fall asleep right there at the kitchen table.
+128.254 -- 135.398: But whenever I'd complain, my mother would just give me one of those looks and she'd say, This is no picnic for me either, Buster.
+137.086 -- 145.126: So, I know that some of you are still adjusting to being back at school, but I'm here today because I have something important to discuss with you.
+145.790 -- 149.478: I'm here because I want to talk with you about your education.
+149.758 -- 154.214: and what's expected of all of you in this new school year?
+154.430 -- 160.486: I've given a lot of speeches about education, and I've talked about responsibility a lot.
+160.798 -- 161.798: I've talked about
+162.238 -- 173.436: Teacher's responsibility for inspiring students and pushing you to learn. I've talked about your parents' responsibility for making sure you stay on track and you get your homework done and.
+173.726 -- 178.214: Don't spend every waking hour in front of the TV or with the Xbox.
+179.070 -- 180.710: I've talked a lot about
+181.342 -- 192.700: Your government's responsibility for setting high standards and supporting teachers and principals and turning around schools that aren't working where students aren't getting the opportunities that they deserve.
+193.982 -- 195.366: But at the end of the day,
+195.998 -- 204.486: We can have the most dedicated teachers, the most supportive parents, the best schools in the world, and none of it will make a difference.
+204.766 -- 206.342: None of it will matter.
+206.686 -- 210.726: unless all of you fulfill your responsibilities.
+211.230 -- 221.916: Unless you show up to those schools, unless you pay attention to those teachers, unless you listen to your parents and grandparents and other adults and put in the hard work it takes.
+222.238 -- 223.462: to succeed.
+224.638 -- 226.662: That's what I want to focus on today.
+227.102 -- 230.918: the responsibility each of you has for your education.
+231.710 -- 234.790: I want to start with the responsibility you have to yourself.
+235.678 -- 238.982: Every single one of you has something that you're good at.
+239.742 -- 242.406: Every single one of you has something to offer.
+242.974 -- 247.494: And you have a responsibility to yourself to discover what that is.
+248.318 -- 251.558: That's the opportunity an education can provide.
+252.318 -- 254.502: Maybe you could be a great writer.
+254.814 -- 265.436: Maybe even good enough to write a book or articles in a newspaper, but you might not know it until you write that English paper, uh, that English class paper that's assigned to you.
+266.686 -- 278.172: Maybe you could be an innovator or an inventor, maybe even good enough to come up with the next iPhone or the new medicine or vaccine, but you might not know it until you do your project for your science class.
+279.806 -- 284.870: Maybe you could be a mayor or a senator or a Supreme Court justice.
+285.342 -- 290.470: But you might not know that until you join student government or the debate team.
+291.550 -- 296.870: And no matter what you want to do with your life, I guarantee that you'll need an education to do it.
+297.310 -- 300.742: You want to be a doctor or a teacher or a police officer?
+300.958 -- 313.788: You want to be a nurse or an architect, a lawyer or a member of our military? You're going to need a good education for every single one of those careers. You cannot drop out of school and just drop into a good job.
+315.166 -- 319.846: You've got to train for it and work for it and learn for it.
+320.510 -- 323.782: And this isn't just important for your own life and your own future.
+324.670 -- 332.806: What you make of your education will decide nothing less than the future of this country. The future of America depends on you.
+num threads: 2
+decoding method: greedy_search
+Elapsed seconds: 8.000 s
+Real time factor (RTF): 8.000 / 334.234 = 0.024
