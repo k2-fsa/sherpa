@@ -1,0 +1,56 @@
+/Users/fangjun/open-source/sherpa-onnx/sherpa-onnx/csrc/parse-options.cc:Read:379 ./build/bin/sherpa-onnx-vad-with-offline-asr --fire-red-vad-model=./fire_red_vad.onnx --fire-red-vad-threshold=0.2 --fire-red-vad-min-speech-duration=0.25 --fire-red-vad-min-silence-duration=0.25 --fire-red-vad-max-speech-duration=10 --cohere-transcribe-encoder=./sherpa-onnx-cohere-transcribe-2.0-nano-int8/cohere-encoder.int8.onnx --cohere-transcribe-decoder=./sherpa-onnx-cohere-transcribe-2.0-nano-int8/cohere-decoder.int8.onnx --cohere-transcribe-language=zh --tokens=./sherpa-onnx-cohere-transcribe-2.0-nano-int8/tokens.txt --num-threads=2 ./lei-jun-test.wav
+
+VadModelConfig(silero_vad=SileroVadModelConfig(model="", threshold=0.5, min_silence_duration=0.5, min_speech_duration=0.25, max_speech_duration=20, window_size=512, neg_threshold=-1), ten_vad=TenVadModelConfig(model="", threshold=0.5, min_silence_duration=0.5, min_speech_duration=0.25, max_speech_duration=20, window_size=256), fire_red_vad=FireRedVadModelConfig(model="./fire_red_vad.onnx", threshold=0.2, min_silence_duration=0.25, min_speech_duration=0.25, max_speech_duration=10), num_threads=1, provider="cpu", debug=False)
+OfflineRecognizerConfig(feat_config=FeatureExtractorConfig(sampling_rate=16000, feature_dim=80, low_freq=20, high_freq=-400, dither=0, normalize_samples=True, snip_edges=False, is_mfcc=False, num_ceps=13, use_energy=True), model_config=OfflineModelConfig(transducer=OfflineTransducerModelConfig(encoder_filename="", decoder_filename="", joiner_filename=""), paraformer=OfflineParaformerModelConfig(model=""), nemo_ctc=OfflineNemoEncDecCtcModelConfig(model=""), whisper=OfflineWhisperModelConfig(encoder="", decoder="", language="", task="transcribe", tail_paddings=-1, enable_token_timestamps=False, enable_segment_timestamps=False, ), fire_red_asr=OfflineFireRedAsrModelConfig(encoder="", decoder=""), tdnn=OfflineTdnnModelConfig(model=""), zipformer_ctc=OfflineZipformerCtcModelConfig(model=""), wenet_ctc=OfflineWenetCtcModelConfig(model=""), sense_voice=OfflineSenseVoiceModelConfig(model="", language="auto", use_itn=False), moonshine=OfflineMoonshineModelConfig(preprocessor="", encoder="", uncached_decoder="", cached_decoder="", merged_decoder="", decoder="", ), dolphin=OfflineDolphinModelConfig(model=""), canary=OfflineCanaryModelConfig(encoder="", decoder="", src_lang="", tgt_lang="", use_pnc=True), cohere_transcribe=OfflineCohereTranscribeModelConfig(encoder="./sherpa-onnx-cohere-transcribe-2.0-nano-int8/cohere-encoder.int8.onnx", decoder="./sherpa-onnx-cohere-transcribe-2.0-nano-int8/cohere-decoder.int8.onnx", language="zh", use_punct=True, use_itn=True), omnilingual=OfflineOmnilingualAsrCtcModelConfig(model=""), funasr_nano=OfflineFunASRNanoModelConfig(encoder_adaptor="", llm="", embedding="", tokenizer="", system_prompt="You are a helpful assistant.", user_prompt="语音转写：", max_new_tokens=512, temperature=1e-06, top_p=0.8, seed=42, language="", itn=True, hotwords=""), medasr=OfflineMedAsrCtcModelConfig(model=""), fire_red_asr_ctc=OfflineFireRedAsrCtcModelConfig(model=""), qwen3_asr=OfflineQwen3ASRModelConfig(conv_frontend="", encoder="", decoder="", tokenizer="", hotwords="", max_total_len=512, max_new_tokens=128, temperature=1e-06, top_p=0.8, seed=42), w2v_bert_ctc=OfflineW2vBertCtcModelConfig(model=""), kaldi=KaldiModelConfig(model_dir=""), telespeech_ctc="", tokens="./sherpa-onnx-cohere-transcribe-2.0-nano-int8/tokens.txt", num_threads=2, debug=False, provider="cpu", model_type="", modeling_unit="cjkchar", bpe_vocab=""), lm_config=OfflineLMConfig(model="", scale=0.5, lodr_scale=0.01, lodr_fst="", lodr_backoff_id=-1), ctc_fst_decoder_config=OfflineCtcFstDecoderConfig(graph="", max_active=3000), decoding_method="greedy_search", max_active_paths=4, hotwords_file="", hotwords_score=1.5, blank_penalty=0, rule_fsts="", rule_fars="", hr=HomophoneReplacerConfig(lexicon="", rule_fsts=""))
+Creating recognizer ...
+Recognizer created!
+Started
+Reading: ./lei-jun-test.wav
+Started!
+28.890 -- 38.900: 朋友们晚上好欢迎大家来参加今天晚上的活动谢谢大家
+42.070 -- 53.160: 这是我第四次办年度演讲前三次呢因为疫情的原因都在小米科技园内举办
+53.550 -- 63.570: 现场的人很少,这是第四次。我们仔细想了想,我们还是想办一个表达的聚会,然后呢。
+63.790 -- 74.620: 让我们的新朋友、老朋友一起聚一聚。今天的话呢,我们就在北京的国家会议中心呢,举办了这么一个活动。
+75.420 -- 85.530: 现场呢来了很多人大概有三千五百人还有很多很多的朋友呢通过观看直播的方式来参与
+86.320 -- 96.330: 在一次呢对大家的参加表示感谢谢谢大家
+98.450 -- 99.720: 两个月前。
+100.330 -- 105.340: 我参加了今年武汉大学的毕业典礼
+105.880 -- 111.170: 今年呢是武汉大学建校一百三十周年
+111.720 -- 117.390: 作为校友,被母校邀请,在毕业典礼上支持
+117.980 -- 119.290: 这对我来说。
+119.810 -- 122.830: 是自高无上的荣誉
+123.620 -- 128.500: 站在讲台的那一刻,面对全校师生
+129.170 -- 139.180: 关于五大的所有的记忆,一下子涌现在脑海里。今天呢,我就先和大家聊聊五大往事。
+141.780 -- 144.310: 那还是三十六年前
+145.890 -- 148.010: 1987年
+148.660 -- 151.610: 我呢考上了武汉大学的计算机系。
+152.620 -- 157.050: 在武汉大学的图书馆里看了一本书
+157.530 -- 162.340: 硅谷之火建立了我一生的梦想
+163.200 -- 164.600: 看完书以后
+165.190 -- 167.110: 热血沸腾
+167.550 -- 169.450: 激动的,睡不着觉。
+170.390 -- 171.720: 我还记得
+171.980 -- 173.060: 那天晚上。
+173.290 -- 180.230: 星光很亮。我就在五大的操场上。就是屏幕上这个操场。
+180.750 -- 185.310: 走了一圈又一圈,走了整整一个晚上
+186.460 -- 188.370: 我心里有糖果。
+188.890 -- 192.020: 我也想搬一个伟大的公司
+193.900 -- 195.340: 就是这样
+197.570 -- 202.500: 梦想之火,在我心里彻底点燃了
+209.670 -- 210.480: 但是
+210.730 -- 213.140: 一个大衣的新生。
+216.540 -- 223.450: 但是一个大姨的新生
+223.770 -- 227.580: 一个从县城里出来的年轻人。
+228.100 -- 231.090: 什么也不会,什么也没有
+231.500 -- 236.620: 就想穿搬一家伟大的公司,这不就是天荒夜谭吗
+237.530 -- 242.530: 这么离谱的一个梦想,该如何实现呢?
+243.830 -- 249.290: 那天晚上,我想了一整晚上。说实话。
+250.320 -- 254.670: 越想越糊涂,完全理不清头绪
+254.920 -- 261.420: 后来我在想,哎,干脆别想了,把书练好,是正事。
+262.120 -- 265.790: 所以呢,我就下定决心,更让真正读书。
+266.610 -- 267.630: 那么。
+268.460 -- 272.448: 我怎么能够把书读得不同反响呢
+num threads: 2
+decoding method: greedy_search
+Elapsed seconds: 15.360 s
+Real time factor (RTF): 15.360 / 272.448 = 0.056
