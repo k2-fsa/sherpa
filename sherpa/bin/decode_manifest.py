@@ -106,6 +106,9 @@ async def send(
                 await websocket.send(samples.data[start:end].tobytes())
                 start = end
             decoding_results = await websocket.recv()
+            # The Python offline server signals an empty transcript this way.
+            if decoding_results == "<EMPTY>":
+                decoding_results = ""
 
             total_duration += c.duration
 
