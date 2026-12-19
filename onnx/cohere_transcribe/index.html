@@ -1,0 +1,455 @@
+<!-- see https://stackoverflow.com/questions/2454577/sphinx-restructuredtext-show-hide-code-snippets -->
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cohere Transcribe &mdash; sherpa 1.3 documentation</title>
+      <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
+      <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
+      <link rel="stylesheet" href="../../_static/copybutton.css" type="text/css" />
+      <link rel="stylesheet" href="../../_static/custom.css" type="text/css" />
+      <link rel="stylesheet" href="../../_static/css/user.define.css" type="text/css" />
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
+        <script src="../../_static/jquery.js"></script>
+        <script src="../../_static/underscore.js"></script>
+        <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="../../_static/doctools.js"></script>
+        <script src="../../_static/clipboard.min.js"></script>
+        <script src="../../_static/copybutton.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Pre-trained models" href="pretrained.html" />
+    <link rel="prev" title="Swift API examples" href="../omnilingual-asr/swift.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+            <a href="../../index.html" class="icon icon-home"> sherpa
+          </a>
+              <div class="version">
+                1.3
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../intro.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../pdf.html">Download pdf</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../social-groups.html">Social groups</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../huggingface/index.html">Run Next-gen Kaldi in your browser</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../pretrained-models.html">Pre-trained models</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">k2-fsa/sherpa</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../sherpa/index.html">sherpa</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">k2-fsa/sherpa-ncnn</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../ncnn/index.html">sherpa-ncnn</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">k2-fsa/sherpa-onnx</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">sherpa-onnx</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/index.html">Tutorials</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../install/index.html">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../faqs/index.html">Frequently Asked Question (FAQs)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../python/index.html">Python</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/index.html">C API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../java-api/index.html">Java API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../javascript-api/index.html">Javascript API (Node-Addon)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../kotlin-api/index.html">Kotlin API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../swift-api/index.html">Swift API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../go-api/index.html">Go API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../rust-api/index.html">Rust API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../csharp-api/index.html">C# API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pascal-api/index.html">Pascal API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../lazarus/index.html">Lazarus</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../wasm/index.html">WebAssembly</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../android/index.html">Android</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../harmony-os/index.html">HarmonyOS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ios/index.html">iOS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../flutter/index.html">Flutter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tauri/index.html">Tauri Desktop Apps</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../websocket/index.html">WebSocket</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../hotwords/index.html">Hotwords (Contextual biasing)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../kws/index.html">Keyword spotting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../punctuation/index.html">Punctuation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../diacritization/index.html">Diacritization (Arabic Tashkeel)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../audio-tagging/index.html">Audio tagging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../spoken-language-identification/index.html">Spoken language identification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../vad/index.html">VAD</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../medasr/index.html">Google MedASR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../w2v-bert/index.html">w2v-BERT 2.0 CTC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pretrained_models/index.html">Pre-trained models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pretrained_models/whisper/index.html">Whisper</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../moonshine/index.html">Moonshine</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../omnilingual-asr/index.html">Omnilingual ASR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sense-voice/index.html">SenseVoice</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Cohere Transcribe</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#differences-between-v1-and-v2-nano">Differences between v1 and v2 Nano</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#programming-language-examples">Programming language examples</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="pretrained.html">Pre-trained models</a></li>
+<li class="toctree-l4"><a class="reference internal" href="huggingface-space.html">Huggingface space</a></li>
+<li class="toctree-l4"><a class="reference internal" href="examples.html">Examples for 12 programming languages</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../funasr-nano/index.html">FunASR Nano</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../qwen3-asr/index.html">Qwen3-ASR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../paraformer/index.html">Paraformer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nemo/index.html">NeMo</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../FireRedAsr/index.html">FireRedAsr</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Dolphin/index.html">Dolphin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../vosk/index.html">Vosk (Kaldi nnet3)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../homophone-replacer/index.html">拼音词组匹配替换</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../speaker-diarization/index.html">Speaker Diarization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../speaker-identification/index.html">Speaker Identification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../speech-enhancement/index.html">Speech enhancement</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../source-separation/index.html">Source separation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../qnn/index.html">Qualcomm NPU (QNN, HTP)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../rknn/index.html">rknn</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../spacemit/index.html">SpacemiT CPUs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ascend/index.html">Ascend NPU (昇腾 NPU)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tts/index.html">Text-to-speech (TTS)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../forced-alignment/index.html">Forced alignment</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Triton</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../triton/overview.html">Triton</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">sherpa</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content style-external-links">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home"></a> &raquo;</li>
+          <li><a href="../index.html">sherpa-onnx</a> &raquo;</li>
+      <li>Cohere Transcribe</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/k2-fsa/sherpa/blob/master/docs/source/onnx/cohere_transcribe/index.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="cohere-transcribe">
+<span id="onnx-cohere-transcribe"></span><h1>Cohere Transcribe<a class="headerlink" href="#cohere-transcribe" title="Permalink to this heading"></a></h1>
+<p>This section describes the v1 and v2 models from <a class="reference external" href="https://huggingface.co/CohereLabs">CohereLabs</a>.</p>
+<p>A single model from <a class="reference external" href="https://huggingface.co/CohereLabs/cohere-transcribe-03-2026">Cohere Transcribe</a> supports the following 14 languages.
+Use the code in the <code class="docutils literal notranslate"><span class="pre">--cohere-transcribe-language</span></code> option when decoding:</p>
+<table class="colwidths-given docutils align-default" id="id8">
+<caption><span class="caption-number">Table 2 </span><span class="caption-text">Supported languages</span><a class="headerlink" href="#id8" title="Permalink to this table"></a></caption>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 15%" />
+<col style="width: 60%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Region</p></th>
+<th class="head"><p>Code</p></th>
+<th class="head"><p>Language</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>European</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">en</span></code></p></td>
+<td><p>English</p></td>
+</tr>
+<tr class="row-odd"><td><p>European</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fr</span></code></p></td>
+<td><p>French</p></td>
+</tr>
+<tr class="row-even"><td><p>European</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">de</span></code></p></td>
+<td><p>German</p></td>
+</tr>
+<tr class="row-odd"><td><p>European</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">it</span></code></p></td>
+<td><p>Italian</p></td>
+</tr>
+<tr class="row-even"><td><p>European</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">es</span></code></p></td>
+<td><p>Spanish</p></td>
+</tr>
+<tr class="row-odd"><td><p>European</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pt</span></code></p></td>
+<td><p>Portuguese</p></td>
+</tr>
+<tr class="row-even"><td><p>European</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">el</span></code></p></td>
+<td><p>Greek</p></td>
+</tr>
+<tr class="row-odd"><td><p>European</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">nl</span></code></p></td>
+<td><p>Dutch</p></td>
+</tr>
+<tr class="row-even"><td><p>European</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pl</span></code></p></td>
+<td><p>Polish</p></td>
+</tr>
+<tr class="row-odd"><td><p>AIPAC</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">zh</span></code></p></td>
+<td><p>Mandarin Chinese</p></td>
+</tr>
+<tr class="row-even"><td><p>AIPAC</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ja</span></code></p></td>
+<td><p>Japanese</p></td>
+</tr>
+<tr class="row-odd"><td><p>AIPAC</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ko</span></code></p></td>
+<td><p>Korean</p></td>
+</tr>
+<tr class="row-even"><td><p>AIPAC</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">vi</span></code></p></td>
+<td><p>Vietnamese</p></td>
+</tr>
+<tr class="row-odd"><td><p>MENA</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ar</span></code></p></td>
+<td><p>Arabic</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Cohere Transcribe v1 requires one of the language codes listed above, such
+as <code class="docutils literal notranslate"><span class="pre">en</span></code> or <code class="docutils literal notranslate"><span class="pre">zh</span></code>. Cohere Transcribe v2 Nano also supports
+<code class="docutils literal notranslate"><span class="pre">--cohere-transcribe-language=auto</span></code> to detect the spoken language
+automatically. <code class="docutils literal notranslate"><span class="pre">auto</span></code> is supported by v2 only.</p>
+</div>
+<p>The converted <a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx">sherpa-onnx</a> models are offline, non-streaming ASR models. The v1
+model requires an explicit input language. The v2 Nano model also supports
+automatic language detection.</p>
+<section id="differences-between-v1-and-v2-nano">
+<h2>Differences between v1 and v2 Nano<a class="headerlink" href="#differences-between-v1-and-v2-nano" title="Permalink to this heading"></a></h2>
+<table class="colwidths-given docutils align-default">
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 35%" />
+<col style="width: 40%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Property</p></th>
+<th class="head"><p>Cohere Transcribe v1</p></th>
+<th class="head"><p>Cohere Transcribe v2 Nano</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Model size</p></td>
+<td><p>Approximately 2 billion parameters</p></td>
+<td><p>450 million parameters</p></td>
+</tr>
+<tr class="row-odd"><td><p>Languages</p></td>
+<td><p>14 languages listed above</p></td>
+<td><p>The same 14 languages</p></td>
+</tr>
+<tr class="row-even"><td><p>Language selection</p></td>
+<td><p>Must specify the input language, e.g. <code class="docutils literal notranslate"><span class="pre">--cohere-transcribe-language=en</span></code>.</p></td>
+<td><p>Specify a language or use <code class="docutils literal notranslate"><span class="pre">--cohere-transcribe-language=auto</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Punctuation control</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">use_punct</span></code> selects <code class="docutils literal notranslate"><span class="pre">&lt;|pnc|&gt;</span></code> or <code class="docutils literal notranslate"><span class="pre">&lt;|nopnc|&gt;</span></code>.</p></td>
+<td><p>Always uses <code class="docutils literal notranslate"><span class="pre">&lt;|pnc|&gt;</span></code>; <code class="docutils literal notranslate"><span class="pre">use_punct</span></code> has no effect.</p></td>
+</tr>
+<tr class="row-even"><td><p>Inverse text normalization (ITN)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">use_itn</span></code> selects <code class="docutils literal notranslate"><span class="pre">&lt;|itn|&gt;</span></code> or <code class="docutils literal notranslate"><span class="pre">&lt;|noitn|&gt;</span></code> in sherpa-onnx.</p></td>
+<td><p>No ITN prompt switch; <code class="docutils literal notranslate"><span class="pre">use_itn</span></code> has no effect.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Transcript mode</p></td>
+<td><p>No <code class="docutils literal notranslate"><span class="pre">transcript_mode</span></code> option.</p></td>
+<td><p>Per-stream <code class="docutils literal notranslate"><span class="pre">transcript_mode</span></code>: <code class="docutils literal notranslate"><span class="pre">verbatim</span></code> (default) or <code class="docutils literal notranslate"><span class="pre">clean</span></code>.
+Verbatim preserves fillers and repetitions; clean removes them.</p></td>
+</tr>
+<tr class="row-even"><td><p>Released INT8 encoder files</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">encoder.int8.onnx</span></code>: 2.9 MiB; external
+<code class="docutils literal notranslate"><span class="pre">encoder.int8.onnx.data</span></code>: about 2.5 GiB.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cohere-encoder.int8.onnx</span></code>: about 720 MiB.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Released INT8 decoder file</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">decoder.int8.onnx</span></code>: about 146 MiB.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cohere-decoder.int8.onnx</span></code>: about 191 MiB.</p></td>
+</tr>
+</tbody>
+</table>
+<p>File sizes above describe the released INT8 packages, not the original checkpoints.</p>
+<p>For v2, <code class="docutils literal notranslate"><span class="pre">auto</span></code> selects the spoken language; it does not translate the audio
+or return a detected-language label. Specify the language when it is known,
+especially for very short clips.</p>
+<p>The ONNX export script for Cohere Transcribe v2 Nano is available at
+<a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/blob/master/scripts/cohere_transcribe/v2/export_onnx.py">export_onnx.py</a>.
+See the accompanying
+<a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/blob/master/scripts/cohere_transcribe/v2/README.md">export README</a>
+for the export procedure and model input/output descriptions.</p>
+</section>
+<section id="programming-language-examples">
+<h2>Programming language examples<a class="headerlink" href="#programming-language-examples" title="Permalink to this heading"></a></h2>
+<p>We have provided Cohere Transcribe examples for the following 12 programming
+languages:</p>
+<table class="colwidths-given docutils align-default">
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/blob/master/cxx-api-examples/cohere-transcribe-cxx-api.cc">C++</a></p></td>
+<td><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/blob/master/c-api-examples/cohere-transcribe-c-api.c">C</a></p></td>
+<td><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/blob/master/python-api-examples/offline-cohere-transcribe-decode-files.py">Python</a></p></td>
+<td><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/blob/master/dotnet-examples/non-streaming-cohere-transcribe-decode-files/Program.cs">C#</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/blob/master/go-api-examples/non-streaming-cohere-transcribe-decode-files/main.go">Go</a></p></td>
+<td><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/blob/master/kotlin-api-examples/test_offline_cohere_transcribe.kt">Kotlin</a></p></td>
+<td><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/blob/master/java-api-examples/NonStreamingDecodeFileCohereTranscribe.java">Java</a></p></td>
+<td><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/blob/master/nodejs-addon-examples/test_asr_non_streaming_cohere_transcribe.js">JavaScript (Node.js and node-addon)</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/blob/master/swift-api-examples/cohere-transcribe.swift">Swift</a></p></td>
+<td><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/blob/master/dart-api-examples/non-streaming-asr/bin/cohere-transcribe.dart">Dart</a> (supports <a class="reference external" href="https://flutter.dev/">Flutter</a>)</p></td>
+<td><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/blob/master/rust-api-examples/examples/cohere_transcribe.rs">Rust</a></p></td>
+<td><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/blob/master/pascal-api-examples/non-streaming-asr/cohere_transcribe.pas">Object Pascal</a></p></td>
+</tr>
+</tbody>
+</table>
+<p>In the following, we describe how to download a pre-trained model and where to
+find the corresponding examples in <a class="reference external" href="http://github.com/k2-fsa/sherpa-onnx">k2-fsa/sherpa-onnx</a>.</p>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="pretrained.html">Pre-trained models</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="v1.html">Cohere Transcribe v1</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="v1.html#decode-a-short-audio-file">Decode a short audio file</a></li>
+<li class="toctree-l3"><a class="reference internal" href="v1.html#decode-a-long-audio-file-with-vad-example-1-2-english">Decode a long audio file with VAD (Example 1/2, English)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="v1.html#decode-a-long-audio-file-with-vad-example-2-2-chinese">Decode a long audio file with VAD (Example 2/2, Chinese)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="v2.html">Cohere Transcribe v2 Nano</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="v2.html#download">Download</a></li>
+<li class="toctree-l3"><a class="reference internal" href="v2.html#language-selection">Language selection</a></li>
+<li class="toctree-l3"><a class="reference internal" href="v2.html#decode-a-long-audio-file-with-vad-example-1-2-english">Decode a long audio file with VAD (Example 1/2, English)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="v2.html#decode-a-long-audio-file-with-vad-example-2-2-chinese">Decode a long audio file with VAD (Example 2/2, Chinese)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="v2.html#examples">Examples</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="v2.html#ar-eg-1672-row-000408-wav-ar">ar_eg-1672__row_000408.wav (ar)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="v2.html#ar-eg-1795-row-000336-wav-ar">ar_eg-1795__row_000336.wav (ar)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="v2.html#de-de-1756-row-000453-wav-de">de_de-1756__row_000453.wav (de)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="v2.html#de-de-1919-row-000298-wav-de">de_de-1919__row_000298.wav (de)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="v2.html#el-gr-1752-row-000511-wav-el">el_gr-1752__row_000511.wav (el)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="v2.html#el-gr-1716-row-000235-wav-el">el_gr-1716__row_000235.wav (el)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="v2.html#en-us-1671-row-000110-wav-en">en_us-1671__row_000110.wav (en)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="v2.html#en-us-1852-row-000300-wav-en">en_us-1852__row_000300.wav (en)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="v2.html#es-419-1664-row-000265-wav-es">es_419-1664__row_000265.wav (es)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="v2.html#es-419-1729-row-000047-wav-es">es_419-1729__row_000047.wav (es)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="v2.html#fr-fr-1765-row-000184-wav-fr">fr_fr-1765__row_000184.wav (fr)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="v2.html#fr-fr-1735-row-000425-wav-fr">fr_fr-1735__row_000425.wav (fr)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="v2.html#it-it-1694-row-000233-wav-it">it_it-1694__row_000233.wav (it)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="v2.html#it-it-1842-row-000443-wav-it">it_it-1842__row_000443.wav (it)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="v2.html#ja-jp-1744-row-000641-wav-ja">ja_jp-1744__row_000641.wav (ja)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="v2.html#ja-jp-1961-row-000592-wav-ja">ja_jp-1961__row_000592.wav (ja)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="v2.html#ko-kr-1679-row-000071-wav-ko">ko_kr-1679__row_000071.wav (ko)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="v2.html#ko-kr-1670-row-000138-wav-ko">ko_kr-1670__row_000138.wav (ko)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="v2.html#nl-nl-1689-row-000342-wav-nl">nl_nl-1689__row_000342.wav (nl)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="v2.html#nl-nl-1937-row-000351-wav-nl">nl_nl-1937__row_000351.wav (nl)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="v2.html#pl-pl-1769-row-000040-wav-pl">pl_pl-1769__row_000040.wav (pl)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="v2.html#pl-pl-1735-row-000378-wav-pl">pl_pl-1735__row_000378.wav (pl)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="v2.html#pt-br-1797-row-000323-wav-pt">pt_br-1797__row_000323.wav (pt)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="v2.html#pt-br-1829-row-000739-wav-pt">pt_br-1829__row_000739.wav (pt)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="v2.html#vi-vn-1675-row-000005-wav-vi">vi_vn-1675__row_000005.wav (vi)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="v2.html#vi-vn-1813-row-000347-wav-vi">vi_vn-1813__row_000347.wav (vi)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="v2.html#cmn-hans-cn-1972-row-000562-wav-zh">cmn_hans_cn-1972__row_000562.wav (zh)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="v2.html#cmn-hans-cn-1759-row-000709-wav-zh">cmn_hans_cn-1759__row_000709.wav (zh)</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="huggingface-space.html">Huggingface space</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples.html">Examples for 12 programming languages</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="examples.html#c">C++</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples.html#id1">C</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples.html#python">Python</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples.html#id3">C#</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples.html#go">Go</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples.html#kotlin">Kotlin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples.html#java">Java</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples.html#javascript">JavaScript</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples.html#swift">Swift</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples.html#dart">Dart</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples.html#rust">Rust</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples.html#object-pascal">Object Pascal</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../omnilingual-asr/swift.html" class="btn btn-neutral float-left" title="Swift API examples" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="pretrained.html" class="btn btn-neutral float-right" title="Pre-trained models" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2022-2026, sherpa development team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+ <script type="text/javascript">
+    $(document).ready(function() {
+        $(".toggle > *").hide();
+        $(".toggle .header").show();
+        $(".toggle .header").click(function() {
+            $(this).parent().children().not(".header").toggle(400);
+            $(this).parent().children(".header").toggleClass("open");
+        })
+    });
+</script>
+
+
+</body>
+</html>
