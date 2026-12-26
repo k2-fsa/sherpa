@@ -40,14 +40,37 @@ Please use the following commands to download it.
 
    ls -lh sherpa-onnx-nemo-parakeet-unified-en-0.6b-int8-non-streaming
 
+The encoder uses ONNX external data. Keep ``encoder.int8.weights`` next to
+``encoder.int8.onnx``. The archive also contains ``ort.config``; it disables
+ONNX Runtime weight prepacking. When you use the model from a filesystem path,
+pass it through the CPU provider:
+
+.. code-block:: bash
+
+   --provider=cpu:./sherpa-onnx-nemo-parakeet-unified-en-0.6b-int8-non-streaming/ort.config
+
+.. note::
+
+   The examples below use ``--num-run=3``. This makes one recognizer decode the
+   same input three times with fresh streams. Recognizer and ONNX Runtime
+   session creation happen before the decode timer starts, so they are not part
+   of the reported RTF. The first timed run includes reading the WAV and the
+   first inference. It is slower mainly because this is a cold start: the first
+   inference initializes runtime execution state and touches the external
+   encoder weights, which can require reading their pages from disk. Later runs
+   benefit from those pages and runtime state already being in memory, so runs
+   2 and 3 are a better measure of steady-state decoding speed.
+
 You should see something like below after downloading::
 
   ls -lh  sherpa-onnx-nemo-parakeet-unified-en-0.6b-int8-non-streaming
 
   total 1296016
+  -rw-r--r--@ 1 fangjun  staff    43B 27 Apr 15:47 ort.config
   -rw-r--r--@ 1 fangjun  staff   1.0K 27 Apr 15:47 bias.md
   -rw-r--r--@ 1 fangjun  staff   6.9M 27 Apr 15:47 decoder.int8.onnx
-  -rw-r--r--@ 1 fangjun  staff   624M 27 Apr 15:47 encoder.int8.onnx
+  -rw-r--r--@ 1 fangjun  staff    41M 27 Apr 15:47 encoder.int8.onnx
+  -rw-------@ 1 fangjun  staff   583M 27 Apr 15:47 encoder.int8.weights
   -rw-r--r--@ 1 fangjun  staff   2.4K 27 Apr 15:47 explainability.md
   -rw-r--r--@ 1 fangjun  staff   1.7M 27 Apr 15:47 joiner.int8.onnx
   -rw-r--r--@ 1 fangjun  staff   4.0K 27 Apr 15:47 privacy.md
@@ -76,6 +99,8 @@ Decode wave files
     --decoder=./sherpa-onnx-nemo-parakeet-unified-en-0.6b-int8-non-streaming/decoder.int8.onnx \
     --joiner=./sherpa-onnx-nemo-parakeet-unified-en-0.6b-int8-non-streaming/joiner.int8.onnx \
     --tokens=./sherpa-onnx-nemo-parakeet-unified-en-0.6b-int8-non-streaming/tokens.txt \
+    --provider=cpu:./sherpa-onnx-nemo-parakeet-unified-en-0.6b-int8-non-streaming/ort.config \
+    --num-run=3 \
     --model-type=nemo_transducer \
     ./sherpa-onnx-nemo-parakeet-unified-en-0.6b-int8-non-streaming/test_wavs/0.wav
 
@@ -100,6 +125,7 @@ Real-time/Streaming Speech recognition from a microphone with VAD
     --decoder=./sherpa-onnx-nemo-parakeet-unified-en-0.6b-int8-non-streaming/decoder.int8.onnx \
     --joiner=./sherpa-onnx-nemo-parakeet-unified-en-0.6b-int8-non-streaming/joiner.int8.onnx \
     --tokens=./sherpa-onnx-nemo-parakeet-unified-en-0.6b-int8-non-streaming/tokens.txt \
+    --provider=cpu:./sherpa-onnx-nemo-parakeet-unified-en-0.6b-int8-non-streaming/ort.config \
     --model-type=nemo_transducer
 
 Speech recognition from a microphone
@@ -114,6 +140,7 @@ Speech recognition from a microphone
     --decoder=./sherpa-onnx-nemo-parakeet-unified-en-0.6b-int8-non-streaming/decoder.int8.onnx \
     --joiner=./sherpa-onnx-nemo-parakeet-unified-en-0.6b-int8-non-streaming/joiner.int8.onnx \
     --tokens=./sherpa-onnx-nemo-parakeet-unified-en-0.6b-int8-non-streaming/tokens.txt \
+    --provider=cpu:./sherpa-onnx-nemo-parakeet-unified-en-0.6b-int8-non-streaming/ort.config \
     --model-type=nemo_transducer
 
 Speech recognition from a microphone with VAD
@@ -131,6 +158,7 @@ Speech recognition from a microphone with VAD
     --decoder=./sherpa-onnx-nemo-parakeet-unified-en-0.6b-int8-non-streaming/decoder.int8.onnx \
     --joiner=./sherpa-onnx-nemo-parakeet-unified-en-0.6b-int8-non-streaming/joiner.int8.onnx \
     --tokens=./sherpa-onnx-nemo-parakeet-unified-en-0.6b-int8-non-streaming/tokens.txt \
+    --provider=cpu:./sherpa-onnx-nemo-parakeet-unified-en-0.6b-int8-non-streaming/ort.config \
     --model-type=nemo_transducer
 
 Decode a long audio file with VAD
@@ -152,6 +180,7 @@ of VAD.
     --decoder=./sherpa-onnx-nemo-parakeet-unified-en-0.6b-int8-non-streaming/decoder.int8.onnx \
     --joiner=./sherpa-onnx-nemo-parakeet-unified-en-0.6b-int8-non-streaming/joiner.int8.onnx \
     --tokens=./sherpa-onnx-nemo-parakeet-unified-en-0.6b-int8-non-streaming/tokens.txt \
+    --provider=cpu:./sherpa-onnx-nemo-parakeet-unified-en-0.6b-int8-non-streaming/ort.config \
     --model-type=nemo_transducer \
     ./Obama.wav
 

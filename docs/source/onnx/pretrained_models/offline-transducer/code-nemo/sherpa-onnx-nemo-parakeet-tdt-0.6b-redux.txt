@@ -1,0 +1,52 @@
+/Users/fangjun/open-source/sherpa-onnx/sherpa-onnx/csrc/parse-options.cc:Read:379 ./build/bin/sherpa-onnx-offline --encoder=./sherpa-onnx-nemo-parakeet-tdt-0.6b-redux/encoder.onnx --decoder=./sherpa-onnx-nemo-parakeet-tdt-0.6b-redux/decoder.onnx --joiner=./sherpa-onnx-nemo-parakeet-tdt-0.6b-redux/joiner.onnx --tokens=./sherpa-onnx-nemo-parakeet-tdt-0.6b-redux/tokens.txt --provider=cpu:./sherpa-onnx-nemo-parakeet-tdt-0.6b-redux/ort.config --model-type=nemo_transducer --num-run=3 ./sherpa-onnx-nemo-parakeet-tdt-0.6b-redux/test_wavs/en.wav
+
+OfflineRecognizerConfig(feat_config=FeatureExtractorConfig(sampling_rate=16000, feature_dim=80, low_freq=20, high_freq=-400, dither=0, normalize_samples=True, snip_edges=False, is_mfcc=False, num_ceps=13, use_energy=True), model_config=OfflineModelConfig(transducer=OfflineTransducerModelConfig(encoder_filename="./sherpa-onnx-nemo-parakeet-tdt-0.6b-redux/encoder.onnx", decoder_filename="./sherpa-onnx-nemo-parakeet-tdt-0.6b-redux/decoder.onnx", joiner_filename="./sherpa-onnx-nemo-parakeet-tdt-0.6b-redux/joiner.onnx"), paraformer=OfflineParaformerModelConfig(model=""), nemo_ctc=OfflineNemoEncDecCtcModelConfig(model=""), whisper=OfflineWhisperModelConfig(encoder="", decoder="", language="", task="transcribe", tail_paddings=-1, enable_token_timestamps=False, enable_segment_timestamps=False, ), fire_red_asr=OfflineFireRedAsrModelConfig(encoder="", decoder=""), tdnn=OfflineTdnnModelConfig(model=""), zipformer_ctc=OfflineZipformerCtcModelConfig(model=""), wenet_ctc=OfflineWenetCtcModelConfig(model=""), sense_voice=OfflineSenseVoiceModelConfig(model="", language="auto", use_itn=False), moonshine=OfflineMoonshineModelConfig(preprocessor="", encoder="", uncached_decoder="", cached_decoder="", merged_decoder="", decoder="", ), dolphin=OfflineDolphinModelConfig(model=""), canary=OfflineCanaryModelConfig(encoder="", decoder="", src_lang="", tgt_lang="", use_pnc=True), cohere_transcribe=OfflineCohereTranscribeModelConfig(encoder="", decoder="", language="", use_punct=True, use_itn=True), omnilingual=OfflineOmnilingualAsrCtcModelConfig(model=""), funasr_nano=OfflineFunASRNanoModelConfig(encoder_adaptor="", llm="", embedding="", tokenizer="", system_prompt="You are a helpful assistant.", user_prompt="语音转写：", max_new_tokens=512, temperature=1e-06, top_p=0.8, seed=42, language="", itn=True, hotwords=""), medasr=OfflineMedAsrCtcModelConfig(model=""), fire_red_asr_ctc=OfflineFireRedAsrCtcModelConfig(model=""), qwen3_asr=OfflineQwen3ASRModelConfig(conv_frontend="", encoder="", decoder="", tokenizer="", hotwords="", max_total_len=512, max_new_tokens=128, temperature=1e-06, top_p=0.8, seed=42), w2v_bert_ctc=OfflineW2vBertCtcModelConfig(model=""), kaldi=KaldiModelConfig(model_dir=""), telespeech_ctc="", tokens="./sherpa-onnx-nemo-parakeet-tdt-0.6b-redux/tokens.txt", num_threads=2, debug=False, provider="cpu:./sherpa-onnx-nemo-parakeet-tdt-0.6b-redux/ort.config", model_type="nemo_transducer", modeling_unit="cjkchar", bpe_vocab=""), lm_config=OfflineLMConfig(model="", scale=0.5, lodr_scale=0.01, lodr_fst="", lodr_backoff_id=-1), ctc_fst_decoder_config=OfflineCtcFstDecoderConfig(graph="", max_active=3000), decoding_method="greedy_search", max_active_paths=4, hotwords_file="", hotwords_score=1.5, blank_penalty=0, rule_fsts="", rule_fars="", hr=HomophoneReplacerConfig(lexicon="", rule_fsts=""))
+Creating recognizer ...
+recognizer created in 0.573 s
+Run 1/3
+Started
+/Users/fangjun/open-source/sherpa-onnx/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:176 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+Done!
+
+./sherpa-onnx-nemo-parakeet-tdt-0.6b-redux/test_wavs/en.wav
+----
+num threads: 2
+decoding method: greedy_search
+Elapsed seconds: 9.590 s
+Real time factor (RTF): 9.590 / 3.845 = 2.494
+First run RTF: 2.494 (9.590 s / 3.845 s)
+Run 2/3
+Started
+/Users/fangjun/open-source/sherpa-onnx/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:176 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+Done!
+
+./sherpa-onnx-nemo-parakeet-tdt-0.6b-redux/test_wavs/en.wav
+----
+num threads: 2
+decoding method: greedy_search
+Elapsed seconds: 0.285 s
+Real time factor (RTF): 0.285 / 3.845 = 0.074
+Run 3/3
+Started
+/Users/fangjun/open-source/sherpa-onnx/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:176 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+Done!
+
+./sherpa-onnx-nemo-parakeet-tdt-0.6b-redux/test_wavs/en.wav
+----
+num threads: 2
+decoding method: greedy_search
+Elapsed seconds: 0.152 s
+Real time factor (RTF): 0.152 / 3.845 = 0.040
+Average RTF excluding first run (2 runs): 0.057
+{"lang": "", "lang_probs": [], "emotion": "", "event": "", "text": "Ask not what your country can do for you, ask what you can do for your country.", "timestamps": [0.00, 0.16, 0.40, 0.64, 0.80, 0.96, 1.04, 1.12, 1.20, 1.28, 1.44, 1.60, 1.68, 1.84, 2.08, 2.16, 2.40, 2.56, 2.72, 2.88, 3.04, 3.12, 3.28, 3.36, 3.44, 3.52, 3.68], "durations": [0.16, 0.16, 0.16, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.16, 0.16, 0.08, 0.16, 0.08, 0.08, 0.24, 0.16, 0.16, 0.16, 0.16, 0.08, 0.16, 0.08, 0.08, 0.08, 0.08, 0.08], "tokens":[" A", "sk", " not", " what", " your", " co", "un", "tr", "y", " can", " do", " for", " you", ",", " a", "sk", " what", " you", " can", " do", " for", " your", " co", "un", "tr", "y", "."], "ys_log_probs": [-0.006823, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, -0.690099, -0.000072, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, -0.052648], "words": []}
+{"lang": "", "lang_probs": [], "emotion": "", "event": "", "text": "Ask not what your country can do for you, ask what you can do for your country.", "timestamps": [0.00, 0.16, 0.40, 0.64, 0.80, 0.96, 1.04, 1.12, 1.20, 1.28, 1.44, 1.60, 1.68, 1.84, 2.08, 2.16, 2.40, 2.56, 2.72, 2.88, 3.04, 3.12, 3.28, 3.36, 3.44, 3.52, 3.68], "durations": [0.16, 0.16, 0.16, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.16, 0.16, 0.08, 0.16, 0.08, 0.08, 0.24, 0.16, 0.16, 0.16, 0.16, 0.08, 0.16, 0.08, 0.08, 0.08, 0.08, 0.08], "tokens":[" A", "sk", " not", " what", " your", " co", "un", "tr", "y", " can", " do", " for", " you", ",", " a", "sk", " what", " you", " can", " do", " for", " your", " co", "un", "tr", "y", "."], "ys_log_probs": [-0.006823, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, -0.690099, -0.000072, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, -0.052648], "words": []}
+{"lang": "", "lang_probs": [], "emotion": "", "event": "", "text": "Ask not what your country can do for you, ask what you can do for your country.", "timestamps": [0.00, 0.16, 0.40, 0.64, 0.80, 0.96, 1.04, 1.12, 1.20, 1.28, 1.44, 1.60, 1.68, 1.84, 2.08, 2.16, 2.40, 2.56, 2.72, 2.88, 3.04, 3.12, 3.28, 3.36, 3.44, 3.52, 3.68], "durations": [0.16, 0.16, 0.16, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.16, 0.16, 0.08, 0.16, 0.08, 0.08, 0.24, 0.16, 0.16, 0.16, 0.16, 0.08, 0.16, 0.08, 0.08, 0.08, 0.08, 0.08], "tokens":[" A", "sk", " not", " what", " your", " co", "un", "tr", "y", " can", " do", " for", " you", ",", " a", "sk", " what", " you", " can", " do", " for", " your", " co", "un", "tr", "y", "."], "ys_log_probs": [-0.006823, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, -0.690099, -0.000072, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, -0.052648], "words": []}
