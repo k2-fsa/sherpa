@@ -1,0 +1,320 @@
+<!-- see https://stackoverflow.com/questions/2454577/sphinx-restructuredtext-show-hide-code-snippets -->
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parakeet TDT 0.6B Redux INT4 &mdash; sherpa 1.3 documentation</title>
+      <link rel="stylesheet" href="../../../../_static/pygments.css" type="text/css" />
+      <link rel="stylesheet" href="../../../../_static/css/theme.css" type="text/css" />
+      <link rel="stylesheet" href="../../../../_static/copybutton.css" type="text/css" />
+      <link rel="stylesheet" href="../../../../_static/custom.css" type="text/css" />
+      <link rel="stylesheet" href="../../../../_static/css/user.define.css" type="text/css" />
+  <!--[if lt IE 9]>
+    <script src="../../../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="../../../../" id="documentation_options" src="../../../../_static/documentation_options.js"></script>
+        <script src="../../../../_static/jquery.js"></script>
+        <script src="../../../../_static/underscore.js"></script>
+        <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="../../../../_static/doctools.js"></script>
+        <script src="../../../../_static/clipboard.min.js"></script>
+        <script src="../../../../_static/copybutton.js"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+            <a href="../../../../index.html" class="icon icon-home"> sherpa
+          </a>
+              <div class="version">
+                1.3
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../intro.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../pdf.html">Download pdf</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../social-groups.html">Social groups</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../huggingface/index.html">Run Next-gen Kaldi in your browser</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../pretrained-models.html">Pre-trained models</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">k2-fsa/sherpa</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../sherpa/index.html">sherpa</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">k2-fsa/sherpa-ncnn</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../ncnn/index.html">sherpa-ncnn</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">k2-fsa/sherpa-onnx</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../index.html">sherpa-onnx</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Triton</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../triton/overview.html">Triton</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">sherpa</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content style-external-links">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home"></a> &raquo;</li>
+      <li>Parakeet TDT 0.6B Redux INT4</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/k2-fsa/sherpa/blob/master/docs/source/onnx/pretrained_models/offline-transducer/nemo/parakeet-tdt-0.6b-redux-int4.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="parakeet-tdt-0-6b-redux-int4">
+<h1>Parakeet TDT 0.6B Redux INT4<a class="headerlink" href="#parakeet-tdt-0-6b-redux-int4" title="Permalink to this heading"></a></h1>
+<section id="download-the-model">
+<h2>Download the model<a class="headerlink" href="#download-the-model" title="Permalink to this heading"></a></h2>
+<p>The archive is published under the <a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/releases/tag/asr-models">asr-models release tag</a>.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>/path/to/sherpa-onnx
+wget<span class="w"> </span>https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-nemo-parakeet-tdt-0.6b-redux-int4.tar.bz2
+tar<span class="w"> </span>xvf<span class="w"> </span>sherpa-onnx-nemo-parakeet-tdt-0.6b-redux-int4.tar.bz2
+rm<span class="w"> </span>sherpa-onnx-nemo-parakeet-tdt-0.6b-redux-int4.tar.bz2
+</pre></div>
+</div>
+<p>You should see the following model files after extraction:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ cd sherpa-onnx-nemo-parakeet-tdt-0.6b-redux-int4
+$ ls -lh *.onnx *.weights README.md bpe.vocab ort.config tokens.txt
+-rw-r--r--@ 1 fangjun  wheel   7.2K Dec 26 14:22 README.md
+-rw-r--r--@ 1 fangjun  wheel   115K Dec 26 14:22 bpe.vocab
+-rw-r--r--@ 1 fangjun  wheel    11M Dec 26 14:22 decoder.int8.onnx
+-rw-r--r--@ 1 fangjun  wheel    40M Dec 26 14:22 encoder.int4.onnx
+-rw-------@ 1 fangjun  wheel   313M Dec 26 14:22 encoder.int4.weights
+-rw-r--r--@ 1 fangjun  wheel   6.1M Dec 26 14:22 joiner.int8.onnx
+-rw-r--r--@ 1 fangjun  wheel    43B Dec 26 14:22 ort.config
+-rw-r--r--@ 1 fangjun  wheel    92K Dec 26 14:22 tokens.txt
+</pre></div>
+</div>
+</section>
+<section id="decode-wave-files">
+<h2>Decode wave files<a class="headerlink" href="#decode-wave-files" title="Permalink to this heading"></a></h2>
+<p>The package contains English, German, Spanish, and French test WAV files. The input must be a single-channel, 16-bit PCM WAV file. sherpa-onnx resamples it when needed.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./build/bin/sherpa-onnx-offline<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--encoder<span class="o">=</span>./sherpa-onnx-nemo-parakeet-tdt-0.6b-redux-int4/encoder.int4.onnx<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--decoder<span class="o">=</span>./sherpa-onnx-nemo-parakeet-tdt-0.6b-redux-int4/decoder.int8.onnx<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--joiner<span class="o">=</span>./sherpa-onnx-nemo-parakeet-tdt-0.6b-redux-int4/joiner.int8.onnx<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--tokens<span class="o">=</span>./sherpa-onnx-nemo-parakeet-tdt-0.6b-redux-int4/tokens.txt<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--provider<span class="o">=</span>cpu:./sherpa-onnx-nemo-parakeet-tdt-0.6b-redux-int4/ort.config<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--model-type<span class="o">=</span>nemo_transducer<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--num-run<span class="o">=</span><span class="m">3</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>./sherpa-onnx-nemo-parakeet-tdt-0.6b-redux-int4/test_wavs/en.wav
+</pre></div>
+</div>
+<p>The following log shows the output from decoding the included English WAV:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>/Users/fangjun/open-source/sherpa-onnx/sherpa-onnx/csrc/parse-options.cc:Read:379 ./build/bin/sherpa-onnx-offline --encoder=./sherpa-onnx-nemo-parakeet-tdt-0.6b-redux-int4/encoder.int4.onnx --decoder=./sherpa-onnx-nemo-parakeet-tdt-0.6b-redux-int4/decoder.int8.onnx --joiner=./sherpa-onnx-nemo-parakeet-tdt-0.6b-redux-int4/joiner.int8.onnx --tokens=./sherpa-onnx-nemo-parakeet-tdt-0.6b-redux-int4/tokens.txt --provider=cpu:./sherpa-onnx-nemo-parakeet-tdt-0.6b-redux-int4/ort.config --model-type=nemo_transducer --num-run=3 ./sherpa-onnx-nemo-parakeet-tdt-0.6b-redux-int4/test_wavs/en.wav
+
+OfflineRecognizerConfig(feat_config=FeatureExtractorConfig(sampling_rate=16000, feature_dim=80, low_freq=20, high_freq=-400, dither=0, normalize_samples=True, snip_edges=False, is_mfcc=False, num_ceps=13, use_energy=True), model_config=OfflineModelConfig(transducer=OfflineTransducerModelConfig(encoder_filename="./sherpa-onnx-nemo-parakeet-tdt-0.6b-redux-int4/encoder.int4.onnx", decoder_filename="./sherpa-onnx-nemo-parakeet-tdt-0.6b-redux-int4/decoder.int8.onnx", joiner_filename="./sherpa-onnx-nemo-parakeet-tdt-0.6b-redux-int4/joiner.int8.onnx"), paraformer=OfflineParaformerModelConfig(model=""), nemo_ctc=OfflineNemoEncDecCtcModelConfig(model=""), whisper=OfflineWhisperModelConfig(encoder="", decoder="", language="", task="transcribe", tail_paddings=-1, enable_token_timestamps=False, enable_segment_timestamps=False, ), fire_red_asr=OfflineFireRedAsrModelConfig(encoder="", decoder=""), tdnn=OfflineTdnnModelConfig(model=""), zipformer_ctc=OfflineZipformerCtcModelConfig(model=""), wenet_ctc=OfflineWenetCtcModelConfig(model=""), sense_voice=OfflineSenseVoiceModelConfig(model="", language="auto", use_itn=False), moonshine=OfflineMoonshineModelConfig(preprocessor="", encoder="", uncached_decoder="", cached_decoder="", merged_decoder="", decoder="", ), dolphin=OfflineDolphinModelConfig(model=""), canary=OfflineCanaryModelConfig(encoder="", decoder="", src_lang="", tgt_lang="", use_pnc=True), cohere_transcribe=OfflineCohereTranscribeModelConfig(encoder="", decoder="", language="", use_punct=True, use_itn=True), omnilingual=OfflineOmnilingualAsrCtcModelConfig(model=""), funasr_nano=OfflineFunASRNanoModelConfig(encoder_adaptor="", llm="", embedding="", tokenizer="", system_prompt="You are a helpful assistant.", user_prompt="语音转写：", max_new_tokens=512, temperature=1e-06, top_p=0.8, seed=42, language="", itn=True, hotwords=""), medasr=OfflineMedAsrCtcModelConfig(model=""), fire_red_asr_ctc=OfflineFireRedAsrCtcModelConfig(model=""), qwen3_asr=OfflineQwen3ASRModelConfig(conv_frontend="", encoder="", decoder="", tokenizer="", hotwords="", max_total_len=512, max_new_tokens=128, temperature=1e-06, top_p=0.8, seed=42), w2v_bert_ctc=OfflineW2vBertCtcModelConfig(model=""), kaldi=KaldiModelConfig(model_dir=""), telespeech_ctc="", tokens="./sherpa-onnx-nemo-parakeet-tdt-0.6b-redux-int4/tokens.txt", num_threads=2, debug=False, provider="cpu:./sherpa-onnx-nemo-parakeet-tdt-0.6b-redux-int4/ort.config", model_type="nemo_transducer", modeling_unit="cjkchar", bpe_vocab=""), lm_config=OfflineLMConfig(model="", scale=0.5, lodr_scale=0.01, lodr_fst="", lodr_backoff_id=-1), ctc_fst_decoder_config=OfflineCtcFstDecoderConfig(graph="", max_active=3000), decoding_method="greedy_search", max_active_paths=4, hotwords_file="", hotwords_score=1.5, blank_penalty=0, rule_fsts="", rule_fars="", hr=HomophoneReplacerConfig(lexicon="", rule_fsts=""))
+Creating recognizer ...
+recognizer created in 0.298 s
+Run 1/3
+Started
+/Users/fangjun/open-source/sherpa-onnx/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:176 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+Done!
+
+./sherpa-onnx-nemo-parakeet-tdt-0.6b-redux-int4/test_wavs/en.wav
+----
+num threads: 2
+decoding method: greedy_search
+Elapsed seconds: 1.240 s
+Real time factor (RTF): 1.240 / 3.845 = 0.323
+First run RTF: 0.323 (1.240 s / 3.845 s)
+Run 2/3
+Started
+/Users/fangjun/open-source/sherpa-onnx/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:176 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+Done!
+
+./sherpa-onnx-nemo-parakeet-tdt-0.6b-redux-int4/test_wavs/en.wav
+----
+num threads: 2
+decoding method: greedy_search
+Elapsed seconds: 0.631 s
+Real time factor (RTF): 0.631 / 3.845 = 0.164
+Run 3/3
+Started
+/Users/fangjun/open-source/sherpa-onnx/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:176 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+Done!
+
+./sherpa-onnx-nemo-parakeet-tdt-0.6b-redux-int4/test_wavs/en.wav
+----
+num threads: 2
+decoding method: greedy_search
+Elapsed seconds: 0.604 s
+Real time factor (RTF): 0.604 / 3.845 = 0.157
+Average RTF excluding first run (2 runs): 0.161
+{"lang": "", "lang_probs": [], "emotion": "", "event": "", "text": "Ask not what your country can do for you, ask what you can do for your country.", "timestamps": [0.00, 0.16, 0.40, 0.64, 0.80, 0.96, 1.04, 1.12, 1.20, 1.28, 1.44, 1.60, 1.68, 1.92, 2.08, 2.16, 2.40, 2.56, 2.72, 2.88, 3.04, 3.12, 3.28, 3.36, 3.44, 3.52, 3.68], "durations": [0.16, 0.16, 0.16, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.16, 0.16, 0.08, 0.16, 0.16, 0.08, 0.16, 0.16, 0.16, 0.16, 0.16, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08], "tokens":[" A", "sk", " not", " what", " your", " co", "un", "tr", "y", " can", " do", " for", " you", ",", " a", "sk", " what", " you", " can", " do", " for", " your", " co", "un", "tr", "y", "."], "ys_log_probs": [-0.025396, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, -0.022384, -0.000046, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, -0.058356], "words": []}
+{"lang": "", "lang_probs": [], "emotion": "", "event": "", "text": "Ask not what your country can do for you, ask what you can do for your country.", "timestamps": [0.00, 0.16, 0.40, 0.64, 0.80, 0.96, 1.04, 1.12, 1.20, 1.28, 1.44, 1.60, 1.68, 1.92, 2.08, 2.16, 2.40, 2.56, 2.72, 2.88, 3.04, 3.12, 3.28, 3.36, 3.44, 3.52, 3.68], "durations": [0.16, 0.16, 0.16, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.16, 0.16, 0.08, 0.16, 0.16, 0.08, 0.16, 0.16, 0.16, 0.16, 0.16, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08], "tokens":[" A", "sk", " not", " what", " your", " co", "un", "tr", "y", " can", " do", " for", " you", ",", " a", "sk", " what", " you", " can", " do", " for", " your", " co", "un", "tr", "y", "."], "ys_log_probs": [-0.025396, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, -0.022384, -0.000046, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, -0.058356], "words": []}
+{"lang": "", "lang_probs": [], "emotion": "", "event": "", "text": "Ask not what your country can do for you, ask what you can do for your country.", "timestamps": [0.00, 0.16, 0.40, 0.64, 0.80, 0.96, 1.04, 1.12, 1.20, 1.28, 1.44, 1.60, 1.68, 1.92, 2.08, 2.16, 2.40, 2.56, 2.72, 2.88, 3.04, 3.12, 3.28, 3.36, 3.44, 3.52, 3.68], "durations": [0.16, 0.16, 0.16, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.16, 0.16, 0.08, 0.16, 0.16, 0.08, 0.16, 0.16, 0.16, 0.16, 0.16, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08], "tokens":[" A", "sk", " not", " what", " your", " co", "un", "tr", "y", " can", " do", " for", " you", ",", " a", "sk", " what", " you", " can", " do", " for", " your", " co", "un", "tr", "y", "."], "ys_log_probs": [-0.025396, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, -0.022384, -0.000046, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, -0.058356], "words": []}
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code class="docutils literal notranslate"><span class="pre">--num-run=3</span></code> makes one recognizer decode the same input three times with fresh streams. Recognizer and ONNX Runtime session creation happen before the decode timer starts, so they are not part of the reported RTF. The first timed run includes reading the WAV and the first inference. It is slower mainly because this is a cold start: the first inference initializes runtime execution state and touches the external encoder weights, which can require reading their pages from disk. Later runs benefit from those pages and runtime state already being in memory, so runs 2 and 3 are a better measure of steady-state decoding speed.</p>
+</div>
+</section>
+<section id="real-time-streaming-speech-recognition-from-a-microphone-with-vad">
+<h2>Real-time/Streaming speech recognition from a microphone with VAD<a class="headerlink" href="#real-time-streaming-speech-recognition-from-a-microphone-with-vad" title="Permalink to this heading"></a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>wget<span class="w"> </span>https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/silero_vad.onnx
+
+./build/bin/sherpa-onnx-vad-microphone-simulated-streaming-asr<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--silero-vad-model<span class="o">=</span>./silero_vad.onnx<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--encoder<span class="o">=</span>./sherpa-onnx-nemo-parakeet-tdt-0.6b-redux-int4/encoder.int4.onnx<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--decoder<span class="o">=</span>./sherpa-onnx-nemo-parakeet-tdt-0.6b-redux-int4/decoder.int8.onnx<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--joiner<span class="o">=</span>./sherpa-onnx-nemo-parakeet-tdt-0.6b-redux-int4/joiner.int8.onnx<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--tokens<span class="o">=</span>./sherpa-onnx-nemo-parakeet-tdt-0.6b-redux-int4/tokens.txt<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--provider<span class="o">=</span>cpu:./sherpa-onnx-nemo-parakeet-tdt-0.6b-redux-int4/ort.config<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--model-type<span class="o">=</span>nemo_transducer
+</pre></div>
+</div>
+</section>
+<section id="speech-recognition-from-a-microphone">
+<h2>Speech recognition from a microphone<a class="headerlink" href="#speech-recognition-from-a-microphone" title="Permalink to this heading"></a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./build/bin/sherpa-onnx-microphone-offline<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--encoder<span class="o">=</span>./sherpa-onnx-nemo-parakeet-tdt-0.6b-redux-int4/encoder.int4.onnx<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--decoder<span class="o">=</span>./sherpa-onnx-nemo-parakeet-tdt-0.6b-redux-int4/decoder.int8.onnx<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--joiner<span class="o">=</span>./sherpa-onnx-nemo-parakeet-tdt-0.6b-redux-int4/joiner.int8.onnx<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--tokens<span class="o">=</span>./sherpa-onnx-nemo-parakeet-tdt-0.6b-redux-int4/tokens.txt<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--provider<span class="o">=</span>cpu:./sherpa-onnx-nemo-parakeet-tdt-0.6b-redux-int4/ort.config<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--model-type<span class="o">=</span>nemo_transducer
+</pre></div>
+</div>
+</section>
+<section id="speech-recognition-from-a-microphone-with-vad">
+<h2>Speech recognition from a microphone with VAD<a class="headerlink" href="#speech-recognition-from-a-microphone-with-vad" title="Permalink to this heading"></a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./build/bin/sherpa-onnx-vad-microphone-offline-asr<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--silero-vad-model<span class="o">=</span>./silero_vad.onnx<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--encoder<span class="o">=</span>./sherpa-onnx-nemo-parakeet-tdt-0.6b-redux-int4/encoder.int4.onnx<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--decoder<span class="o">=</span>./sherpa-onnx-nemo-parakeet-tdt-0.6b-redux-int4/decoder.int8.onnx<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--joiner<span class="o">=</span>./sherpa-onnx-nemo-parakeet-tdt-0.6b-redux-int4/joiner.int8.onnx<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--tokens<span class="o">=</span>./sherpa-onnx-nemo-parakeet-tdt-0.6b-redux-int4/tokens.txt<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--provider<span class="o">=</span>cpu:./sherpa-onnx-nemo-parakeet-tdt-0.6b-redux-int4/ort.config<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--model-type<span class="o">=</span>nemo_transducer
+</pre></div>
+</div>
+</section>
+<section id="decode-a-long-audio-file-with-vad">
+<h2>Decode a long audio file with VAD<a class="headerlink" href="#decode-a-long-audio-file-with-vad" title="Permalink to this heading"></a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>wget<span class="w"> </span>https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/silero_vad.onnx
+wget<span class="w"> </span>https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/Obama.wav
+
+./build/bin/sherpa-onnx-vad-with-offline-asr<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--silero-vad-model<span class="o">=</span>./silero_vad.onnx<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--silero-vad-threshold<span class="o">=</span><span class="m">0</span>.2<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--silero-vad-min-speech-duration<span class="o">=</span><span class="m">0</span>.2<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--encoder<span class="o">=</span>./sherpa-onnx-nemo-parakeet-tdt-0.6b-redux-int4/encoder.int4.onnx<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--decoder<span class="o">=</span>./sherpa-onnx-nemo-parakeet-tdt-0.6b-redux-int4/decoder.int8.onnx<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--joiner<span class="o">=</span>./sherpa-onnx-nemo-parakeet-tdt-0.6b-redux-int4/joiner.int8.onnx<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--tokens<span class="o">=</span>./sherpa-onnx-nemo-parakeet-tdt-0.6b-redux-int4/tokens.txt<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--provider<span class="o">=</span>cpu:./sherpa-onnx-nemo-parakeet-tdt-0.6b-redux-int4/ort.config<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--model-type<span class="o">=</span>nemo_transducer<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>./Obama.wav
+</pre></div>
+</div>
+</section>
+<section id="python-api">
+<h2>Python API<a class="headerlink" href="#python-api" title="Permalink to this heading"></a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>sherpa-onnx<span class="w"> </span>soundfile
+</pre></div>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sherpa_onnx</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">soundfile</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sf</span>
+
+<span class="n">d</span> <span class="o">=</span> <span class="s2">"sherpa-onnx-nemo-parakeet-tdt-0.6b-redux-int4"</span>
+<span class="n">recognizer</span> <span class="o">=</span> <span class="n">sherpa_onnx</span><span class="o">.</span><span class="n">OfflineRecognizer</span><span class="o">.</span><span class="n">from_transducer</span><span class="p">(</span>
+    <span class="n">encoder</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">d</span><span class="si">}</span><span class="s2">/encoder.int4.onnx"</span><span class="p">,</span>
+    <span class="n">decoder</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">d</span><span class="si">}</span><span class="s2">/decoder.int8.onnx"</span><span class="p">,</span>
+    <span class="n">joiner</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">d</span><span class="si">}</span><span class="s2">/joiner.int8.onnx"</span><span class="p">,</span>
+    <span class="n">tokens</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">d</span><span class="si">}</span><span class="s2">/tokens.txt"</span><span class="p">,</span>
+    <span class="n">model_type</span><span class="o">=</span><span class="s2">"nemo_transducer"</span><span class="p">,</span>
+    <span class="n">provider</span><span class="o">=</span><span class="sa">f</span><span class="s2">"cpu:</span><span class="si">{</span><span class="n">d</span><span class="si">}</span><span class="s2">/ort.config"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">audio</span><span class="p">,</span> <span class="n">sample_rate</span> <span class="o">=</span> <span class="n">sf</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">d</span><span class="si">}</span><span class="s2">/test_wavs/en.wav"</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="s2">"float32"</span><span class="p">)</span>
+<span class="n">stream</span> <span class="o">=</span> <span class="n">recognizer</span><span class="o">.</span><span class="n">create_stream</span><span class="p">()</span>
+<span class="n">stream</span><span class="o">.</span><span class="n">accept_waveform</span><span class="p">(</span><span class="n">sample_rate</span><span class="p">,</span> <span class="n">audio</span><span class="p">)</span>
+<span class="n">recognizer</span><span class="o">.</span><span class="n">decode_stream</span><span class="p">(</span><span class="n">stream</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">stream</span><span class="o">.</span><span class="n">result</span><span class="o">.</span><span class="n">text</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2022-2026, sherpa development team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+ <script type="text/javascript">
+    $(document).ready(function() {
+        $(".toggle > *").hide();
+        $(".toggle .header").show();
+        $(".toggle .header").click(function() {
+            $(this).parent().children().not(".header").toggle(400);
+            $(this).parent().children(".header").toggleClass("open");
+        })
+    });
+</script>
+
+
+</body>
+</html>

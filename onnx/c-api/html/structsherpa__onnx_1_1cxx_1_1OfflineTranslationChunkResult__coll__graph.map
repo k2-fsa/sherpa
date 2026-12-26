@@ -1,0 +1,9 @@
+<map id="sherpa_onnx::cxx::OfflineTranslationChunkResult" name="sherpa_onnx::cxx::OfflineTranslationChunkResult">
+<area shape="rect" id="Node000001" title="Result for one translated source chunk." alt="" coords="56,245,242,289"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="31,99,118,127"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="78,140,87,180,103,219,123,244,118,244,98,222,82,182,76,145"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,5,144,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="75,63,77,99,72,98,74,68"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="141,99,306,127"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="222,140,214,181,197,222,177,246,174,242,192,219,209,180,218,144"/>
+</map>

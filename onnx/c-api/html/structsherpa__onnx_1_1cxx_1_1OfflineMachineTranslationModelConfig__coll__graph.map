@@ -1,0 +1,10 @@
+<map id="sherpa_onnx::cxx::OfflineMachineTranslationModelConfig" name="sherpa_onnx::cxx::OfflineMachineTranslationModelConfig">
+<area shape="rect" id="Node000001" title="Model and runtime settings for offline machine translation." alt="" coords="5,379,234,424"/>
+<area shape="rect" id="Node000002" href="$structsherpa__onnx_1_1cxx_1_1OfflineMachineTranslationVoxNexusModelConfig.html" title="VoxNexus model files for offline machine translation." alt="" coords="184,245,436,306"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="254,315,154,381,151,377,249,315"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="76,99,163,127"/>
+<area shape="poly" id="edge4_Node000001_Node000003" title=" " alt="" coords="117,140,113,217,112,306,119,379,114,378,107,306,108,216,115,145"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="147,135,277,243,272,245,146,140"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="50,5,189,50"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="120,63,122,99,117,98,119,68"/>
+</map>

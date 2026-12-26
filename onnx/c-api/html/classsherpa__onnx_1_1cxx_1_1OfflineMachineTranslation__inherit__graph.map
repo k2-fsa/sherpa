@@ -1,0 +1,5 @@
+<map id="sherpa_onnx::cxx::OfflineMachineTranslation" name="sherpa_onnx::cxx::OfflineMachineTranslation">
+<area shape="rect" id="Node000001" title="RAII wrapper for offline machine translation." alt="" coords="342,14,528,58"/>
+<area shape="rect" id="Node000002" href="$classsherpa__onnx_1_1cxx_1_1MoveOnly.html" title=" " alt="" coords="5,5,294,67"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="309,34,344,36,339,36,310,39"/>
+</map>

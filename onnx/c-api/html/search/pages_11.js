@@ -1,0 +1,27 @@
+var searchData=
+[
+  ['scoped_20c_20api_0',['Stream-scoped C API',['../vad.html#vad_stream_usage',1,'']]],
+  ['sensevoice_1',['SenseVoice',['../offline_asr.html#offline_asr_sense_voice',1,'']]],
+  ['separation_2',['Source Separation',['../source_separation.html',1,'']]],
+  ['sherpa_20onnx_20public_20api_20documentation_3',['sherpa-onnx public API documentation',['../index.html',1,'']]],
+  ['should_20i_20use_4',['Which header should I use?',['../index.html#autotoc_md3',1,'']]],
+  ['silero_20vad_5',['Silero VAD',['../vad.html#vad_silero',1,'']]],
+  ['source_20separation_6',['Source Separation',['../source_separation.html',1,'']]],
+  ['speaker_20diarization_7',['Speaker Diarization',['../speaker_diarization.html',1,'']]],
+  ['speaker_20embedding_20extraction_20and_20management_8',['Speaker Embedding Extraction and Management',['../speaker_embedding.html',1,'']]],
+  ['speaker_20embeddings_9',['Pyannote with speaker embeddings',['../speaker_diarization.html#pyannote_diarization',1,'']]],
+  ['specific_20documentation_10',['Model-specific documentation',['../index.html#autotoc_md2',1,'']]],
+  ['speech_20enhancement_20denoising_11',['Speech Enhancement / Denoising',['../speech_enhancement.html',1,'']]],
+  ['speech_20tts_20models_12',['Text-to-Speech (TTS) Models',['../tts.html',1,'']]],
+  ['spleeter_13',['Spleeter',['../source_separation.html#ss_spleeter',1,'']]],
+  ['spoken_20language_20identification_14',['Spoken Language Identification',['../spoken_language_id.html',1,'']]],
+  ['spotting_15',['Keyword Spotting',['../keyword_spotting.html',1,'']]],
+  ['stream_16',['Translate a stream',['../machine_translation.html#machine_translation_stream',1,'']]],
+  ['stream_20scoped_20c_20api_17',['Stream-scoped C API',['../vad.html#vad_stream_usage',1,'']]],
+  ['streaming_20nemotron_203_18',['Streaming Nemotron 3',['../speaker_diarization.html#online_diarization',1,'']]],
+  ['streaming_20offline_20asr_20models_19',['Non-Streaming (Offline) ASR Models',['../offline_asr.html',1,'']]],
+  ['streaming_20online_20asr_20models_20',['Streaming (Online) ASR Models',['../online_asr.html',1,'']]],
+  ['streaming_20paraformer_21',['Streaming Paraformer',['../online_asr.html#online_asr_paraformer',1,'']]],
+  ['streams_22',['C++ and Python VAD streams',['../vad.html#vad_cpp_streams',1,'']]],
+  ['supertonic_23',['Supertonic',['../tts.html#tts_supertonic',1,'']]]
+];

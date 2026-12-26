@@ -1,0 +1,5 @@
+<map id="sherpa_onnx::cxx::OnlineSpeakerDiarization" name="sherpa_onnx::cxx::OnlineSpeakerDiarization">
+<area shape="rect" id="Node000001" title="Streaming diarizer sharing one model across independent streams." alt="" coords="338,14,523,58"/>
+<area shape="rect" id="Node000002" href="$classsherpa__onnx_1_1cxx_1_1MoveOnly.html" title=" " alt="" coords="5,5,290,67"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="305,34,340,36,335,36,305,39"/>
+</map>

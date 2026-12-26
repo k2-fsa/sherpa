@@ -1,0 +1,518 @@
+<!-- see https://stackoverflow.com/questions/2454577/sphinx-restructuredtext-show-hide-code-snippets -->
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>w2v-BERT 2.0 CTC &mdash; sherpa 1.3 documentation</title>
+      <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
+      <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
+      <link rel="stylesheet" href="../../_static/copybutton.css" type="text/css" />
+      <link rel="stylesheet" href="../../_static/custom.css" type="text/css" />
+      <link rel="stylesheet" href="../../_static/css/user.define.css" type="text/css" />
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
+        <script src="../../_static/jquery.js"></script>
+        <script src="../../_static/underscore.js"></script>
+        <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="../../_static/doctools.js"></script>
+        <script src="../../_static/clipboard.min.js"></script>
+        <script src="../../_static/copybutton.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Pre-trained models" href="../pretrained_models/index.html" />
+    <link rel="prev" title="Google MedASR" href="../medasr/index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+            <a href="../../index.html" class="icon icon-home"> sherpa
+          </a>
+              <div class="version">
+                1.3
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../intro.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../pdf.html">Download pdf</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../social-groups.html">Social groups</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../huggingface/index.html">Run Next-gen Kaldi in your browser</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../pretrained-models.html">Pre-trained models</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">k2-fsa/sherpa</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../sherpa/index.html">sherpa</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">k2-fsa/sherpa-ncnn</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../ncnn/index.html">sherpa-ncnn</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">k2-fsa/sherpa-onnx</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">sherpa-onnx</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/index.html">Tutorials</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../install/index.html">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../faqs/index.html">Frequently Asked Question (FAQs)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../python/index.html">Python</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/index.html">C API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../java-api/index.html">Java API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../javascript-api/index.html">Javascript API (Node-Addon)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../kotlin-api/index.html">Kotlin API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../swift-api/index.html">Swift API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../go-api/index.html">Go API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../rust-api/index.html">Rust API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../csharp-api/index.html">C# API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pascal-api/index.html">Pascal API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../lazarus/index.html">Lazarus</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../wasm/index.html">WebAssembly</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../android/index.html">Android</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../harmony-os/index.html">HarmonyOS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ios/index.html">iOS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../flutter/index.html">Flutter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tauri/index.html">Tauri Desktop Apps</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../websocket/index.html">WebSocket</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../hotwords/index.html">Hotwords (Contextual biasing)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../kws/index.html">Keyword spotting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../punctuation/index.html">Punctuation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../diacritization/index.html">Diacritization (Arabic Tashkeel)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../audio-tagging/index.html">Audio tagging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../spoken-language-identification/index.html">Spoken language identification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../vad/index.html">VAD</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../medasr/index.html">Google MedASR</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">w2v-BERT 2.0 CTC</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#model-format-and-behavior">Model format and behavior</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#quick-start-cli">Quick start (CLI)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#python-api">Python API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#c-api">C API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#exporting-custom-checkpoints">Exporting custom checkpoints</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#configuration-fields">Configuration fields</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#examples">Examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../pretrained_models/index.html">Pre-trained models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pretrained_models/whisper/index.html">Whisper</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../moonshine/index.html">Moonshine</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../omnilingual-asr/index.html">Omnilingual ASR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sense-voice/index.html">SenseVoice</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cohere_transcribe/index.html">Cohere Transcribe</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../funasr-nano/index.html">FunASR Nano</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../qwen3-asr/index.html">Qwen3-ASR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../paraformer/index.html">Paraformer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nemo/index.html">NeMo</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../FireRedAsr/index.html">FireRedAsr</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Dolphin/index.html">Dolphin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../vosk/index.html">Vosk (Kaldi nnet3)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../homophone-replacer/index.html">拼音词组匹配替换</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../speaker-diarization/index.html">Speaker Diarization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../speaker-identification/index.html">Speaker Identification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../speech-enhancement/index.html">Speech enhancement</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../source-separation/index.html">Source separation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../qnn/index.html">Qualcomm NPU (QNN, HTP)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../rknn/index.html">rknn</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../spacemit/index.html">SpacemiT CPUs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ascend/index.html">Ascend NPU (昇腾 NPU)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tts/index.html">Text-to-speech (TTS)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../forced-alignment/index.html">Forced alignment</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Triton</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../triton/overview.html">Triton</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">sherpa</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content style-external-links">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home"></a> &raquo;</li>
+          <li><a href="../index.html">sherpa-onnx</a> &raquo;</li>
+      <li>w2v-BERT 2.0 CTC</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/k2-fsa/sherpa/blob/master/docs/source/onnx/w2v-bert/index.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="w2v-bert-2-0-ctc">
+<span id="onnx-w2v-bert"></span><h1>w2v-BERT 2.0 CTC<a class="headerlink" href="#w2v-bert-2-0-ctc" title="Permalink to this heading"></a></h1>
+<p>This section describes how to use non-streaming w2v-BERT 2.0 CTC models
+(<code class="docutils literal notranslate"><span class="pre">transformers</span></code> <code class="docutils literal notranslate"><span class="pre">Wav2Vec2BertForCTC</span></code>) with <a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx">sherpa-onnx</a>.</p>
+<p>At present, <a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx">sherpa-onnx</a> provides a pre-trained offline Galician int8 CTC
+model exported from <a class="reference external" href="https://huggingface.co/proxectonos/w2v-bert-2.0-gl">proxectonos/w2v-bert-2.0-gl</a>
+(a fine-tune of <a class="reference external" href="https://huggingface.co/facebook/w2v-bert-2.0">facebook/w2v-bert-2.0</a>
+under the Apache-2.0 license):</p>
+<blockquote>
+<div><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">sherpa-onnx-w2v-bert-ctc-gl-int8-2026-11-20</span></code></p></li>
+</ul>
+</div></blockquote>
+<p>Any other Hugging Face or local <code class="docutils literal notranslate"><span class="pre">Wav2Vec2BertForCTC</span></code> checkpoint can be
+exported to ONNX using the scripts in
+<a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/tree/master/scripts/w2v-bert">https://github.com/k2-fsa/sherpa-onnx/tree/master/scripts/w2v-bert</a>.</p>
+<p>The model implementation in <a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx">sherpa-onnx</a> is in</p>
+<blockquote>
+<div><ul class="simple">
+<li><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/blob/master/sherpa-onnx/csrc/offline-w2v-bert-ctc-model.h">https://github.com/k2-fsa/sherpa-onnx/blob/master/sherpa-onnx/csrc/offline-w2v-bert-ctc-model.h</a></p></li>
+</ul>
+</div></blockquote>
+<section id="model-format-and-behavior">
+<h2>Model format and behavior<a class="headerlink" href="#model-format-and-behavior" title="Permalink to this heading"></a></h2>
+<p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx">sherpa-onnx</a> computes 80-dimensional Kaldi filterbank features per 10 ms on
+16 kHz audio (inputs at other sample rates are resampled automatically),
+normalizes each bin to zero mean and unit variance per utterance, and stacks
+pairs of consecutive frames into 160-dimensional rows matching
+<code class="docutils literal notranslate"><span class="pre">SeamlessM4TFeatureExtractor</span></code>.</p>
+<blockquote>
+<div><ul class="simple">
+<li><p><strong>Export version</strong>: models must be exported with
+<code class="docutils literal notranslate"><span class="pre">scripts/w2v-bert/export_onnx.py</span></code> (metadata <code class="docutils literal notranslate"><span class="pre">model_type</span> <span class="pre">=</span> <span class="pre">w2v-bert-ctc</span></code>
+and <code class="docutils literal notranslate"><span class="pre">version</span> <span class="pre">&gt;=</span> <span class="pre">2</span></code>, which applies log-softmax inside the graph; version 1
+exports with unnormalized logits are rejected at load time).</p></li>
+<li><p><strong>FP32 vs int8</strong>: <code class="docutils literal notranslate"><span class="pre">model.onnx</span></code> (fp32) stores external weights in
+<code class="docutils literal notranslate"><span class="pre">model.weights</span></code>, which must stay in the same directory as <code class="docutils literal notranslate"><span class="pre">model.onnx</span></code>;
+batch decoding produces the same output per utterance as decoding each
+stream alone. <code class="docutils literal notranslate"><span class="pre">model.int8.onnx</span></code> dynamically quantizes MatMul weights to
+uint8 in a single file; because activations are quantized across the batch,
+batch decoding can differ slightly from single-stream decoding.</p></li>
+<li><p><strong>Short inputs</strong>: audio shorter than 35 ms produces zero stacked feature
+rows. When every stream in a batch has zero stacked rows (including a
+single short stream), inference is skipped and each stream receives an
+empty recognition result (for audio shorter than one 25 ms frame in
+assertion-enabled builds, use a build containing
+<a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/pull/4297">sherpa-onnx PR #4297</a>
+/ commit <a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/commit/b6482150a1e91f5ffa589224183188abfe9baeb5">b648215</a>
+or later). When a short stream is batched with longer streams,
+<code class="docutils literal notranslate"><span class="pre">PadSequence</span></code> pads it with <code class="docutils literal notranslate"><span class="pre">-23.025850929940457</span></code> and the model masks
+padded positions using sequence lengths (with <code class="docutils literal notranslate"><span class="pre">model.int8.onnx</span></code>, dynamic
+activation quantization still sees the padded batch).</p></li>
+<li><p><strong>Decoding</strong>: <code class="docutils literal notranslate"><span class="pre">greedy_search</span></code> is supported (and optional CTC FST
+decoding when <code class="docutils literal notranslate"><span class="pre">ctc_fst_decoder_config.graph</span></code> is configured).</p></li>
+</ul>
+</div></blockquote>
+</section>
+<section id="quick-start-cli">
+<h2>Quick start (CLI)<a class="headerlink" href="#quick-start-cli" title="Permalink to this heading"></a></h2>
+<p>Download and extract the pre-trained int8 model:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>wget<span class="w"> </span>https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-w2v-bert-ctc-gl-int8-2026-11-20.tar.bz2
+tar<span class="w"> </span>xvf<span class="w"> </span>sherpa-onnx-w2v-bert-ctc-gl-int8-2026-11-20.tar.bz2
+rm<span class="w"> </span>sherpa-onnx-w2v-bert-ctc-gl-int8-2026-11-20.tar.bz2
+</pre></div>
+</div>
+<p>Run <code class="docutils literal notranslate"><span class="pre">sherpa-onnx-offline</span></code> from the directory where the archive was extracted
+(adjust <code class="docutils literal notranslate"><span class="pre">/path/to/sherpa-onnx/build/bin/sherpa-onnx-offline</span></code> to match your
+build):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>/path/to/sherpa-onnx/build/bin/sherpa-onnx-offline<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--w2v-bert-ctc<span class="o">=</span>./sherpa-onnx-w2v-bert-ctc-gl-int8-2026-11-20/model.int8.onnx<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--tokens<span class="o">=</span>./sherpa-onnx-w2v-bert-ctc-gl-int8-2026-11-20/tokens.txt<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>./sherpa-onnx-w2v-bert-ctc-gl-int8-2026-11-20/test_wavs/0.wav<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>./sherpa-onnx-w2v-bert-ctc-gl-int8-2026-11-20/test_wavs/1.wav<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>./sherpa-onnx-w2v-bert-ctc-gl-int8-2026-11-20/test_wavs/2.wav<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>./sherpa-onnx-w2v-bert-ctc-gl-int8-2026-11-20/test_wavs/3.wav
+</pre></div>
+</div>
+<p>You should see output similar to the following:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>sherpa-onnx/csrc/parse-options.cc:Read:379 /path/to/sherpa-onnx/build/bin/sherpa-onnx-offline --w2v-bert-ctc=./sherpa-onnx-w2v-bert-ctc-gl-int8-2026-11-20/model.int8.onnx --tokens=./sherpa-onnx-w2v-bert-ctc-gl-int8-2026-11-20/tokens.txt ./sherpa-onnx-w2v-bert-ctc-gl-int8-2026-11-20/test_wavs/0.wav ./sherpa-onnx-w2v-bert-ctc-gl-int8-2026-11-20/test_wavs/1.wav ./sherpa-onnx-w2v-bert-ctc-gl-int8-2026-11-20/test_wavs/2.wav ./sherpa-onnx-w2v-bert-ctc-gl-int8-2026-11-20/test_wavs/3.wav
+
+OfflineRecognizerConfig(feat_config=FeatureExtractorConfig(sampling_rate=16000, feature_dim=80, low_freq=20, high_freq=-400, dither=0, normalize_samples=True, snip_edges=False, is_mfcc=False, num_ceps=13, use_energy=True), model_config=OfflineModelConfig(transducer=OfflineTransducerModelConfig(encoder_filename="", decoder_filename="", joiner_filename=""), paraformer=OfflineParaformerModelConfig(model=""), nemo_ctc=OfflineNemoEncDecCtcModelConfig(model=""), whisper=OfflineWhisperModelConfig(encoder="", decoder="", language="", task="transcribe", tail_paddings=-1, enable_token_timestamps=False, enable_segment_timestamps=False, ), fire_red_asr=OfflineFireRedAsrModelConfig(encoder="", decoder=""), tdnn=OfflineTdnnModelConfig(model=""), zipformer_ctc=OfflineZipformerCtcModelConfig(model=""), wenet_ctc=OfflineWenetCtcModelConfig(model=""), sense_voice=OfflineSenseVoiceModelConfig(model="", language="auto", use_itn=False), moonshine=OfflineMoonshineModelConfig(preprocessor="", encoder="", uncached_decoder="", cached_decoder="", merged_decoder="", decoder="", ), dolphin=OfflineDolphinModelConfig(model=""), canary=OfflineCanaryModelConfig(encoder="", decoder="", src_lang="", tgt_lang="", use_pnc=True), cohere_transcribe=OfflineCohereTranscribeModelConfig(encoder="", decoder="", language="", use_punct=True, use_itn=True), omnilingual=OfflineOmnilingualAsrCtcModelConfig(model=""), funasr_nano=OfflineFunASRNanoModelConfig(encoder_adaptor="", llm="", embedding="", tokenizer="", system_prompt="You are a helpful assistant.", user_prompt="语音转写：", max_new_tokens=512, temperature=1e-06, top_p=0.8, seed=42, language="", itn=True, hotwords=""), medasr=OfflineMedAsrCtcModelConfig(model=""), fire_red_asr_ctc=OfflineFireRedAsrCtcModelConfig(model=""), qwen3_asr=OfflineQwen3ASRModelConfig(conv_frontend="", encoder="", decoder="", tokenizer="", hotwords="", max_total_len=512, max_new_tokens=128, temperature=1e-06, top_p=0.8, seed=42), w2v_bert_ctc=OfflineW2vBertCtcModelConfig(model="./sherpa-onnx-w2v-bert-ctc-gl-int8-2026-11-20/model.int8.onnx"), kaldi=KaldiModelConfig(model_dir=""), telespeech_ctc="", tokens="./sherpa-onnx-w2v-bert-ctc-gl-int8-2026-11-20/tokens.txt", num_threads=2, debug=False, provider="cpu", model_type="", modeling_unit="cjkchar", bpe_vocab=""), lm_config=OfflineLMConfig(model="", scale=0.5, lodr_scale=0.01, lodr_fst="", lodr_backoff_id=-1), ctc_fst_decoder_config=OfflineCtcFstDecoderConfig(graph="", max_active=3000), decoding_method="greedy_search", max_active_paths=4, hotwords_file="", hotwords_score=1.5, blank_penalty=0, rule_fsts="", rule_fars="", hr=HomophoneReplacerConfig(lexicon="", rule_fsts=""))
+Creating recognizer ...
+recognizer created in 1.608 s
+Started
+Done!
+
+./sherpa-onnx-w2v-bert-ctc-gl-int8-2026-11-20/test_wavs/0.wav
+{"lang": "", "lang_probs": [], "emotion": "", "event": "", "text": "como as plumas dos dinosaurios non teñen un canon ben desenvolvido chamado rakis pero si outras características propias das plumas barbas e e bárbulas os investigadores deduciron que o rakis probablemente representa unha evolución posterior a esas outras características", "timestamps": [0.00, 0.08, 0.12, 0.16, 0.20, 0.24, 0.28, 0.32, 0.36, 0.40, 0.44, 0.48, 0.52, 0.56, 0.60, 0.64, 0.72, 0.76, 0.80, 0.84, 0.88, 0.92, 0.96, 1.00, 1.04, 1.08, 1.12, 1.20, 1.24, 1.28, 1.32, 1.36, 1.40, 1.44, 1.48, 1.52, 1.56, 1.60, 1.64, 1.68, 1.72, 1.76, 1.84, 1.88, 1.92, 1.96, 2.00, 2.04, 2.08, 2.12, 2.16, 2.24, 2.28, 2.32, 2.36, 2.40, 2.44, 2.52, 2.56, 2.60, 2.68, 2.72, 2.76, 2.80, 2.88, 2.92, 2.96, 3.28, 3.32, 3.36, 3.44, 3.48, 3.52, 3.60, 3.64, 3.72, 3.80, 3.92, 4.00, 4.08, 4.16, 4.20, 4.24, 4.28, 4.32, 4.36, 4.44, 4.48, 4.52, 4.60, 4.64, 4.68, 4.72, 4.76, 4.80, 4.88, 4.92, 4.96, 5.00, 5.04, 5.08, 5.12, 5.20, 5.24, 5.28, 5.32, 5.36, 5.44, 5.48, 5.52, 5.56, 5.60, 5.64, 5.68, 5.72, 5.76, 5.80, 5.88, 5.92, 5.96, 6.00, 6.04, 6.08, 6.12, 6.16, 6.24, 6.28, 6.32, 6.36, 6.40, 6.44, 6.52, 6.56, 6.60, 6.68, 6.72, 6.80, 6.84, 6.88, 6.92, 7.40, 7.48, 7.56, 7.60, 7.64, 7.72, 7.76, 7.84, 7.92, 7.96, 8.00, 8.12, 8.20, 8.24, 8.28, 8.32, 8.40, 8.44, 8.48, 8.52, 8.60, 8.64, 8.68, 8.72, 8.76, 8.80, 8.84, 8.92, 8.96, 9.00, 9.04, 9.08, 9.12, 9.16, 9.20, 9.24, 9.32, 9.36, 9.40, 9.44, 9.48, 9.52, 9.56, 9.60, 9.68, 9.76, 9.80, 9.88, 9.96, 10.00, 10.04, 10.08, 10.12, 10.16, 10.24, 10.28, 10.32, 10.36, 10.40, 10.44, 10.48, 10.52, 10.56, 10.60, 10.64, 10.68, 10.72, 10.76, 10.80, 10.88, 10.92, 10.96, 11.00, 11.04, 11.08, 11.12, 11.16, 11.20, 11.24, 11.28, 11.36, 11.40, 11.44, 11.48, 11.52, 11.56, 11.60, 11.68, 11.72, 11.76, 11.80, 11.84, 11.88, 11.92, 11.96, 12.00, 12.04, 12.12, 12.16, 12.20, 12.24, 12.28, 12.32, 12.40, 12.44, 12.48, 12.52, 12.60, 12.64, 12.72, 12.76, 12.80, 12.88, 12.92, 12.96, 13.00, 13.04, 13.08, 13.16, 13.20, 13.24, 13.32, 13.36, 13.40, 13.44, 13.52, 13.56, 13.60, 13.68, 13.72], "durations": [], "tokens":["c", "o", "m", "o", " ", "a", "s", " ", "p", "l", "u", "m", "a", "s", " ", "d", "o", "s", " ", "d", "i", "n", "o", "s", "a", "u", "r", "i", "o", "s", " ", "n", "o", "n", " ", "t", "e", "ñ", "e", "n", " ", "u", "n", " ", "c", "a", "n", "o", "n", " ", "b", "e", "n", " ", "d", "e", "s", "e", "n", "v", "o", "l", "v", "i", "d", "o", " ", "c", "h", "a", "m", "a", "d", "o", " ", "r", "a", "k", "i", "s", " ", "p", "e", "r", "o", " ", "s", "i", " ", "o", "u", "t", "r", "a", "s", " ", "c", "a", "r", "a", "c", "t", "e", "r", "í", "s", "t", "i", "c", "a", "s", " ", "p", "r", "o", "p", "i", "a", "s", " ", "d", "a", "s", " ", "p", "l", "u", "m", "a", "s", " ", "b", "a", "r", "b", "a", "s", " ", "e", " ", "e", " ", "b", "á", "r", "b", "u", "l", "a", "s", " ", "o", "s", " ", "i", "n", "v", "e", "s", "t", "i", "g", "a", "d", "o", "r", "e", "s", " ", "d", "e", "d", "u", "c", "i", "r", "o", "n", " ", "q", "u", "e", " ", "o", " ", "r", "a", "k", "i", "s", " ", "p", "r", "o", "b", "a", "b", "l", "e", "m", "e", "n", "t", "e", " ", "r", "e", "p", "r", "e", "s", "e", "n", "t", "a", " ", "u", "n", "h", "a", " ", "e", "v", "o", "l", "u", "c", "i", "ó", "n", " ", "p", "o", "s", "t", "e", "r", "i", "o", "r", " ", "a", " ", "e", "s", "a", "s", " ", "o", "u", "t", "r", "a", "s", " ", "c", "a", "r", "a", "c", "t", "e", "r", "í", "s", "t", "i", "c", "a", "s"], "ys_log_probs": [], "words": []}
+----
+./sherpa-onnx-w2v-bert-ctc-gl-int8-2026-11-20/test_wavs/1.wav
+{"lang": "", "lang_probs": [], "emotion": "", "event": "", "text": "lamentablemente estudar o fluxo de tráfico resulta difícil porque non se pode predicir o comportamento dos condutores cunha certeza do cen por cen", "timestamps": [0.52, 0.56, 0.64, 0.68, 0.72, 0.80, 0.84, 0.92, 0.96, 1.00, 1.04, 1.08, 1.16, 1.20, 1.24, 1.32, 1.48, 1.52, 1.60, 1.64, 1.68, 1.72, 1.80, 1.84, 1.88, 1.92, 2.00, 2.04, 2.08, 2.12, 2.16, 2.24, 2.28, 2.32, 2.36, 2.44, 2.48, 2.52, 2.56, 2.60, 2.68, 2.72, 2.76, 2.84, 2.88, 2.92, 2.96, 3.00, 3.08, 3.12, 3.16, 3.20, 3.24, 3.32, 3.36, 3.40, 3.44, 3.48, 3.56, 3.60, 3.64, 3.68, 3.76, 3.80, 3.84, 3.88, 3.92, 3.96, 4.00, 4.08, 4.12, 4.16, 4.20, 4.24, 4.28, 4.32, 4.40, 4.44, 4.48, 4.52, 4.56, 4.64, 4.68, 4.72, 4.76, 4.80, 4.88, 4.92, 4.96, 5.04, 5.08, 5.12, 5.16, 5.20, 5.24, 5.28, 5.32, 5.36, 5.40, 5.44, 5.52, 5.56, 5.60, 5.64, 5.68, 5.76, 5.80, 5.84, 5.88, 5.92, 6.00, 6.04, 6.12, 6.16, 6.24, 6.28, 6.32, 6.36, 6.44, 6.48, 6.52, 6.60, 6.64, 6.68, 6.76, 6.80, 6.88, 6.92, 6.96, 7.04, 7.08, 7.12, 7.20, 7.24, 7.32, 7.36, 7.44, 7.48, 7.56, 7.60, 7.64, 7.68, 7.76, 7.84, 7.88, 7.96], "durations": [], "tokens":["l", "a", "m", "e", "n", "t", "a", "b", "l", "e", "m", "e", "n", "t", "e", " ", "e", "s", "t", "u", "d", "a", "r", " ", "o", " ", "f", "l", "u", "x", "o", " ", "d", "e", " ", "t", "r", "á", "f", "i", "c", "o", " ", "r", "e", "s", "u", "l", "t", "a", " ", "d", "i", "f", "í", "c", "i", "l", " ", "p", "o", "r", "q", "u", "e", " ", "n", "o", "n", " ", "s", "e", " ", "p", "o", "d", "e", " ", "p", "r", "e", "d", "i", "c", "i", "r", " ", "o", " ", "c", "o", "m", "p", "o", "r", "t", "a", "m", "e", "n", "t", "o", " ", "d", "o", "s", " ", "c", "o", "n", "d", "u", "t", "o", "r", "e", "s", " ", "c", "u", "n", "h", "a", " ", "c", "e", "r", "t", "e", "z", "a", " ", "d", "o", " ", "c", "e", "n", " ", "p", "o", "r", " ", "c", "e", "n"], "ys_log_probs": [], "words": []}
+----
+./sherpa-onnx-w2v-bert-ctc-gl-int8-2026-11-20/test_wavs/2.wav
+{"lang": "", "lang_probs": [], "emotion": "", "event": "", "text": "non puido tomar a medicación que precisa por soportar para soportar a dor posto que está prohibida nos xogos", "timestamps": [0.24, 0.28, 0.32, 0.36, 0.44, 0.48, 0.52, 0.56, 0.60, 0.64, 0.72, 0.76, 0.80, 0.84, 0.88, 0.92, 1.00, 1.04, 1.08, 1.12, 1.16, 1.20, 1.28, 1.32, 1.36, 1.40, 1.44, 1.48, 1.56, 1.60, 1.64, 1.68, 1.72, 1.76, 1.84, 1.88, 1.92, 1.96, 2.04, 2.08, 2.12, 2.20, 2.24, 2.28, 2.32, 2.40, 2.48, 2.56, 2.60, 2.68, 2.76, 2.80, 2.84, 2.92, 3.12, 3.16, 3.20, 3.28, 3.32, 3.36, 3.44, 3.48, 3.52, 3.56, 3.64, 3.68, 3.72, 3.76, 3.84, 3.88, 3.92, 4.00, 4.04, 4.08, 4.16, 4.20, 4.24, 4.28, 4.36, 4.40, 4.44, 4.48, 4.52, 4.56, 4.60, 4.64, 4.72, 4.76, 4.80, 4.84, 4.88, 4.92, 4.96, 5.00, 5.08, 5.12, 5.16, 5.20, 5.24, 5.32, 5.36, 5.40, 5.44, 5.52, 5.56, 5.60, 5.64, 5.72], "durations": [], "tokens":["n", "o", "n", " ", "p", "u", "i", "d", "o", " ", "t", "o", "m", "a", "r", " ", "a", " ", "m", "e", "d", "i", "c", "a", "c", "i", "ó", "n", " ", "q", "u", "e", " ", "p", "r", "e", "c", "i", "s", "a", " ", "p", "o", "r", " ", "s", "o", "p", "o", "r", "t", "a", "r", " ", "p", "a", "r", "a", " ", "s", "o", "p", "o", "r", "t", "a", "r", " ", "a", " ", "d", "o", "r", " ", "p", "o", "s", "t", "o", " ", "q", "u", "e", " ", "e", "s", "t", "á", " ", "p", "r", "o", "h", "i", "b", "i", "d", "a", " ", "n", "o", "s", " ", "x", "o", "g", "o", "s"], "ys_log_probs": [], "words": []}
+----
+./sherpa-onnx-w2v-bert-ctc-gl-int8-2026-11-20/test_wavs/3.wav
+{"lang": "", "lang_probs": [], "emotion": "", "event": "", "text": "as plantas producen oxíxeno que os humanos respiramos e absorben dióxido de carbono que podemos exalar é dicir expulsar polo alento", "timestamps": [0.96, 1.00, 1.08, 1.12, 1.16, 1.20, 1.28, 1.32, 1.36, 1.40, 1.44, 1.48, 1.52, 1.56, 1.64, 1.68, 1.72, 1.76, 1.80, 1.88, 1.92, 2.00, 2.04, 2.08, 2.12, 2.16, 2.20, 2.28, 2.32, 2.36, 2.40, 2.44, 2.48, 2.52, 2.56, 2.60, 2.64, 2.68, 2.72, 2.76, 2.80, 2.84, 2.88, 2.92, 2.96, 3.00, 3.08, 3.12, 3.16, 3.20, 3.24, 3.28, 3.32, 3.36, 3.40, 3.44, 3.48, 3.52, 3.60, 3.64, 3.68, 3.72, 3.76, 3.80, 3.88, 3.92, 3.96, 4.00, 4.04, 4.12, 4.16, 4.20, 4.24, 4.28, 4.32, 4.36, 4.40, 4.44, 4.48, 4.56, 4.60, 4.64, 4.68, 4.72, 4.76, 4.80, 4.84, 4.88, 4.92, 4.96, 5.00, 5.04, 5.12, 5.16, 5.20, 5.24, 5.28, 5.36, 5.40, 5.48, 5.52, 5.56, 5.60, 5.64, 5.68, 5.72, 5.76, 5.84, 5.88, 5.92, 5.96, 6.04, 6.12, 6.16, 6.20, 6.24, 6.28, 6.36, 6.40, 6.44, 6.52, 6.56, 6.60, 6.64, 6.68, 6.76, 6.80, 6.84, 6.92, 6.96, 7.04], "durations": [], "tokens":["a", "s", " ", "p", "l", "a", "n", "t", "a", "s", " ", "p", "r", "o", "d", "u", "c", "e", "n", " ", "o", "x", "í", "x", "e", "n", "o", " ", "q", "u", "e", " ", "o", "s", " ", "h", "u", "m", "a", "n", "o", "s", " ", "r", "e", "s", "p", "i", "r", "a", "m", "o", "s", " ", "e", " ", "a", "b", "s", "o", "r", "b", "e", "n", " ", "d", "i", "ó", "x", "i", "d", "o", " ", "d", "e", " ", "c", "a", "r", "b", "o", "n", "o", " ", "q", "u", "e", " ", "p", "o", "d", "e", "m", "o", "s", " ", "e", "x", "a", "l", "a", "r", " ", "é", " ", "d", "i", "c", "i", "r", " ", "e", "x", "p", "u", "l", "s", "a", "r", " ", "p", "o", "l", "o", " ", "a", "l", "e", "n", "t", "o"], "ys_log_probs": [], "words": []}
+----
+num threads: 2
+decoding method: greedy_search
+Elapsed seconds: 25.699 s
+Real time factor (RTF): 25.699 / 38.640 = 0.665
+</pre></div>
+</div>
+</section>
+<section id="python-api">
+<h2>Python API<a class="headerlink" href="#python-api" title="Permalink to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">OfflineRecognizer.from_w2v_bert_ctc()</span></code> requires a <a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx">sherpa-onnx</a> build
+containing <a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/pull/4263">sherpa-onnx PR #4263</a>
+(commit <a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/commit/e791a2e0f801c88a9eeabc6bcbdec13e1088cda4">e791a2e</a>
+or later; <code class="docutils literal notranslate"><span class="pre">v2.0.3</span></code> and earlier wheels do not include it). Install a release
+newer than <code class="docutils literal notranslate"><span class="pre">v2.0.3</span></code> once published, or build and install the Python package
+from source (see Method 4 in <a class="reference internal" href="../python/install.html#install-sherpa-onnx-python"><span class="std std-ref">Install the Python Package</span></a>), along with
+<code class="docutils literal notranslate"><span class="pre">soundfile</span></code> (<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">soundfile</span></code>). After downloading and extracting
+<code class="docutils literal notranslate"><span class="pre">sherpa-onnx-w2v-bert-ctc-gl-int8-2026-11-20.tar.bz2</span></code>, decode files with
+<code class="docutils literal notranslate"><span class="pre">OfflineRecognizer.from_w2v_bert_ctc()</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sherpa_onnx</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">soundfile</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sf</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">load_audio</span><span class="p">(</span><span class="n">filename</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+    <span class="n">audio</span><span class="p">,</span> <span class="n">sample_rate</span> <span class="o">=</span> <span class="n">sf</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="s2">"float32"</span><span class="p">,</span> <span class="n">always_2d</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">ascontiguousarray</span><span class="p">(</span><span class="n">audio</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]),</span> <span class="n">sample_rate</span>
+
+
+<span class="n">d</span> <span class="o">=</span> <span class="s2">"./sherpa-onnx-w2v-bert-ctc-gl-int8-2026-11-20"</span>
+<span class="n">recognizer</span> <span class="o">=</span> <span class="n">sherpa_onnx</span><span class="o">.</span><span class="n">OfflineRecognizer</span><span class="o">.</span><span class="n">from_w2v_bert_ctc</span><span class="p">(</span>
+    <span class="n">model</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">d</span><span class="si">}</span><span class="s2">/model.int8.onnx"</span><span class="p">,</span>
+    <span class="n">tokens</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">d</span><span class="si">}</span><span class="s2">/tokens.txt"</span><span class="p">,</span>
+    <span class="n">num_threads</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+    <span class="n">decoding_method</span><span class="o">=</span><span class="s2">"greedy_search"</span><span class="p">,</span>
+    <span class="n">provider</span><span class="o">=</span><span class="s2">"cpu"</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">samples</span><span class="p">,</span> <span class="n">sample_rate</span> <span class="o">=</span> <span class="n">load_audio</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">d</span><span class="si">}</span><span class="s2">/test_wavs/0.wav"</span><span class="p">)</span>
+<span class="n">stream</span> <span class="o">=</span> <span class="n">recognizer</span><span class="o">.</span><span class="n">create_stream</span><span class="p">()</span>
+<span class="n">stream</span><span class="o">.</span><span class="n">accept_waveform</span><span class="p">(</span><span class="n">sample_rate</span><span class="o">=</span><span class="n">sample_rate</span><span class="p">,</span> <span class="n">waveform</span><span class="o">=</span><span class="n">samples</span><span class="p">)</span>
+<span class="n">recognizer</span><span class="o">.</span><span class="n">decode_stream</span><span class="p">(</span><span class="n">stream</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">stream</span><span class="o">.</span><span class="n">result</span><span class="o">.</span><span class="n">text</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>You can also run the upstream Python example directly from the directory where
+<code class="docutils literal notranslate"><span class="pre">sherpa-onnx-w2v-bert-ctc-gl-int8-2026-11-20</span></code> was extracted:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="o">[</span><span class="w"> </span>-d<span class="w"> </span>sherpa-onnx<span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">||</span><span class="w"> </span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/k2-fsa/sherpa-onnx
+python3<span class="w"> </span>./sherpa-onnx/python-api-examples/offline-w2v-bert-ctc-decode-files.py
+</pre></div>
+</div>
+</section>
+<section id="c-api">
+<h2>C API<a class="headerlink" href="#c-api" title="Permalink to this heading"></a></h2>
+<p>See <a class="reference internal" href="../c-api/index.html#sherpa-onnx-c-api"><span class="std std-ref">C API</span></a> for building the C API library. Set
+<code class="docutils literal notranslate"><span class="pre">recognizer_config.model_config.w2v_bert_ctc.model</span></code> and
+<code class="docutils literal notranslate"><span class="pre">recognizer_config.model_config.tokens</span></code>:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdint.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;string.h&gt;</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"sherpa-onnx/c-api/c-api.h"</span>
+
+<span class="kt">int32_t</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">wav_filename</span><span class="w"> </span><span class="o">=</span>
+<span class="w">      </span><span class="s">"./sherpa-onnx-w2v-bert-ctc-gl-int8-2026-11-20/test_wavs/0.wav"</span><span class="p">;</span>
+
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="n">SherpaOnnxWave</span><span class="w"> </span><span class="o">*</span><span class="n">wave</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SherpaOnnxReadWave</span><span class="p">(</span><span class="n">wav_filename</span><span class="p">);</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">wave</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">NULL</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">fprintf</span><span class="p">(</span><span class="n">stderr</span><span class="p">,</span><span class="w"> </span><span class="s">"Failed to read %s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">wav_filename</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="n">SherpaOnnxOfflineRecognizerConfig</span><span class="w"> </span><span class="n">config</span><span class="p">;</span>
+<span class="w">  </span><span class="n">memset</span><span class="p">(</span><span class="o">&amp;</span><span class="n">config</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">config</span><span class="p">));</span>
+<span class="w">  </span><span class="n">config</span><span class="p">.</span><span class="n">decoding_method</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"greedy_search"</span><span class="p">;</span>
+<span class="w">  </span><span class="n">config</span><span class="p">.</span><span class="n">model_config</span><span class="p">.</span><span class="n">num_threads</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">  </span><span class="n">config</span><span class="p">.</span><span class="n">model_config</span><span class="p">.</span><span class="n">provider</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"cpu"</span><span class="p">;</span>
+<span class="w">  </span><span class="n">config</span><span class="p">.</span><span class="n">model_config</span><span class="p">.</span><span class="n">tokens</span><span class="w"> </span><span class="o">=</span>
+<span class="w">      </span><span class="s">"./sherpa-onnx-w2v-bert-ctc-gl-int8-2026-11-20/tokens.txt"</span><span class="p">;</span>
+<span class="w">  </span><span class="n">config</span><span class="p">.</span><span class="n">model_config</span><span class="p">.</span><span class="n">w2v_bert_ctc</span><span class="p">.</span><span class="n">model</span><span class="w"> </span><span class="o">=</span>
+<span class="w">      </span><span class="s">"./sherpa-onnx-w2v-bert-ctc-gl-int8-2026-11-20/model.int8.onnx"</span><span class="p">;</span>
+
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="n">SherpaOnnxOfflineRecognizer</span><span class="w"> </span><span class="o">*</span><span class="n">recognizer</span><span class="w"> </span><span class="o">=</span>
+<span class="w">      </span><span class="n">SherpaOnnxCreateOfflineRecognizer</span><span class="p">(</span><span class="o">&amp;</span><span class="n">config</span><span class="p">);</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">recognizer</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">NULL</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">fprintf</span><span class="p">(</span><span class="n">stderr</span><span class="p">,</span><span class="w"> </span><span class="s">"Failed to create offline recognizer</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">SherpaOnnxFreeWave</span><span class="p">(</span><span class="n">wave</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="n">SherpaOnnxOfflineStream</span><span class="w"> </span><span class="o">*</span><span class="n">stream</span><span class="w"> </span><span class="o">=</span>
+<span class="w">      </span><span class="n">SherpaOnnxCreateOfflineStream</span><span class="p">(</span><span class="n">recognizer</span><span class="p">);</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">stream</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">NULL</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">fprintf</span><span class="p">(</span><span class="n">stderr</span><span class="p">,</span><span class="w"> </span><span class="s">"Failed to create offline stream</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">SherpaOnnxDestroyOfflineRecognizer</span><span class="p">(</span><span class="n">recognizer</span><span class="p">);</span>
+<span class="w">    </span><span class="n">SherpaOnnxFreeWave</span><span class="p">(</span><span class="n">wave</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="n">SherpaOnnxAcceptWaveformOffline</span><span class="p">(</span><span class="n">stream</span><span class="p">,</span><span class="w"> </span><span class="n">wave</span><span class="o">-&gt;</span><span class="n">sample_rate</span><span class="p">,</span><span class="w"> </span><span class="n">wave</span><span class="o">-&gt;</span><span class="n">samples</span><span class="p">,</span>
+<span class="w">                                  </span><span class="n">wave</span><span class="o">-&gt;</span><span class="n">num_samples</span><span class="p">);</span>
+<span class="w">  </span><span class="n">SherpaOnnxDecodeOfflineStream</span><span class="p">(</span><span class="n">recognizer</span><span class="p">,</span><span class="w"> </span><span class="n">stream</span><span class="p">);</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="n">SherpaOnnxOfflineRecognizerResult</span><span class="w"> </span><span class="o">*</span><span class="n">result</span><span class="w"> </span><span class="o">=</span>
+<span class="w">      </span><span class="n">SherpaOnnxGetOfflineStreamResult</span><span class="p">(</span><span class="n">stream</span><span class="p">);</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">result</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">NULL</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">fprintf</span><span class="p">(</span><span class="n">stderr</span><span class="p">,</span><span class="w"> </span><span class="s">"Failed to get recognition result</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">SherpaOnnxDestroyOfflineStream</span><span class="p">(</span><span class="n">stream</span><span class="p">);</span>
+<span class="w">    </span><span class="n">SherpaOnnxDestroyOfflineRecognizer</span><span class="p">(</span><span class="n">recognizer</span><span class="p">);</span>
+<span class="w">    </span><span class="n">SherpaOnnxFreeWave</span><span class="p">(</span><span class="n">wave</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="n">fprintf</span><span class="p">(</span><span class="n">stdout</span><span class="p">,</span><span class="w"> </span><span class="s">"Decoded text: %s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">result</span><span class="o">-&gt;</span><span class="n">text</span><span class="p">);</span>
+
+<span class="w">  </span><span class="n">SherpaOnnxDestroyOfflineRecognizerResult</span><span class="p">(</span><span class="n">result</span><span class="p">);</span>
+<span class="w">  </span><span class="n">SherpaOnnxDestroyOfflineStream</span><span class="p">(</span><span class="n">stream</span><span class="p">);</span>
+<span class="w">  </span><span class="n">SherpaOnnxDestroyOfflineRecognizer</span><span class="p">(</span><span class="n">recognizer</span><span class="p">);</span>
+<span class="w">  </span><span class="n">SherpaOnnxFreeWave</span><span class="p">(</span><span class="n">wave</span><span class="p">);</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="exporting-custom-checkpoints">
+<h2>Exporting custom checkpoints<a class="headerlink" href="#exporting-custom-checkpoints" title="Permalink to this heading"></a></h2>
+<p>To export any Hugging Face or local <code class="docutils literal notranslate"><span class="pre">Wav2Vec2BertForCTC</span></code> model (use Python
+3.11 or 3.12, matching the pinned <code class="docutils literal notranslate"><span class="pre">torch==2.6.*</span></code> and <code class="docutils literal notranslate"><span class="pre">onnxruntime==1.31.1</span></code>
+wheels):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="o">[</span><span class="w"> </span>-d<span class="w"> </span>sherpa-onnx<span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">||</span><span class="w"> </span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/k2-fsa/sherpa-onnx
+<span class="nb">cd</span><span class="w"> </span>sherpa-onnx/scripts/w2v-bert
+pip<span class="w"> </span>install<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--extra-index-url<span class="w"> </span>https://download.pytorch.org/whl/cpu<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s2">"torch==2.6.*"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s2">"transformers==4.57.*"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="nv">onnx</span><span class="o">==</span><span class="m">1</span>.23.2<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="nv">onnxruntime</span><span class="o">==</span><span class="m">1</span>.31.1<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>onnxscript<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s2">"numpy&lt;2"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="nv">pyarrow</span><span class="o">==</span><span class="m">17</span>.0.0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>kaldi-native-fbank<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>soundfile
+python3<span class="w"> </span>./export_onnx.py<span class="w"> </span>--model-id<span class="w"> </span>&lt;hf-repo-or-local-dir&gt;
+</pre></div>
+</div>
+<p>This writes <code class="docutils literal notranslate"><span class="pre">model.onnx</span></code> (paired with <code class="docutils literal notranslate"><span class="pre">model.weights</span></code>),
+<code class="docutils literal notranslate"><span class="pre">model.int8.onnx</span></code>, and <code class="docutils literal notranslate"><span class="pre">tokens.txt</span></code> to the current directory. See
+<a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/blob/master/scripts/w2v-bert/README.md">https://github.com/k2-fsa/sherpa-onnx/blob/master/scripts/w2v-bert/README.md</a>
+for end-to-end export and verification with <code class="docutils literal notranslate"><span class="pre">./run.sh</span></code>.</p>
+</section>
+<section id="configuration-fields">
+<h2>Configuration fields<a class="headerlink" href="#configuration-fields" title="Permalink to this heading"></a></h2>
+<p>The command-line flag is <code class="docutils literal notranslate"><span class="pre">--w2v-bert-ctc</span></code>. The corresponding model
+configuration field under <code class="docutils literal notranslate"><span class="pre">OfflineModelConfig</span></code> in each language binding is:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>API</p></th>
+<th class="head"><p>Model config field</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>C, C++, Python, Rust, Swift (C struct field)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">w2v_bert_ctc</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Dart / Flutter, JavaScript / WebAssembly / HarmonyOS, Kotlin, Swift (helper parameter)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">w2vBertCtc</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>.NET, Go, Pascal</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">W2vBertCtc</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Java (builder)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">setW2vBertCtc(OfflineW2vBertCtcModelConfig)</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="examples">
+<h2>Examples<a class="headerlink" href="#examples" title="Permalink to this heading"></a></h2>
+<p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx">sherpa-onnx</a> provides w2v-BERT 2.0 CTC examples across language bindings:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>C: <a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/blob/master/c-api-examples/w2v-bert-ctc-c-api.c">https://github.com/k2-fsa/sherpa-onnx/blob/master/c-api-examples/w2v-bert-ctc-c-api.c</a></p></li>
+<li><p>C++: <a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/blob/master/cxx-api-examples/w2v-bert-ctc-cxx-api.cc">https://github.com/k2-fsa/sherpa-onnx/blob/master/cxx-api-examples/w2v-bert-ctc-cxx-api.cc</a></p></li>
+<li><p>Python: <a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/blob/master/python-api-examples/offline-w2v-bert-ctc-decode-files.py">https://github.com/k2-fsa/sherpa-onnx/blob/master/python-api-examples/offline-w2v-bert-ctc-decode-files.py</a></p></li>
+<li><p>Java: <a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/blob/master/java-api-examples/NonStreamingDecodeFileW2vBertCtc.java">https://github.com/k2-fsa/sherpa-onnx/blob/master/java-api-examples/NonStreamingDecodeFileW2vBertCtc.java</a></p></li>
+<li><p>Kotlin: <a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/blob/master/kotlin-api-examples/test_offline_w2v_bert_ctc.kt">https://github.com/k2-fsa/sherpa-onnx/blob/master/kotlin-api-examples/test_offline_w2v_bert_ctc.kt</a></p></li>
+<li><p>JavaScript (Node.js / WebAssembly): <a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/blob/master/nodejs-examples/test-offline-w2v-bert-ctc.js">https://github.com/k2-fsa/sherpa-onnx/blob/master/nodejs-examples/test-offline-w2v-bert-ctc.js</a></p></li>
+<li><p>Node.js addon (sync): <a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/blob/master/nodejs-addon-examples/test_asr_non_streaming_w2v_bert_ctc.js">https://github.com/k2-fsa/sherpa-onnx/blob/master/nodejs-addon-examples/test_asr_non_streaming_w2v_bert_ctc.js</a></p></li>
+<li><p>Node.js addon (async): <a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/blob/master/nodejs-addon-examples/test_asr_non_streaming_w2v_bert_ctc_async.js">https://github.com/k2-fsa/sherpa-onnx/blob/master/nodejs-addon-examples/test_asr_non_streaming_w2v_bert_ctc_async.js</a></p></li>
+<li><p>Go: <a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/blob/master/go-api-examples/non-streaming-w2v-bert-ctc-decode-files/main.go">https://github.com/k2-fsa/sherpa-onnx/blob/master/go-api-examples/non-streaming-w2v-bert-ctc-decode-files/main.go</a></p></li>
+<li><p>Rust: <a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/blob/master/rust-api-examples/examples/w2v_bert_ctc.rs">https://github.com/k2-fsa/sherpa-onnx/blob/master/rust-api-examples/examples/w2v_bert_ctc.rs</a></p></li>
+<li><p>Swift: <a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/blob/master/swift-api-examples/w2v-bert-ctc.swift">https://github.com/k2-fsa/sherpa-onnx/blob/master/swift-api-examples/w2v-bert-ctc.swift</a></p></li>
+<li><p>Dart: <a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/blob/master/dart-api-examples/non-streaming-asr/bin/w2v-bert-ctc.dart">https://github.com/k2-fsa/sherpa-onnx/blob/master/dart-api-examples/non-streaming-asr/bin/w2v-bert-ctc.dart</a></p></li>
+<li><p>C#: <a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/blob/master/dotnet-examples/offline-decode-files/run-w2v-bert-ctc.sh">https://github.com/k2-fsa/sherpa-onnx/blob/master/dotnet-examples/offline-decode-files/run-w2v-bert-ctc.sh</a></p></li>
+<li><p>Pascal: <a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/blob/master/pascal-api-examples/non-streaming-asr/w2v_bert_ctc.pas">https://github.com/k2-fsa/sherpa-onnx/blob/master/pascal-api-examples/non-streaming-asr/w2v_bert_ctc.pas</a></p></li>
+</ul>
+</div></blockquote>
+</section>
+<section id="see-also">
+<h2>See also<a class="headerlink" href="#see-also" title="Permalink to this heading"></a></h2>
+<blockquote>
+<div><ul class="simple">
+<li><p><a class="reference external" href="https://huggingface.co/facebook/w2v-bert-2.0">facebook/w2v-bert-2.0</a></p></li>
+<li><p><a class="reference external" href="https://huggingface.co/proxectonos/w2v-bert-2.0-gl">proxectonos/w2v-bert-2.0-gl</a></p></li>
+<li><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/blob/master/scripts/w2v-bert/README.md">https://github.com/k2-fsa/sherpa-onnx/blob/master/scripts/w2v-bert/README.md</a></p></li>
+</ul>
+</div></blockquote>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../medasr/index.html" class="btn btn-neutral float-left" title="Google MedASR" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../pretrained_models/index.html" class="btn btn-neutral float-right" title="Pre-trained models" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2022-2026, sherpa development team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+ <script type="text/javascript">
+    $(document).ready(function() {
+        $(".toggle > *").hide();
+        $(".toggle .header").show();
+        $(".toggle .header").click(function() {
+            $(this).parent().children().not(".header").toggle(400);
+            $(this).parent().children(".header").toggleClass("open");
+        })
+    });
+</script>
+
+
+</body>
+</html>

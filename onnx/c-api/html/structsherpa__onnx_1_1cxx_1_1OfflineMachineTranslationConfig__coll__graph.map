@@ -1,0 +1,13 @@
+<map id="sherpa_onnx::cxx::OfflineMachineTranslationConfig" name="sherpa_onnx::cxx::OfflineMachineTranslationConfig">
+<area shape="rect" id="Node000001" title="Configuration for offline machine translation." alt="" coords="5,519,194,564"/>
+<area shape="rect" id="Node000002" href="$structsherpa__onnx_1_1cxx_1_1OfflineMachineTranslationModelConfig.html" title="Model and runtime settings for offline machine translation." alt="" coords="116,402,344,446"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="197,456,126,521,122,517,192,457"/>
+<area shape="rect" id="Node000003" href="$structsherpa__onnx_1_1cxx_1_1OfflineMachineTranslationVoxNexusModelConfig.html" title="VoxNexus model files for offline machine translation." alt="" coords="303,245,555,306"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="378,314,261,404,258,399,374,317"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="174,99,260,127"/>
+<area shape="poly" id="edge6_Node000001_Node000004" title=" " alt="" coords="197,142,150,223,124,276,105,331,97,383,94,435,99,519,94,519,89,435,91,382,100,330,120,273,145,220,200,137"/>
+<area shape="poly" id="edge5_Node000002_Node000004" title=" " alt="" coords="220,141,232,402,227,401,216,144"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="246,134,392,243,387,245,246,139"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="148,5,286,50"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="217,63,219,99,214,98,216,68"/>
+</map>

@@ -1,0 +1,353 @@
+<!-- see https://stackoverflow.com/questions/2454577/sphinx-restructuredtext-show-hide-code-snippets -->
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How do I configure the XNNPACK execution provider? &mdash; sherpa 1.3 documentation</title>
+      <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
+      <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
+      <link rel="stylesheet" href="../../_static/copybutton.css" type="text/css" />
+      <link rel="stylesheet" href="../../_static/custom.css" type="text/css" />
+      <link rel="stylesheet" href="../../_static/css/user.define.css" type="text/css" />
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
+        <script src="../../_static/jquery.js"></script>
+        <script src="../../_static/underscore.js"></script>
+        <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="../../_static/doctools.js"></script>
+        <script src="../../_static/clipboard.min.js"></script>
+        <script src="../../_static/copybutton.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Why is Whisper output truncated on long clips or non-Latin scripts?" href="whisper-token-limit.html" />
+    <link rel="prev" title="How do I configure the NNAPI execution provider on Android?" href="nnapi-provider-config.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+            <a href="../../index.html" class="icon icon-home"> sherpa
+          </a>
+              <div class="version">
+                1.3
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../intro.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../pdf.html">Download pdf</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../social-groups.html">Social groups</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../huggingface/index.html">Run Next-gen Kaldi in your browser</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../pretrained-models.html">Pre-trained models</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">k2-fsa/sherpa</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../sherpa/index.html">sherpa</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">k2-fsa/sherpa-ncnn</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../ncnn/index.html">sherpa-ncnn</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">k2-fsa/sherpa-onnx</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">sherpa-onnx</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/index.html">Tutorials</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../install/index.html">Installation</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Frequently Asked Question (FAQs)</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="diff-online-offline.html">在线、离线、流式、非流式的区别</a></li>
+<li class="toctree-l3"><a class="reference internal" href="change-kotlin-and-java-package-name.html">How to change the package name of our kotlin and/or java API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="fix-libasound-module-conf-pulse.html">Cannot open shared library libasound_module_conf_pulse.so</a></li>
+<li class="toctree-l3"><a class="reference internal" href="fix-tts-encoding-for-chinese-models.html">TTS 中文模型没有声音</a></li>
+<li class="toctree-l3"><a class="reference internal" href="fix-libtoolize.html">./gitcompile: line 89: libtoolize: command not found</a></li>
+<li class="toctree-l3"><a class="reference internal" href="static-onnxruntime-linux-x64.html">undefined reference to `std::__throw_bad_array_new_length()’</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cann.html">error while loading shared libraries: libascendcl.so</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tts-ios-add-folder.html">SherpaOnnxTts.app/espeak-ng-data/phontab’ does not exist. Please check –vits-data-dir</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reduce-memory-usage.html">Memory usage stays high after decoding long audio files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cuda-provider-config.html">How do I configure CUDA for Whisper and FireRedASR?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="coreml-provider-config.html">How do I configure the Core ML execution provider on macOS and iOS?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nnapi-provider-config.html">How do I configure the NNAPI execution provider on Android?</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">How do I configure the XNNPACK execution provider?</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#requirements">Requirements</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#create-a-configuration-file">Create a configuration file</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#use-it-from-the-command-line-or-python">Use it from the command line or Python</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#supported-options">Supported options</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#validation-errors-and-cpu-fallback">Validation errors and CPU fallback</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="whisper-token-limit.html">Why is Whisper output truncated on long clips or non-Latin scripts?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="keep-leading-punctuation.html">How do I keep leading punctuation in streaming ASR results?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="keep-encoder-states.html">How do I keep encoder states after an endpoint in streaming ASR?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="conv-free-decoder.html">Transducer decoding is slow with many concurrent streams on GPU</a></li>
+<li class="toctree-l3"><a class="reference internal" href="update-v1.x-to-v2.x-espeak-ng.html">How to use espeak-ng with sherpa-onnx v2.x</a></li>
+<li class="toctree-l3"><a class="reference internal" href="index.html#oserror-portaudio-library-not-found">OSError: PortAudio library not found</a></li>
+<li class="toctree-l3"><a class="reference internal" href="index.html#imports-github-com-k2-fsa-sherpa-onnx-go-linux-build-constraints-exclude-all-go-files">imports github.com/k2-fsa/sherpa-onnx-go-linux: build constraints exclude all Go files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="index.html#external-buffers-are-not-allowed">External buffers are not allowed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="index.html#the-given-version-17-is-not-supported-only-version-1-to-10-is-supported-in-this-build">The given version [17] is not supported, only version 1 to 10 is supported in this build</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../python/index.html">Python</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/index.html">C API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../java-api/index.html">Java API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../javascript-api/index.html">Javascript API (Node-Addon)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../kotlin-api/index.html">Kotlin API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../swift-api/index.html">Swift API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../go-api/index.html">Go API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../rust-api/index.html">Rust API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../csharp-api/index.html">C# API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pascal-api/index.html">Pascal API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../lazarus/index.html">Lazarus</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../wasm/index.html">WebAssembly</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../android/index.html">Android</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../harmony-os/index.html">HarmonyOS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ios/index.html">iOS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../flutter/index.html">Flutter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tauri/index.html">Tauri Desktop Apps</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../websocket/index.html">WebSocket</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../hotwords/index.html">Hotwords (Contextual biasing)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../kws/index.html">Keyword spotting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../punctuation/index.html">Punctuation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../diacritization/index.html">Diacritization (Arabic Tashkeel)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../audio-tagging/index.html">Audio tagging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../spoken-language-identification/index.html">Spoken language identification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../vad/index.html">VAD</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../medasr/index.html">Google MedASR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../w2v-bert/index.html">w2v-BERT 2.0 CTC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pretrained_models/index.html">Pre-trained models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pretrained_models/whisper/index.html">Whisper</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../moonshine/index.html">Moonshine</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../omnilingual-asr/index.html">Omnilingual ASR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sense-voice/index.html">SenseVoice</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cohere_transcribe/index.html">Cohere Transcribe</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../funasr-nano/index.html">FunASR Nano</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../qwen3-asr/index.html">Qwen3-ASR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../paraformer/index.html">Paraformer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nemo/index.html">NeMo</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../FireRedAsr/index.html">FireRedAsr</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Dolphin/index.html">Dolphin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../vosk/index.html">Vosk (Kaldi nnet3)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../homophone-replacer/index.html">拼音词组匹配替换</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../speaker-diarization/index.html">Speaker Diarization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../speaker-identification/index.html">Speaker Identification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../speech-enhancement/index.html">Speech enhancement</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../source-separation/index.html">Source separation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../qnn/index.html">Qualcomm NPU (QNN, HTP)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../rknn/index.html">rknn</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../spacemit/index.html">SpacemiT CPUs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ascend/index.html">Ascend NPU (昇腾 NPU)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tts/index.html">Text-to-speech (TTS)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../forced-alignment/index.html">Forced alignment</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Triton</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../triton/overview.html">Triton</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">sherpa</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content style-external-links">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home"></a> &raquo;</li>
+          <li><a href="../index.html">sherpa-onnx</a> &raquo;</li>
+          <li><a href="index.html">Frequently Asked Question (FAQs)</a> &raquo;</li>
+      <li>How do I configure the XNNPACK execution provider?</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/k2-fsa/sherpa/blob/master/docs/source/onnx/faqs/xnnpack-provider-config.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="how-do-i-configure-the-xnnpack-execution-provider">
+<span id="sherpa-onnx-xnnpack-provider-config"></span><h1>How do I configure the XNNPACK execution provider?<a class="headerlink" href="#how-do-i-configure-the-xnnpack-execution-provider" title="Permalink to this heading"></a></h1>
+<p>Use <code class="docutils literal notranslate"><span class="pre">provider=&quot;xnnpack&quot;</span></code> to run models with the ONNX Runtime XNNPACK
+execution provider. To pass XNNPACK provider options, use
+<code class="docutils literal notranslate"><span class="pre">provider=&quot;xnnpack:/path/to/xnnpack.config&quot;</span></code>. This uses the same
+<code class="docutils literal notranslate"><span class="pre">provider:config-file</span></code> syntax as <a class="reference internal" href="cuda-provider-config.html#sherpa-onnx-cuda-provider-config"><span class="std std-ref">How do I configure CUDA for Whisper and FireRedASR?</span></a>,
+<a class="reference internal" href="coreml-provider-config.html#sherpa-onnx-coreml-provider-config"><span class="std std-ref">How do I configure the Core ML execution provider on macOS and iOS?</span></a>, and
+<a class="reference internal" href="nnapi-provider-config.html#sherpa-onnx-nnapi-provider-config"><span class="std std-ref">How do I configure the NNAPI execution provider on Android?</span></a>. Every API that accepts a provider
+string accepts it.</p>
+<p>Passing XNNPACK options from a file requires <a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx">sherpa-onnx</a> <code class="docutils literal notranslate"><span class="pre">v2.0.4</span></code> or newer
+(<a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/pull/4439">sherpa-onnx PR #4439</a>,
+commit
+<a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/commit/2bc838c19b3fb4d1275b14989a1d22b502d60352">2bc838c</a>).
+Earlier releases that support the <code class="docutils literal notranslate"><span class="pre">provider:config-file</span></code> syntax read the file
+but register XNNPACK without provider options; releases before
+<code class="docutils literal notranslate"><span class="pre">provider:config-file</span></code> support do not recognize <code class="docutils literal notranslate"><span class="pre">xnnpack:...</span></code> and fall back
+to CPU unless plain <code class="docutils literal notranslate"><span class="pre">provider=&quot;xnnpack&quot;</span></code> is used.</p>
+<section id="requirements">
+<h2>Requirements<a class="headerlink" href="#requirements" title="Permalink to this heading"></a></h2>
+<ul class="simple">
+<li><p>ONNX Runtime 1.12 or newer (<code class="docutils literal notranslate"><span class="pre">ORT_API_VERSION</span> <span class="pre">&gt;=</span> <span class="pre">12</span></code>) built with
+<code class="docutils literal notranslate"><span class="pre">XnnpackExecutionProvider</span></code> enabled is required to register XNNPACK.</p></li>
+<li><p>ONNX Runtime 1.13.1 or newer is required for <code class="docutils literal notranslate"><span class="pre">intra_op_num_threads</span></code> to be
+parsed (ONNX Runtime 1.12 registers XNNPACK but ignores its provider
+options). In ONNX Runtime 1.13.1, values greater than <code class="docutils literal notranslate"><span class="pre">1</span></code> create an XNNPACK
+thread pool while <code class="docutils literal notranslate"><span class="pre">0</span></code> or <code class="docutils literal notranslate"><span class="pre">1</span></code> runs single-threaded; starting in ONNX
+Runtime 1.14, <code class="docutils literal notranslate"><span class="pre">0</span></code> falls back to the session’s intra-op thread count.</p></li>
+<li><p>If <code class="docutils literal notranslate"><span class="pre">XnnpackExecutionProvider</span></code> is not included in the ONNX Runtime build,
+<a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx">sherpa-onnx</a> logs the available providers and falls back to the CPU
+execution provider.</p></li>
+</ul>
+</section>
+<section id="create-a-configuration-file">
+<h2>Create a configuration file<a class="headerlink" href="#create-a-configuration-file" title="Permalink to this heading"></a></h2>
+<p>Save the following as <code class="docutils literal notranslate"><span class="pre">xnnpack.config</span></code>:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span># Number of threads for XNNPACK's internal thread pool.
+intra_op_num_threads=2
+</pre></div>
+</div>
+<p>The file uses one <code class="docutils literal notranslate"><span class="pre">key=value</span></code> pair per line. Empty lines and lines starting
+with <code class="docutils literal notranslate"><span class="pre">#</span></code> are ignored. Comments must be on their own lines; trailing inline
+comments are not supported. A relative path is resolved from the application’s
+working directory.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>A missing or unreadable configuration file terminates the process instead of
+falling back to CPU. Check the file path and permissions before creating a
+recognizer or synthesizer.</p>
+</div>
+</section>
+<section id="use-it-from-the-command-line-or-python">
+<h2>Use it from the command line or Python<a class="headerlink" href="#use-it-from-the-command-line-or-python" title="Permalink to this heading"></a></h2>
+<p>For example, with <a class="reference internal" href="../moonshine/models.html#sherpa-onnx-moonshine-tiny-en-int8"><span class="std std-ref">sherpa-onnx-moonshine-tiny-en-int8</span></a>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./build/bin/sherpa-onnx-offline<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--provider<span class="o">=</span><span class="s2">"xnnpack:./xnnpack.config"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--moonshine-preprocessor<span class="o">=</span>./sherpa-onnx-moonshine-tiny-en-int8/preprocess.onnx<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--moonshine-encoder<span class="o">=</span>./sherpa-onnx-moonshine-tiny-en-int8/encode.int8.onnx<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--moonshine-uncached-decoder<span class="o">=</span>./sherpa-onnx-moonshine-tiny-en-int8/uncached_decode.int8.onnx<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--moonshine-cached-decoder<span class="o">=</span>./sherpa-onnx-moonshine-tiny-en-int8/cached_decode.int8.onnx<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--tokens<span class="o">=</span>./sherpa-onnx-moonshine-tiny-en-int8/tokens.txt<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>./sherpa-onnx-moonshine-tiny-en-int8/test_wavs/0.wav
+</pre></div>
+</div>
+<p>The equivalent Python code is:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sherpa_onnx</span>
+
+<span class="n">recognizer</span> <span class="o">=</span> <span class="n">sherpa_onnx</span><span class="o">.</span><span class="n">OfflineRecognizer</span><span class="o">.</span><span class="n">from_moonshine</span><span class="p">(</span>
+    <span class="n">preprocessor</span><span class="o">=</span><span class="s2">"./sherpa-onnx-moonshine-tiny-en-int8/preprocess.onnx"</span><span class="p">,</span>
+    <span class="n">encoder</span><span class="o">=</span><span class="s2">"./sherpa-onnx-moonshine-tiny-en-int8/encode.int8.onnx"</span><span class="p">,</span>
+    <span class="n">uncached_decoder</span><span class="o">=</span><span class="s2">"./sherpa-onnx-moonshine-tiny-en-int8/uncached_decode.int8.onnx"</span><span class="p">,</span>
+    <span class="n">cached_decoder</span><span class="o">=</span><span class="s2">"./sherpa-onnx-moonshine-tiny-en-int8/cached_decode.int8.onnx"</span><span class="p">,</span>
+    <span class="n">tokens</span><span class="o">=</span><span class="s2">"./sherpa-onnx-moonshine-tiny-en-int8/tokens.txt"</span><span class="p">,</span>
+    <span class="n">provider</span><span class="o">=</span><span class="s2">"xnnpack:./xnnpack.config"</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="supported-options">
+<h2>Supported options<a class="headerlink" href="#supported-options" title="Permalink to this heading"></a></h2>
+<p>The following session-level keys are consumed by <a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx">sherpa-onnx</a> before XNNPACK
+option validation: <code class="docutils literal notranslate"><span class="pre">DEBUG</span></code>, <code class="docutils literal notranslate"><span class="pre">GraphOptimizationLevel</span></code>,
+<code class="docutils literal notranslate"><span class="pre">LogSeverityLevel</span></code>, <code class="docutils literal notranslate"><span class="pre">ProfilingFilePrefix</span></code>, <code class="docutils literal notranslate"><span class="pre">EnableMemPattern</span></code>,
+<code class="docutils literal notranslate"><span class="pre">EnableCpuMemArena</span></code>, and keys prefixed with <code class="docutils literal notranslate"><span class="pre">SessionConfig.</span></code>.</p>
+<p>The only XNNPACK provider option accepted is:</p>
+<table class="colwidths-given docutils align-default">
+<colgroup>
+<col style="width: 35%" />
+<col style="width: 65%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Key</p></th>
+<th class="head"><p>Value</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">intra_op_num_threads</span></code></p></td>
+<td><p>Non-negative integer (ASCII digits <code class="docutils literal notranslate"><span class="pre">0</span></code> through <code class="docutils literal notranslate"><span class="pre">9</span></code>, at most 9 digits).
+<code class="docutils literal notranslate"><span class="pre">0</span></code> uses the session’s intra-op thread count on ONNX Runtime 1.14 and
+newer (single-threaded on ONNX Runtime 1.13.1).</p></td>
+</tr>
+</tbody>
+</table>
+<p>See the <a class="reference external" href="https://onnxruntime.ai/docs/execution-providers/Xnnpack-ExecutionProvider.html">ONNX Runtime XNNPACK execution provider documentation</a>
+for details on XNNPACK threading and operator support. Calling
+<code class="docutils literal notranslate"><span class="pre">provider=&quot;xnnpack&quot;</span></code> without a config file, or with a file containing only
+session keys, registers XNNPACK with default options.</p>
+</section>
+<section id="validation-errors-and-cpu-fallback">
+<h2>Validation errors and CPU fallback<a class="headerlink" href="#validation-errors-and-cpu-fallback" title="Permalink to this heading"></a></h2>
+<p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx">sherpa-onnx</a> validates the XNNPACK keys before calling ONNX Runtime:</p>
+<ul class="simple">
+<li><p>Any unknown key logs <code class="docutils literal notranslate"><span class="pre">Unknown</span> <span class="pre">XNNPACK</span> <span class="pre">option:</span> <span class="pre">&lt;key&gt;</span></code>.</p></li>
+<li><p>Any value that is empty, non-numeric, negative, or longer than 9 digits logs
+<code class="docutils literal notranslate"><span class="pre">Invalid</span> <span class="pre">value</span> <span class="pre">'&lt;value&gt;'</span> <span class="pre">for</span> <span class="pre">XNNPACK</span> <span class="pre">option</span> <span class="pre">intra_op_num_threads.</span> <span class="pre">Use</span> <span class="pre">a</span>
+<span class="pre">number</span> <span class="pre">&gt;=</span> <span class="pre">0</span></code>.</p></li>
+</ul>
+<p>In either case, <a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx">sherpa-onnx</a> logs <code class="docutils literal notranslate"><span class="pre">Invalid</span> <span class="pre">XNNPACK</span> <span class="pre">options.</span> <span class="pre">Fallback</span> <span class="pre">to</span>
+<span class="pre">cpu!</span></code> and creates the session on CPU. If ONNX Runtime rejects the provider
+during registration, <a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx">sherpa-onnx</a> logs <code class="docutils literal notranslate"><span class="pre">Failed</span> <span class="pre">to</span> <span class="pre">enable</span> <span class="pre">XNNPACK:</span> <span class="pre">...</span>
+<span class="pre">Fallback</span> <span class="pre">to</span> <span class="pre">cpu</span></code>. Check the log to confirm XNNPACK was enabled rather than
+falling back to CPU.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="nnapi-provider-config.html" class="btn btn-neutral float-left" title="How do I configure the NNAPI execution provider on Android?" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="whisper-token-limit.html" class="btn btn-neutral float-right" title="Why is Whisper output truncated on long clips or non-Latin scripts?" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2022-2026, sherpa development team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+ <script type="text/javascript">
+    $(document).ready(function() {
+        $(".toggle > *").hide();
+        $(".toggle .header").show();
+        $(".toggle .header").click(function() {
+            $(this).parent().children().not(".header").toggle(400);
+            $(this).parent().children(".header").toggleClass("open");
+        })
+    });
+</script>
+
+
+</body>
+</html>

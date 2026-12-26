@@ -1,0 +1,5 @@
+<map id="SherpaOnnxOfflineTranslationResult" name="SherpaOnnxOfflineTranslationResult">
+<area shape="rect" id="Node000001" title="Complete result for one machine translation request. All pointers are owned by this result and remain..." alt="" coords="5,123,220,168"/>
+<area shape="rect" id="Node000002" href="$structSherpaOnnxOfflineTranslationChunkResult.html" title="Result for one decoded source chunk. All string and token pointers are owned by the containing result..." alt="" coords="5,5,220,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="114,64,115,123,110,122,111,68"/>
+</map>
