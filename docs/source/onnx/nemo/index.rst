@@ -11,10 +11,13 @@ Speech Recognition models
 .. toctree::
    :maxdepth: 5
 
+   ./tdt-models.rst
    ../pretrained_models/offline-ctc/nemo/index.rst
-   ../pretrained_models/offline-transducer/nemo-transducer-models.rst
    ./canary.rst
    ./nemotron-streaming.rst
+
+For other NeMo transducer models, see
+`NeMo transducer-based models <../pretrained_models/offline-transducer/nemo-transducer-models.html>`_.
 
 Speaker Embedding models
 ------------------------

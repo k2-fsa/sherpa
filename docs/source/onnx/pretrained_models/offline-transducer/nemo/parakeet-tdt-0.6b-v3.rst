@@ -58,13 +58,24 @@ Please use the following commands to download it.
    tar xvf sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8.tar.bz2
    rm sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8.tar.bz2
 
+The encoder uses ONNX external data. Keep ``encoder.int8.weights`` next to
+``encoder.int8.onnx``. The archive also contains ``ort.config``; it disables
+ONNX Runtime weight prepacking. When you use the model from a filesystem path,
+pass it through the CPU provider:
+
+.. code-block:: bash
+
+   --provider=cpu:./sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/ort.config
+
 You should see something like below after downloading::
 
   ls -lh sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/
 
   total 640M
+  -rw-r--r-- 1 501 staff   43B Aug 16 09:00 ort.config
   -rw-r--r-- 1 501 staff  12M Aug 16 09:00 decoder.int8.onnx
-  -rw-r--r-- 1 501 staff 622M Aug 16 09:00 encoder.int8.onnx
+  -rw-r--r-- 1 501 staff  40M Aug 16 09:00 encoder.int8.onnx
+  -rw------- 1 501 staff 583M Aug 16 09:00 encoder.int8.weights
   -rw-r--r-- 1 501 staff 6.1M Aug 16 09:00 joiner.int8.onnx
   drwxr-xr-x 2 501 staff 4.0K Aug 16 09:00 test_wavs
   -rw-r--r-- 1 501 staff  92K Aug 16 09:00 tokens.txt
@@ -81,11 +92,13 @@ Decode wave files
 
   cd /path/to/sherpa-onnx
 
-  build/bin/sherpa-onnx-offline \
+  ./build/bin/sherpa-onnx-offline \
     --encoder=./sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/encoder.int8.onnx \
     --decoder=./sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/decoder.int8.onnx \
     --joiner=./sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/joiner.int8.onnx \
     --tokens=./sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/tokens.txt \
+    --provider=cpu:./sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/ort.config \
+    --num-run=3 \
     --model-type=nemo_transducer \
     ./sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/test_wavs/en.wav
 
@@ -95,7 +108,19 @@ Decode wave files
 
 You should see the following output:
 
-.. literalinclude:: ./code-nemo/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8.txt
+.. literalinclude:: /onnx/pretrained_models/offline-transducer/code-nemo/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8.txt
+
+.. note::
+
+   ``--num-run=3`` uses one recognizer to decode the same input three times
+   with fresh streams. Recognizer and ONNX Runtime session creation happen
+   before the decode timer starts, so they are not part of the reported RTF.
+   The first timed run includes reading the WAV and the first inference. It is
+   slower mainly because this is a cold start: inference initializes runtime
+   execution state and first touches the external encoder weights, which can
+   require reading their pages from disk. Later runs benefit from runtime state
+   and file pages already being in memory, so runs 2 and 3 better represent
+   steady-state decoding speed.
 
 Real-time/Streaming Speech recognition from a microphone with VAD
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -110,6 +135,7 @@ Real-time/Streaming Speech recognition from a microphone with VAD
     --decoder=./sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/decoder.int8.onnx \
     --joiner=./sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/joiner.int8.onnx \
     --tokens=./sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/tokens.txt \
+    --provider=cpu:./sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/ort.config \
     --model-type=nemo_transducer
 
 Speech recognition from a microphone
@@ -124,6 +150,7 @@ Speech recognition from a microphone
     --decoder=./sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/decoder.int8.onnx \
     --joiner=./sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/joiner.int8.onnx \
     --tokens=./sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/tokens.txt \
+    --provider=cpu:./sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/ort.config \
     --model-type=nemo_transducer
 
 Speech recognition from a microphone with VAD
@@ -141,6 +168,7 @@ Speech recognition from a microphone with VAD
     --decoder=./sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/decoder.int8.onnx \
     --joiner=./sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/joiner.int8.onnx \
     --tokens=./sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/tokens.txt \
+    --provider=cpu:./sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/ort.config \
     --model-type=nemo_transducer
 
 Decode a long audio file with VAD
@@ -162,6 +190,7 @@ of VAD.
     --decoder=./sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/decoder.int8.onnx \
     --joiner=./sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/joiner.int8.onnx \
     --tokens=./sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/tokens.txt \
+    --provider=cpu:./sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/ort.config \
     --model-type=nemo_transducer \
     ./Obama.wav
 
@@ -185,7 +214,7 @@ of VAD.
 
 You should see the following output:
 
-.. literalinclude:: ./code-nemo/obama-tdt-v3.txt
+.. literalinclude:: /onnx/pretrained_models/offline-transducer/code-nemo/obama-tdt-v3.txt
 
 .. hint::
 

@@ -8,9 +8,19 @@ NeMo transducer-based Models
    See :ref:`install_sherpa_onnx` to install `sherpa-onnx`_
    before you read this section.
 
+TDT model comparison
+--------------------
+
+See the `Parakeet TDT package comparison <../../nemo/tdt-models.html>`_ for
+archive sizes, precision variants, and CPU RTF measurements.
+
 .. include:: ./nemo/parakeet-unified-0.6b-non-streaming.rst
 
 .. include:: ./nemo/parakeet-tdt-0.6b-v3.rst
+
+.. include:: ./nemo/parakeet-tdt-0.6b-redux.rst
+
+.. include:: ./nemo/parakeet-tdt-0.6b-ultra.rst
 
 .. include:: ./nemo/parakeet-tdt-0.6b-v2.rst
 

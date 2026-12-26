@@ -40,6 +40,15 @@ Please use the following commands to download it.
    tar xvf sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8.tar.bz2
    rm sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8.tar.bz2
 
+The encoder uses ONNX external data. Keep ``encoder.int8.weights`` next to
+``encoder.int8.onnx``. The archive also contains ``ort.config``; it disables
+ONNX Runtime weight prepacking. When you use the model from a filesystem path,
+pass it through the CPU provider:
+
+.. code-block:: bash
+
+   --provider=cpu:./sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8/ort.config
+
 .. hint::
 
    If you want to try ``float16`` quantized model, please use  `sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-fp16.tar.bz2 <https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-fp16.tar.bz2>`_.
@@ -50,8 +59,10 @@ You should see something like below after downloading::
 
   ls -lh sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8/
   total 1295752
+  -rw-r--r--  1 fangjun  staff    43B May  6 16:24 ort.config
   -rw-r--r--  1 fangjun  staff   6.9M May  6 16:24 decoder.int8.onnx
-  -rw-r--r--  1 fangjun  staff   622M May  6 16:24 encoder.int8.onnx
+  -rw-r--r--  1 fangjun  staff    41M May  6 16:24 encoder.int8.onnx
+  -rw-------  1 fangjun  staff   582M May  6 16:24 encoder.int8.weights
   -rw-r--r--  1 fangjun  staff   1.7M May  6 16:24 joiner.int8.onnx
   drwxr-xr-x  3 fangjun  staff    96B May  6 16:24 test_wavs
   -rw-r--r--  1 fangjun  staff   9.2K May  6 16:24 tokens.txt
@@ -73,6 +84,8 @@ Decode wave files
     --decoder=./sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8/decoder.int8.onnx \
     --joiner=./sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8/joiner.int8.onnx \
     --tokens=./sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8/tokens.txt \
+    --provider=cpu:./sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8/ort.config \
+    --num-run=3 \
     --model-type=nemo_transducer \
     ./sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8/test_wavs/0.wav
 
@@ -82,7 +95,19 @@ Decode wave files
 
 You should see the following output:
 
-.. literalinclude:: ./code-nemo/sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8.txt
+.. literalinclude:: /onnx/pretrained_models/offline-transducer/code-nemo/sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8.txt
+
+.. note::
+
+   ``--num-run=3`` uses one recognizer to decode the same input three times
+   with fresh streams. Recognizer and ONNX Runtime session creation happen
+   before the decode timer starts, so they are not part of the reported RTF.
+   The first timed run includes reading the WAV and the first inference. It is
+   slower mainly because this is a cold start: inference initializes runtime
+   execution state and first touches the external encoder weights, which can
+   require reading their pages from disk. Later runs benefit from runtime state
+   and file pages already being in memory, so runs 2 and 3 better represent
+   steady-state decoding speed.
 
 Real-time/Streaming Speech recognition from a microphone with VAD
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -97,6 +122,7 @@ Real-time/Streaming Speech recognition from a microphone with VAD
     --decoder=./sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8/decoder.int8.onnx \
     --joiner=./sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8/joiner.int8.onnx \
     --tokens=./sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8/tokens.txt \
+    --provider=cpu:./sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8/ort.config \
     --model-type=nemo_transducer
 
 Speech recognition from a microphone
@@ -111,6 +137,7 @@ Speech recognition from a microphone
     --decoder=./sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8/decoder.int8.onnx \
     --joiner=./sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8/joiner.int8.onnx \
     --tokens=./sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8/tokens.txt \
+    --provider=cpu:./sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8/ort.config \
     --model-type=nemo_transducer
 
 Speech recognition from a microphone with VAD
@@ -128,6 +155,7 @@ Speech recognition from a microphone with VAD
     --decoder=./sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8/decoder.int8.onnx \
     --joiner=./sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8/joiner.int8.onnx \
     --tokens=./sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8/tokens.txt \
+    --provider=cpu:./sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8/ort.config \
     --model-type=nemo_transducer
 
 Decode a long audio file with VAD
@@ -149,6 +177,7 @@ of VAD.
     --decoder=./sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8/decoder.int8.onnx \
     --joiner=./sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8/joiner.int8.onnx \
     --tokens=./sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8/tokens.txt \
+    --provider=cpu:./sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8/ort.config \
     --model-type=nemo_transducer \
     ./Obama.wav
 
@@ -172,7 +201,7 @@ of VAD.
 
 You should see the following output:
 
-.. literalinclude:: ./code-nemo/obama-tdt-v2.txt
+.. literalinclude:: /onnx/pretrained_models/offline-transducer/code-nemo/obama-tdt-v2.txt
 
 .. hint::
 
@@ -187,7 +216,7 @@ In the following, we test this model on RK3588 with Cortex A76 CPU.
 
 Information about the CPUs on the board is given below:
 
-.. literalinclude:: ./code-nemo/rk3588-cpu.txt
+.. literalinclude:: /onnx/pretrained_models/offline-transducer/code-nemo/rk3588-cpu.txt
 
 You can see that it has 8 CPUs: 4 Cortex A55 + 4 Cortex A76.
 
@@ -201,12 +230,13 @@ We use ``taskset`` below to test the RTF on Cortex A76.
     --decoder=./sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8/decoder.int8.onnx \
     --joiner=./sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8/joiner.int8.onnx \
     --tokens=./sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8/tokens.txt \
+    --provider=cpu:./sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8/ort.config \
     --model-type=nemo_transducer \
     ./sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8/test_wavs/0.wav
 
 Its output is given below:
 
-.. literalinclude:: ./code-nemo/rk3588-a76-rtf.txt
+.. literalinclude:: /onnx/pretrained_models/offline-transducer/code-nemo/rk3588-a76-rtf.txt
 
 
 To test the RTF with different ``--num-threads``, we use::
@@ -217,6 +247,7 @@ To test the RTF with different ``--num-threads``, we use::
     --decoder=./sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8/decoder.int8.onnx \
     --joiner=./sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8/joiner.int8.onnx \
     --tokens=./sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8/tokens.txt \
+    --provider=cpu:./sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8/ort.config \
     --model-type=nemo_transducer \
     ./sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8/test_wavs/0.wav
 
@@ -226,6 +257,7 @@ To test the RTF with different ``--num-threads``, we use::
     --decoder=./sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8/decoder.int8.onnx \
     --joiner=./sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8/joiner.int8.onnx \
     --tokens=./sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8/tokens.txt \
+    --provider=cpu:./sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8/ort.config \
     --model-type=nemo_transducer \
     ./sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8/test_wavs/0.wav
 
@@ -235,6 +267,7 @@ To test the RTF with different ``--num-threads``, we use::
     --decoder=./sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8/decoder.int8.onnx \
     --joiner=./sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8/joiner.int8.onnx \
     --tokens=./sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8/tokens.txt \
+    --provider=cpu:./sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8/ort.config \
     --model-type=nemo_transducer \
     ./sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8/test_wavs/0.wav
 
