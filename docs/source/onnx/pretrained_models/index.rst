@@ -12,6 +12,12 @@ The following table lists links for all pre-trained models.
    - URL
  * - Speech recognition (speech to text, ASR)
    - `<https://github.com/k2-fsa/sherpa-onnx/releases/tag/asr-models>`_
+ * - Speech recognition for Ascend NPU
+   - `<https://github.com/k2-fsa/sherpa-onnx/releases/tag/asr-models-ascend>`_
+ * - Speech recognition for Qualcomm NPU (QNN)
+   - `QNN models <https://github.com/k2-fsa/sherpa-onnx/releases/tag/asr-models-qnn>`_, `QNN binary models <https://github.com/k2-fsa/sherpa-onnx/releases/tag/asr-models-qnn-binary>`_
+ * - Speech recognition for Rockchip NPU (RKNN)
+   - `<https://github.com/k2-fsa/sherpa-onnx/releases/tag/asr-models-rknn>`_
  * - Text to speech (TTS)
    - `<https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models>`_
  * - VAD
