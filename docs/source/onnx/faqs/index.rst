@@ -6,6 +6,7 @@ This page contains frequently asked questions for `sherpa-onnx`_.
 .. toctree::
    :maxdepth: 5
 
+   ./japanese-asr-models.rst
    ./diff-online-offline.rst
    ./change-kotlin-and-java-package-name.rst
    ./fix-libasound-module-conf-pulse.rst

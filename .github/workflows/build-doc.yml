@@ -197,6 +197,11 @@ jobs:
           ls -lh
           popd
 
+          mkdir -p source/_static/haas-ja-v1.5
+          curl -fSL -o source/_static/haas-ja-v1.5/ja2.wav https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/ja2.wav
+          curl -fSL -o source/_static/haas-ja-v1.5/ja-long.wav https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/ja-long.wav
+          ls -lh source/_static/haas-ja-v1.5
+
           make html
 
           touch build/html/.nojekyll

@@ -1,0 +1,52 @@
+/Users/fangjun/open-source/sherpa-onnx/sherpa-onnx/csrc/parse-options.cc:Read:379 ./build/bin/sherpa-onnx-vad-with-offline-asr --fire-red-vad-model=./fire_red_vad.onnx --fire-red-vad-threshold=0.2 --fire-red-vad-min-speech-duration=0.1 --fire-red-vad-min-silence-duration=0.5 --encoder=./sherpa-onnx-nemo-haas-ja-v1.5-int8/encoder.int8.onnx --decoder=./sherpa-onnx-nemo-haas-ja-v1.5-int8/decoder.int8.onnx --joiner=./sherpa-onnx-nemo-haas-ja-v1.5-int8/joiner.int8.onnx --tokens=./sherpa-onnx-nemo-haas-ja-v1.5-int8/tokens.txt --model-type=nemo_transducer --mode=intended ./ja-long.wav
+
+VadModelConfig(silero_vad=SileroVadModelConfig(model="", threshold=0.5, min_silence_duration=0.5, min_speech_duration=0.25, max_speech_duration=20, window_size=512, neg_threshold=-1), ten_vad=TenVadModelConfig(model="", threshold=0.5, min_silence_duration=0.5, min_speech_duration=0.25, max_speech_duration=20, window_size=256), fire_red_vad=FireRedVadModelConfig(model="./fire_red_vad.onnx", threshold=0.2, min_silence_duration=0.5, min_speech_duration=0.1, max_speech_duration=20), num_threads=1, provider="cpu", debug=False)
+OfflineRecognizerConfig(feat_config=FeatureExtractorConfig(sampling_rate=16000, feature_dim=80, low_freq=20, high_freq=-400, dither=0, normalize_samples=True, snip_edges=False, is_mfcc=False, num_ceps=13, use_energy=True), model_config=OfflineModelConfig(transducer=OfflineTransducerModelConfig(encoder_filename="./sherpa-onnx-nemo-haas-ja-v1.5-int8/encoder.int8.onnx", decoder_filename="./sherpa-onnx-nemo-haas-ja-v1.5-int8/decoder.int8.onnx", joiner_filename="./sherpa-onnx-nemo-haas-ja-v1.5-int8/joiner.int8.onnx"), paraformer=OfflineParaformerModelConfig(model=""), nemo_ctc=OfflineNemoEncDecCtcModelConfig(model=""), whisper=OfflineWhisperModelConfig(encoder="", decoder="", language="", task="transcribe", tail_paddings=-1, enable_token_timestamps=False, enable_segment_timestamps=False, ), fire_red_asr=OfflineFireRedAsrModelConfig(encoder="", decoder=""), tdnn=OfflineTdnnModelConfig(model=""), zipformer_ctc=OfflineZipformerCtcModelConfig(model=""), wenet_ctc=OfflineWenetCtcModelConfig(model=""), sense_voice=OfflineSenseVoiceModelConfig(model="", language="auto", use_itn=False), moonshine=OfflineMoonshineModelConfig(preprocessor="", encoder="", uncached_decoder="", cached_decoder="", merged_decoder="", decoder="", ), dolphin=OfflineDolphinModelConfig(model=""), canary=OfflineCanaryModelConfig(encoder="", decoder="", src_lang="", tgt_lang="", use_pnc=True), cohere_transcribe=OfflineCohereTranscribeModelConfig(encoder="", decoder="", language="", use_punct=True, use_itn=True), omnilingual=OfflineOmnilingualAsrCtcModelConfig(model=""), funasr_nano=OfflineFunASRNanoModelConfig(encoder_adaptor="", llm="", embedding="", tokenizer="", system_prompt="You are a helpful assistant.", user_prompt="语音转写：", max_new_tokens=512, temperature=1e-06, top_p=0.8, seed=42, language="", itn=True, hotwords=""), medasr=OfflineMedAsrCtcModelConfig(model=""), fire_red_asr_ctc=OfflineFireRedAsrCtcModelConfig(model=""), qwen3_asr=OfflineQwen3ASRModelConfig(conv_frontend="", encoder="", decoder="", tokenizer="", hotwords="", max_total_len=512, max_new_tokens=128, temperature=1e-06, top_p=0.8, seed=42), w2v_bert_ctc=OfflineW2vBertCtcModelConfig(model=""), kaldi=KaldiModelConfig(model_dir=""), telespeech_ctc="", tokens="./sherpa-onnx-nemo-haas-ja-v1.5-int8/tokens.txt", num_threads=2, debug=False, provider="cpu", model_type="nemo_transducer", modeling_unit="cjkchar", bpe_vocab=""), lm_config=OfflineLMConfig(model="", scale=0.5, lodr_scale=0.01, lodr_fst="", lodr_backoff_id=-1), ctc_fst_decoder_config=OfflineCtcFstDecoderConfig(graph="", max_active=3000), decoding_method="greedy_search", max_active_paths=4, hotwords_file="", hotwords_score=1.5, blank_penalty=0, rule_fsts="", rule_fars="", hr=HomophoneReplacerConfig(lexicon="", rule_fsts=""))
+Creating recognizer ...
+Recognizer created!
+Started
+Reading: ./ja-long.wav
+Started!
+0.490 -- 3.140: 第一課練習c
+4.060 -- 4.920: 1番
+5.830 -- 8.410: 初めまして、マイクミラーです。
+9.010 -- 11.890: アメリカから来ました。どうぞよろしく。
+12.430 -- 14.950: 佐藤です。どうぞよろしく。
+16.770 -- 17.430: 1
+18.260 -- 21.100: はじめまして、ジョゼサントスです。
+21.920 -- 24.860: ブラジルから来ました。どうぞよろしく。
+25.420 -- 28.010: 佐藤です。どうぞよろしく。
+29.770 -- 30.290: 2
+31.150 -- 37.270: はじめまして、カリナです。インドネシアから来ました。どうぞよろしく。
+38.360 -- 40.830: 佐藤です。どうぞよろしく。
+43.600 -- 44.330: 2番。
+45.280 -- 47.220: 失礼ですが、お名前は?
+47.720 -- 52.220: いいです。dさんですか?いいえ、いいです。
+54.160 -- 55.030: 1、
+55.650 -- 63.910: 失礼ですが、お名前はサントスです。サンタスさんですか?いえ、サントスです。
+67.220 -- 73.700: 失礼ですが、お名前はタワポンです。タナポンさんですか?いいえ。
+74.160 -- 75.280: タワポンです
+78.270 -- 79.210: 3番
+80.120 -- 85.210: 田中さん、おはようございます。おはようございます。こちらはミラーさんです。
+86.370 -- 88.430: 初めまして、ミラーです。
+89.060 -- 90.670: imcの社員です。
+91.250 -- 92.720: どうぞよろしくお願いします。
+93.210 -- 95.580: 田中です。よろしくお願いします。
+97.460 -- 98.340: 1、
+98.950 -- 102.290: 田中さん、おはようございます。おはようございます。
+102.830 -- 104.520: こちらはサントスさんです。
+105.430 -- 107.560: 初めまして、サントスです。
+108.100 -- 109.780: ブラジルエアーの社員です。
+110.350 -- 111.800: どうぞよろしくお願いします。
+112.410 -- 114.890: 田中です。よろしくお願いします。
+116.800 -- 117.290: 2
+118.170 -- 123.710: 田中さん、おはようございます。おはようございます。こちらはシュミットさんです。
+124.770 -- 126.760: はじめまして、シュミットです
+127.370 -- 128.910: パワー電気の社員です。
+129.400 -- 130.870: どうぞよろしくお願いします。
+131.390 -- 133.800: 田中です。よろしくお願いします。
+num threads: 2
+decoding method: greedy_search
+mode: intended
+Elapsed seconds: 8.057 s
+Real time factor (RTF): 8.057 / 136.348 = 0.059

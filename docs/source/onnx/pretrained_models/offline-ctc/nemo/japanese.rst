@@ -8,6 +8,11 @@ Japanese
 
 This page lists offline CTC models from `NeMo`_ for Japanese.
 
+For Japanese TDT models, see
+:doc:`Haas-ja-v1.0 </onnx/pretrained_models/offline-transducer/nemo/haas-ja-v1.0>`
+and :doc:`Haas-ja-v1.5 </onnx/pretrained_models/offline-transducer/nemo/haas-ja-v1.5>`.
+See :doc:`/onnx/nemo/japanese` for a comparison of the Japanese NeMo models.
+
 sherpa-onnx-nemo-parakeet-tdt_ctc-0.6b-ja-35000-int8 (Japanese, 日语)
 ------------------------------------------------------------------------
 
