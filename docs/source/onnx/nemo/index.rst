@@ -12,6 +12,7 @@ Speech Recognition models
    :maxdepth: 5
 
    ./tdt-models.rst
+   ./japanese.rst
    ../pretrained_models/offline-ctc/nemo/index.rst
    ./canary.rst
    ./nemotron-streaming.rst
