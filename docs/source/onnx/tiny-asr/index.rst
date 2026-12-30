@@ -198,6 +198,9 @@ Korean model:
     --num-threads=1 \
     ./sherpa-onnx-tiny-asr-zapformer-ko-int8/test_wavs/0.wav
 
+.. literalinclude:: ./code/sherpa-onnx-tiny-asr-zapformer-ko-int8.txt
+   :language: text
+
 For Japanese, download ``sherpa-onnx-tiny-asr-zapformer-ja-int8.tar.bz2`` and
 decode ``test_wavs/ja.wav``:
 
