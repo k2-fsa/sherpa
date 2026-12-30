@@ -66,6 +66,7 @@ Also, we show how to use it for speech recognition with pre-trained models.
    ./FireRedAsr/index
    ./Dolphin/index
    ./vosk/index
+   ./tiny-asr/index
    ./homophone-replacer/index.rst
 
 .. toctree::
