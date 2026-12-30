@@ -48,5 +48,5 @@ Started!
 num threads: 2
 decoding method: greedy_search
 mode: intended
-Elapsed seconds: 8.057 s
-Real time factor (RTF): 8.057 / 136.348 = 0.059
+Elapsed seconds: 8.101 s
+Real time factor (RTF): 8.101 / 136.348 = 0.059

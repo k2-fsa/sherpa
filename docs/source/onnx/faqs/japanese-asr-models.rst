@@ -13,9 +13,12 @@ link leads to download and usage instructions.
    * - Model and documentation
      - Languages
      - What to know
-   * - :doc:`Haas-ja-v1.5 </onnx/pretrained_models/offline-transducer/nemo/haas-ja-v1.5>`
+   * - :doc:`Haas-ja-v1.5 INT8 </onnx/pretrained_models/offline-transducer/nemo/haas-ja-v1.5>`
      - Japanese
      - TDT; select verbatim (default) or intended output. External encoder weights must accompany the ONNX file.
+   * - :doc:`Haas-ja-v1.5 INT4 </onnx/pretrained_models/offline-transducer/nemo/haas-ja-v1.5-int4>`
+     - Japanese
+     - TDT with a 4-bit encoder and INT8 decoder/joiner; supports verbatim and intended output.
    * - :doc:`Haas-ja-v1.0 </onnx/pretrained_models/offline-transducer/nemo/haas-ja-v1.0>`
      - Japanese
      - TDT; a single output mode, without the v1.5 mode selector.

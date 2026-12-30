@@ -12,9 +12,9 @@ Done!
 ----
 num threads: 2
 decoding method: greedy_search
-Elapsed seconds: 0.208 s
-Real time factor (RTF): 0.208 / 7.112 = 0.029
-First run RTF: 0.029 (0.208 s / 7.112 s)
+Elapsed seconds: 0.206 s
+Real time factor (RTF): 0.206 / 7.112 = 0.029
+First run RTF: 0.029 (0.206 s / 7.112 s)
 Run 2/3
 Started
 Done!
@@ -24,8 +24,8 @@ Done!
 ----
 num threads: 2
 decoding method: greedy_search
-Elapsed seconds: 0.206 s
-Real time factor (RTF): 0.206 / 7.112 = 0.029
+Elapsed seconds: 0.209 s
+Real time factor (RTF): 0.209 / 7.112 = 0.029
 Run 3/3
 Started
 Done!
@@ -35,6 +35,6 @@ Done!
 ----
 num threads: 2
 decoding method: greedy_search
-Elapsed seconds: 0.198 s
-Real time factor (RTF): 0.198 / 7.112 = 0.028
+Elapsed seconds: 0.195 s
+Real time factor (RTF): 0.195 / 7.112 = 0.027
 Average RTF excluding first run (2 runs): 0.028

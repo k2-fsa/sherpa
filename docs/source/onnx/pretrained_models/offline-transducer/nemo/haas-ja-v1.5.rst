@@ -11,7 +11,10 @@ Haas-ja-v1.5 is an offline Japanese Parakeet-TDT model. Compared with
 adds two decoder output modes: ``verbatim`` keeps fillers and disfluencies,
 while ``intended`` removes some fillers to produce a cleaner transcript. The
 v1.0 export has no mode input and uses its single default decoding behavior.
-For v1.5, verbatim is the default when ``--mode`` is omitted.
+For v1.5, verbatim is the default when ``--mode`` is omitted. The INT8
+package is documented on this page. The alternative INT4 encoder package with
+INT8 decoder and joiner is documented in
+:doc:`Haas-ja-v1.5 INT4 </onnx/pretrained_models/offline-transducer/nemo/haas-ja-v1.5-int4>`.
 
 .. note::
 
@@ -126,7 +129,9 @@ recognizer creation; runs 2 and 3 are useful for observing steady-state speed.
      --mode=verbatim \
      ./sherpa-onnx-nemo-haas-ja-v1.5-int8/test_wavs/ja2.wav
 
-The local run produced the following output:
+The local run produced the following output. The CLI writes diagnostics, JSON
+results, and timing to standard error in execution order. Append
+``2>output.txt`` to save the complete log:
 
 .. literalinclude:: /onnx/pretrained_models/offline-transducer/code-nemo/haas-ja-v1.5-verbatim.txt
    :language: text
@@ -199,6 +204,10 @@ thread. ``--mode=verbatim`` applies to every speech segment; change it to
 ``--mode=intended`` for cleaner transcripts with some fillers removed. If
 omitted, the mode defaults to ``verbatim``. An unsupported mode logs a warning
 and falls back to ``verbatim``.
+
+The CLI writes diagnostics, recognized segments, and timing to standard error
+in execution order. To save the complete log, append ``2>output.txt`` to the
+command.
 
 The command was run once with each mode. Segment start and end times are in
 seconds relative to the original recording. Expand a tab to see the complete
@@ -327,8 +336,8 @@ steady-state RTF is the average of runs 2 and 3; lower is faster.
      - Average RTF (runs 2-3)
      - Recognized text
    * - ``verbatim``
-     - 0.061
-     - 0.029
+     - 0.057
+     - 0.028
      - ええと、明日の会議は午後3時、いや、午後4時からです。資料は、あの、まだ送っていません。
    * - ``intended``
      - 0.029

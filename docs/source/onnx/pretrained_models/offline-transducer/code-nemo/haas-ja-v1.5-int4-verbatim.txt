@@ -1,0 +1,40 @@
+/Users/fangjun/open-source/sherpa-onnx/sherpa-onnx/csrc/parse-options.cc:Read:379 ./build/bin/sherpa-onnx-offline --encoder=./sherpa-onnx-nemo-haas-ja-v1.5-int4/encoder.int4.onnx --decoder=./sherpa-onnx-nemo-haas-ja-v1.5-int4/decoder.int8.onnx --joiner=./sherpa-onnx-nemo-haas-ja-v1.5-int4/joiner.int8.onnx --tokens=./sherpa-onnx-nemo-haas-ja-v1.5-int4/tokens.txt --provider=cpu --model-type=nemo_transducer --num-threads=2 --num-run=3 --mode=verbatim ./sherpa-onnx-nemo-haas-ja-v1.5-int4/test_wavs/ja2.wav
+
+OfflineRecognizerConfig(feat_config=FeatureExtractorConfig(sampling_rate=16000, feature_dim=80, low_freq=20, high_freq=-400, dither=0, normalize_samples=True, snip_edges=False, is_mfcc=False, num_ceps=13, use_energy=True), model_config=OfflineModelConfig(transducer=OfflineTransducerModelConfig(encoder_filename="./sherpa-onnx-nemo-haas-ja-v1.5-int4/encoder.int4.onnx", decoder_filename="./sherpa-onnx-nemo-haas-ja-v1.5-int4/decoder.int8.onnx", joiner_filename="./sherpa-onnx-nemo-haas-ja-v1.5-int4/joiner.int8.onnx"), paraformer=OfflineParaformerModelConfig(model=""), nemo_ctc=OfflineNemoEncDecCtcModelConfig(model=""), whisper=OfflineWhisperModelConfig(encoder="", decoder="", language="", task="transcribe", tail_paddings=-1, enable_token_timestamps=False, enable_segment_timestamps=False, ), fire_red_asr=OfflineFireRedAsrModelConfig(encoder="", decoder=""), tdnn=OfflineTdnnModelConfig(model=""), zipformer_ctc=OfflineZipformerCtcModelConfig(model=""), wenet_ctc=OfflineWenetCtcModelConfig(model=""), sense_voice=OfflineSenseVoiceModelConfig(model="", language="auto", use_itn=False), moonshine=OfflineMoonshineModelConfig(preprocessor="", encoder="", uncached_decoder="", cached_decoder="", merged_decoder="", decoder="", ), dolphin=OfflineDolphinModelConfig(model=""), canary=OfflineCanaryModelConfig(encoder="", decoder="", src_lang="", tgt_lang="", use_pnc=True), cohere_transcribe=OfflineCohereTranscribeModelConfig(encoder="", decoder="", language="", use_punct=True, use_itn=True), omnilingual=OfflineOmnilingualAsrCtcModelConfig(model=""), funasr_nano=OfflineFunASRNanoModelConfig(encoder_adaptor="", llm="", embedding="", tokenizer="", system_prompt="You are a helpful assistant.", user_prompt="语音转写：", max_new_tokens=512, temperature=1e-06, top_p=0.8, seed=42, language="", itn=True, hotwords=""), medasr=OfflineMedAsrCtcModelConfig(model=""), fire_red_asr_ctc=OfflineFireRedAsrCtcModelConfig(model=""), qwen3_asr=OfflineQwen3ASRModelConfig(conv_frontend="", encoder="", decoder="", tokenizer="", hotwords="", max_total_len=512, max_new_tokens=128, temperature=1e-06, top_p=0.8, seed=42), w2v_bert_ctc=OfflineW2vBertCtcModelConfig(model=""), kaldi=KaldiModelConfig(model_dir=""), telespeech_ctc="", tokens="./sherpa-onnx-nemo-haas-ja-v1.5-int4/tokens.txt", num_threads=2, debug=False, provider="cpu", model_type="nemo_transducer", modeling_unit="cjkchar", bpe_vocab=""), lm_config=OfflineLMConfig(model="", scale=0.5, lodr_scale=0.01, lodr_fst="", lodr_backoff_id=-1), ctc_fst_decoder_config=OfflineCtcFstDecoderConfig(graph="", max_active=3000), decoding_method="greedy_search", max_active_paths=4, hotwords_file="", hotwords_score=1.5, blank_penalty=0, rule_fsts="", rule_fars="", hr=HomophoneReplacerConfig(lexicon="", rule_fsts=""))
+Creating recognizer ...
+recognizer created in 0.747 s
+Run 1/3
+Started
+Done!
+
+./sherpa-onnx-nemo-haas-ja-v1.5-int4/test_wavs/ja2.wav
+{"lang": "", "lang_probs": [], "emotion": "", "event": "", "text": "えーと、明日の会議は午後3時、いや、午後4時からです。資料は、あの、まだ送っていません。", "timestamps": [0.32, 0.40, 0.48, 0.64, 0.88, 1.04, 1.36, 1.60, 1.76, 1.92, 2.08, 2.24, 2.40, 2.64, 2.80, 2.96, 3.04, 3.20, 3.36, 3.52, 3.68, 3.84, 4.16, 4.40, 4.72, 4.88, 5.12, 5.28, 5.44, 5.52, 5.60, 5.92, 6.24, 6.48, 6.88, 7.04], "durations": [0.08, 0.08, 0.08, 0.08, 0.16, 0.16, 0.24, 0.16, 0.16, 0.16, 0.16, 0.16, 0.24, 0.16, 0.16, 0.08, 0.16, 0.16, 0.16, 0.16, 0.16, 0.32, 0.24, 0.32, 0.16, 0.24, 0.16, 0.16, 0.08, 0.08, 0.16, 0.32, 0.24, 0.24, 0.16, 0.00], "tokens":[" え", "ー", "と", "、", "明", "日の", "会", "議", "は", "午", "後", "3", "時", "、", "い", "や", "、", "午", "後", "4", "時", "から", "です", "。", "資", "料", "は", "、", "あ", "の", "、", "まだ", "送", "ってい", "ません", "。"], "ys_log_probs": [-0.013656, -1.002353, -0.447391, -0.078529, -0.005387, -0.034842, -0.000259, -0.001135, -0.001353, -0.000558, -0.000658, -0.002867, -0.000154, -0.026986, -0.007795, -0.002427, -0.030676, -0.000252, -0.000594, -0.013628, -0.000106, -0.000376, -0.001515, -0.002119, -0.003736, -0.000356, -0.000251, -0.040103, -0.012529, -0.001493, -0.049345, -0.000669, -0.000963, -0.006889, -0.002269, -0.003379], "words": []}
+----
+num threads: 2
+decoding method: greedy_search
+Elapsed seconds: 0.786 s
+Real time factor (RTF): 0.786 / 7.112 = 0.110
+First run RTF: 0.110 (0.786 s / 7.112 s)
+Run 2/3
+Started
+Done!
+
+./sherpa-onnx-nemo-haas-ja-v1.5-int4/test_wavs/ja2.wav
+{"lang": "", "lang_probs": [], "emotion": "", "event": "", "text": "えーと、明日の会議は午後3時、いや、午後4時からです。資料は、あの、まだ送っていません。", "timestamps": [0.32, 0.40, 0.48, 0.64, 0.88, 1.04, 1.36, 1.60, 1.76, 1.92, 2.08, 2.24, 2.40, 2.64, 2.80, 2.96, 3.04, 3.20, 3.36, 3.52, 3.68, 3.84, 4.16, 4.40, 4.72, 4.88, 5.12, 5.28, 5.44, 5.52, 5.60, 5.92, 6.24, 6.48, 6.88, 7.04], "durations": [0.08, 0.08, 0.08, 0.08, 0.16, 0.16, 0.24, 0.16, 0.16, 0.16, 0.16, 0.16, 0.24, 0.16, 0.16, 0.08, 0.16, 0.16, 0.16, 0.16, 0.16, 0.32, 0.24, 0.32, 0.16, 0.24, 0.16, 0.16, 0.08, 0.08, 0.16, 0.32, 0.24, 0.24, 0.16, 0.00], "tokens":[" え", "ー", "と", "、", "明", "日の", "会", "議", "は", "午", "後", "3", "時", "、", "い", "や", "、", "午", "後", "4", "時", "から", "です", "。", "資", "料", "は", "、", "あ", "の", "、", "まだ", "送", "ってい", "ません", "。"], "ys_log_probs": [-0.013656, -1.002353, -0.447391, -0.078529, -0.005387, -0.034842, -0.000259, -0.001135, -0.001353, -0.000558, -0.000658, -0.002867, -0.000154, -0.026986, -0.007795, -0.002427, -0.030676, -0.000252, -0.000594, -0.013628, -0.000106, -0.000376, -0.001515, -0.002119, -0.003736, -0.000356, -0.000251, -0.040103, -0.012529, -0.001493, -0.049345, -0.000669, -0.000963, -0.006889, -0.002269, -0.003379], "words": []}
+----
+num threads: 2
+decoding method: greedy_search
+Elapsed seconds: 0.597 s
+Real time factor (RTF): 0.597 / 7.112 = 0.084
+Run 3/3
+Started
+Done!
+
+./sherpa-onnx-nemo-haas-ja-v1.5-int4/test_wavs/ja2.wav
+{"lang": "", "lang_probs": [], "emotion": "", "event": "", "text": "えーと、明日の会議は午後3時、いや、午後4時からです。資料は、あの、まだ送っていません。", "timestamps": [0.32, 0.40, 0.48, 0.64, 0.88, 1.04, 1.36, 1.60, 1.76, 1.92, 2.08, 2.24, 2.40, 2.64, 2.80, 2.96, 3.04, 3.20, 3.36, 3.52, 3.68, 3.84, 4.16, 4.40, 4.72, 4.88, 5.12, 5.28, 5.44, 5.52, 5.60, 5.92, 6.24, 6.48, 6.88, 7.04], "durations": [0.08, 0.08, 0.08, 0.08, 0.16, 0.16, 0.24, 0.16, 0.16, 0.16, 0.16, 0.16, 0.24, 0.16, 0.16, 0.08, 0.16, 0.16, 0.16, 0.16, 0.16, 0.32, 0.24, 0.32, 0.16, 0.24, 0.16, 0.16, 0.08, 0.08, 0.16, 0.32, 0.24, 0.24, 0.16, 0.00], "tokens":[" え", "ー", "と", "、", "明", "日の", "会", "議", "は", "午", "後", "3", "時", "、", "い", "や", "、", "午", "後", "4", "時", "から", "です", "。", "資", "料", "は", "、", "あ", "の", "、", "まだ", "送", "ってい", "ません", "。"], "ys_log_probs": [-0.013656, -1.002353, -0.447391, -0.078529, -0.005387, -0.034842, -0.000259, -0.001135, -0.001353, -0.000558, -0.000658, -0.002867, -0.000154, -0.026986, -0.007795, -0.002427, -0.030676, -0.000252, -0.000594, -0.013628, -0.000106, -0.000376, -0.001515, -0.002119, -0.003736, -0.000356, -0.000251, -0.040103, -0.012529, -0.001493, -0.049345, -0.000669, -0.000963, -0.006889, -0.002269, -0.003379], "words": []}
+----
+num threads: 2
+decoding method: greedy_search
+Elapsed seconds: 0.590 s
+Real time factor (RTF): 0.590 / 7.112 = 0.083
+Average RTF excluding first run (2 runs): 0.083
