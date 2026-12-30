@@ -7,11 +7,6 @@ Recognizer created!
 Started
 Reading: ./ja-long.wav
 Started!
-num threads: 2
-decoding method: greedy_search
-mode: verbatim
-Elapsed seconds: 8.692 s
-Real time factor (RTF): 8.692 / 136.348 = 0.064
 0.490 -- 3.140: 第一課練習c
 4.060 -- 4.920: 1番
 5.830 -- 8.410: 初めまして、マイクミラーです。
@@ -50,3 +45,8 @@ Real time factor (RTF): 8.692 / 136.348 = 0.064
 127.370 -- 128.910: パワー電気の社員です。
 129.400 -- 130.870: どうぞよろしくお願いします。
 131.390 -- 133.800: 田中です。よろしくお願いします。
+num threads: 2
+decoding method: greedy_search
+mode: verbatim
+Elapsed seconds: 8.390 s
+Real time factor (RTF): 8.390 / 136.348 = 0.062
