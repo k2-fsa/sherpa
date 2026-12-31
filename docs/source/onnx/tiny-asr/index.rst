@@ -18,11 +18,10 @@ release.
 .. caution::
 
    The TinyASR model weights are licensed under the
-   `GNU General Public License version 3.0 (GPL-3.0)
-   <https://huggingface.co/TelegramMessenger/TinyASR/blob/7a22af6ecb5b28aab96afb92be6b528b079a4d7d/LICENSE>`_.
+   `Apache License 2.0 <https://www.apache.org/licenses/LICENSE-2.0>`_.
    That license is separate from the license of the `sherpa-onnx`_ software,
    and every model package contains the upstream ``LICENSE`` file. Please read
-   the GPL-3.0 terms before you redistribute a model or ship it inside a
+   the Apache-2.0 terms before you redistribute a model or ship it inside a
    product.
 
 .. note::
@@ -233,12 +232,12 @@ Licenses
 Model weights
 ^^^^^^^^^^^^^
 
-The TinyASR model weights are licensed under the GNU General Public License
-version 3.0 (GPL-3.0). The weights come from the upstream
+The TinyASR model weights are licensed under the
+`Apache License 2.0 <https://www.apache.org/licenses/LICENSE-2.0>`_. The
+weights come from the upstream
 `TelegramMessenger/TinyASR <https://huggingface.co/TelegramMessenger/TinyASR>`_
-model, and each package contains its ``LICENSE`` file. The GPL-3.0 license
-covers the model, and it is separate from the license of the `sherpa-onnx`_
-software.
+model, and each package contains its ``LICENSE`` file. Apache-2.0 covers the
+model, and it is separate from the license of the `sherpa-onnx`_ software.
 
 Test audio
 ^^^^^^^^^^
