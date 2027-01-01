@@ -73,7 +73,7 @@ async def run(server_addr: str, server_port: int, test_wavs: List[str]):
                 )
                 sample_rate = 16000
 
-            wave = wave.squeeze(0).contiguous()
+            wave = wave[0].contiguous()
 
             # wave is a 1-D float32 tensor normalized to the range [-1, 1]
             # The format of the message sent to the server for each wave is
