@@ -92,14 +92,17 @@
 
 .. hint::
 
-   对于 Linux 用户，请使用::
+   Linux、macOS 和 Windows 用户均可使用下面的命令安装预编译的 wheel::
 
-      pip install --only-binary :all: pynini
+      pip install pynini -f https://csukuangfj.github.io/pynini/download.html --no-index
 
-   对于非 Linux 用户，请找一台 Linux 系统的电脑，变成 Linux 用户。
+   这些 wheel 由 `csukuangfj/pynini <https://github.com/csukuangfj/pynini>`_
+   提供，已静态链接 OpenFst，无需单独安装 OpenFst。
+   支持的平台、Python 版本及全部 wheel 请见
+   `下载页面 <https://csukuangfj.github.io/pynini/download.html>`_。
 
-   任何有关 `pynini <https://github.com/kylebgorman/pynini>`_ 的安装问题，请去
-   `<https://github.com/kylebgorman/pynini/issues>`_ 提问。
+   使用这些 wheel 时遇到安装问题，请去
+   `<https://github.com/csukuangfj/pynini/issues>`_ 提问。
 
    友情提示：我们还提供一个 `colab <https://colab.research.google.com/drive/1jEaS3s8FbRJIcVQJv2EQx19EM_mnuARi?usp=sharing>`_ ，供在线生成规则文件。
 
