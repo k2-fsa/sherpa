@@ -1,0 +1,530 @@
+<!-- see https://stackoverflow.com/questions/2454577/sphinx-restructuredtext-show-hide-code-snippets -->
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TinyASR &mdash; sherpa 1.3 documentation</title>
+      <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
+      <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
+      <link rel="stylesheet" href="../../_static/copybutton.css" type="text/css" />
+      <link rel="stylesheet" href="../../_static/custom.css" type="text/css" />
+      <link rel="stylesheet" href="../../_static/css/user.define.css" type="text/css" />
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
+        <script src="../../_static/jquery.js"></script>
+        <script src="../../_static/underscore.js"></script>
+        <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="../../_static/doctools.js"></script>
+        <script src="../../_static/clipboard.min.js"></script>
+        <script src="../../_static/copybutton.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="拼音词组匹配替换" href="../homophone-replacer/index.html" />
+    <link rel="prev" title="Vosk (Kaldi nnet3)" href="../vosk/index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+            <a href="../../index.html" class="icon icon-home"> sherpa
+          </a>
+              <div class="version">
+                1.3
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../intro.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../pdf.html">Download pdf</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../social-groups.html">Social groups</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../huggingface/index.html">Run Next-gen Kaldi in your browser</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../pretrained-models.html">Pre-trained models</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">k2-fsa/sherpa</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../sherpa/index.html">sherpa</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">k2-fsa/sherpa-ncnn</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../ncnn/index.html">sherpa-ncnn</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">k2-fsa/sherpa-onnx</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">sherpa-onnx</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/index.html">Tutorials</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../install/index.html">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../faqs/index.html">Frequently Asked Question (FAQs)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../python/index.html">Python</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c-api/index.html">C API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../java-api/index.html">Java API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../javascript-api/index.html">Javascript API (Node-Addon)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../kotlin-api/index.html">Kotlin API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../swift-api/index.html">Swift API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../go-api/index.html">Go API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../rust-api/index.html">Rust API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../csharp-api/index.html">C# API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pascal-api/index.html">Pascal API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../lazarus/index.html">Lazarus</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../wasm/index.html">WebAssembly</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../android/index.html">Android</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../harmony-os/index.html">HarmonyOS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ios/index.html">iOS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../flutter/index.html">Flutter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tauri/index.html">Tauri Desktop Apps</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../websocket/index.html">WebSocket</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../hotwords/index.html">Hotwords (Contextual biasing)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../kws/index.html">Keyword spotting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../punctuation/index.html">Punctuation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../diacritization/index.html">Diacritization (Arabic Tashkeel)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../audio-tagging/index.html">Audio tagging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../spoken-language-identification/index.html">Spoken language identification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../vad/index.html">VAD</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../medasr/index.html">Google MedASR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../w2v-bert/index.html">w2v-BERT 2.0 CTC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pretrained_models/index.html">Pre-trained models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pretrained_models/whisper/index.html">Whisper</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../moonshine/index.html">Moonshine</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../omnilingual-asr/index.html">Omnilingual ASR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sense-voice/index.html">SenseVoice</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cohere_transcribe/index.html">Cohere Transcribe</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../funasr-nano/index.html">FunASR Nano</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../qwen3-asr/index.html">Qwen3-ASR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../paraformer/index.html">Paraformer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nemo/index.html">NeMo</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../FireRedAsr/index.html">FireRedAsr</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Dolphin/index.html">Dolphin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../vosk/index.html">Vosk (Kaldi nnet3)</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">TinyASR</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#offline-models">Offline models</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#zapformer">Zapformer</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#zipformer">Zipformer</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#download">Download</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#decode-files">Decode files</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#licenses">Licenses</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#model-weights">Model weights</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#test-audio">Test audio</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#use-tinyasr-with-our-apis">Use TinyASR with our APIs</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../homophone-replacer/index.html">拼音词组匹配替换</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../speaker-diarization/index.html">Speaker Diarization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../speaker-identification/index.html">Speaker Identification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../speech-enhancement/index.html">Speech enhancement</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../source-separation/index.html">Source separation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../qnn/index.html">Qualcomm NPU (QNN, HTP)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../rknn/index.html">rknn</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../spacemit/index.html">SpacemiT CPUs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ascend/index.html">Ascend NPU (昇腾 NPU)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tts/index.html">Text-to-speech (TTS)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../forced-alignment/index.html">Forced alignment</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Triton</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../triton/overview.html">Triton</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">sherpa</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content style-external-links">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home"></a> &raquo;</li>
+          <li><a href="../index.html">sherpa-onnx</a> &raquo;</li>
+      <li>TinyASR</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/k2-fsa/sherpa/blob/master/docs/source/onnx/tiny-asr/index.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="tinyasr">
+<span id="onnx-tiny-asr"></span><h1>TinyASR<a class="headerlink" href="#tinyasr" title="Permalink to this heading"></a></h1>
+<p>This section describes how to use models from
+<a class="reference external" href="https://huggingface.co/TelegramMessenger/TinyASR">TinyASR</a>.</p>
+<p><a class="reference external" href="https://huggingface.co/TelegramMessenger/TinyASR">TinyASR</a> is a multilingual
+speech recognition model from Telegram. It uses the Zapformer and Zipformer
+architectures, supports 75 languages, and runs fast on CPU. We have exported it
+to <a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx">sherpa-onnx</a> with the scripts in
+<a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/tree/master/scripts/tiny_asr">scripts/tiny_asr</a>
+and uploaded the models to the
+<a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/releases/tag/asr-models">asr-models</a>
+release.</p>
+<div class="admonition caution">
+<p class="admonition-title">Caution</p>
+<p>The TinyASR model weights are licensed under the
+<a class="reference external" href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a>.
+That license is separate from the license of the <a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx">sherpa-onnx</a> software,
+and every model package contains the upstream <code class="docutils literal notranslate"><span class="pre">LICENSE</span></code> file. Please read
+the Apache-2.0 terms before you redistribute a model or ship it inside a
+product.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>TinyASR support was added on <a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx">sherpa-onnx</a> <code class="docutils literal notranslate"><span class="pre">master</span></code> after <code class="docutils literal notranslate"><span class="pre">v2.0.4</span></code>
+(<a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/pull/4611">PR #4611</a> and
+<a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/pull/4641">PR #4641</a>). The
+<code class="docutils literal notranslate"><span class="pre">v2.0.4</span></code> release does not contain it, so please build <a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx">sherpa-onnx</a> from
+source.</p>
+</div>
+<section id="offline-models">
+<h2>Offline models<a class="headerlink" href="#offline-models" title="Permalink to this heading"></a></h2>
+<p>All TinyASR packages are non-streaming (offline) models. Every model comes in
+two flavors:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">int8</span></code> or <code class="docutils literal notranslate"><span class="pre">fp32</span></code>: the <code class="docutils literal notranslate"><span class="pre">int8</span></code> models are much smaller; they are
+produced from the <code class="docutils literal notranslate"><span class="pre">fp32</span></code> graphs with ONNX Runtime dynamic quantization</p></li>
+</ul>
+</div></blockquote>
+<section id="zapformer">
+<h3>Zapformer<a class="headerlink" href="#zapformer" title="Permalink to this heading"></a></h3>
+<p>These packages cover Korean (<code class="docutils literal notranslate"><span class="pre">ko</span></code>), Japanese (<code class="docutils literal notranslate"><span class="pre">ja</span></code>), Lithuanian (<code class="docutils literal notranslate"><span class="pre">lt</span></code>),
+Latvian (<code class="docutils literal notranslate"><span class="pre">lv</span></code>), Kazakh (<code class="docutils literal notranslate"><span class="pre">kk</span></code>), Kyrgyz (<code class="docutils literal notranslate"><span class="pre">ky</span></code>), Thai (<code class="docutils literal notranslate"><span class="pre">th</span></code>), and Lao
+(<code class="docutils literal notranslate"><span class="pre">lo</span></code>).</p>
+<p>The model names in the table below are shortened; for instance,
+<code class="docutils literal notranslate"><span class="pre">zapformer-ko-int8</span></code> is short for
+<code class="docutils literal notranslate"><span class="pre">sherpa-onnx-tiny-asr-zapformer-ko-int8</span></code>. Please click a name to download the
+model archive.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Model</p></th>
+<th class="head"><p>Size</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-tiny-asr-zapformer-ko-int8.tar.bz2">zapformer-ko-int8</a></p></td>
+<td><p>67 MB</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-tiny-asr-zapformer-ko.tar.bz2">zapformer-ko</a></p></td>
+<td><p>253 MB</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-tiny-asr-zapformer-ja-int8.tar.bz2">zapformer-ja-int8</a></p></td>
+<td><p>67 MB</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-tiny-asr-zapformer-ja.tar.bz2">zapformer-ja</a></p></td>
+<td><p>109 MB</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-tiny-asr-zapformer-lt-int8.tar.bz2">zapformer-lt-int8</a></p></td>
+<td><p>66 MB</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-tiny-asr-zapformer-lt.tar.bz2">zapformer-lt</a></p></td>
+<td><p>246 MB</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-tiny-asr-zapformer-lv-int8.tar.bz2">zapformer-lv-int8</a></p></td>
+<td><p>66 MB</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-tiny-asr-zapformer-lv.tar.bz2">zapformer-lv</a></p></td>
+<td><p>246 MB</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-tiny-asr-zapformer-kk-int8.tar.bz2">zapformer-kk-int8</a></p></td>
+<td><p>67 MB</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-tiny-asr-zapformer-kk.tar.bz2">zapformer-kk</a></p></td>
+<td><p>250 MB</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-tiny-asr-zapformer-ky-int8.tar.bz2">zapformer-ky-int8</a></p></td>
+<td><p>66 MB</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-tiny-asr-zapformer-ky.tar.bz2">zapformer-ky</a></p></td>
+<td><p>250 MB</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-tiny-asr-zapformer-th-int8.tar.bz2">zapformer-th-int8</a></p></td>
+<td><p>66 MB</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-tiny-asr-zapformer-th.tar.bz2">zapformer-th</a></p></td>
+<td><p>248 MB</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-tiny-asr-zapformer-lo-int8.tar.bz2">zapformer-lo-int8</a></p></td>
+<td><p>66 MB</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-tiny-asr-zapformer-lo.tar.bz2">zapformer-lo</a></p></td>
+<td><p>248 MB</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="zipformer">
+<h3>Zipformer<a class="headerlink" href="#zipformer" title="Permalink to this heading"></a></h3>
+<p>These packages cover Chinese in the simplified (<code class="docutils literal notranslate"><span class="pre">zh-hans</span></code>) and traditional
+(<code class="docutils literal notranslate"><span class="pre">zh-hant</span></code>) script, French (<code class="docutils literal notranslate"><span class="pre">fr</span></code>), German (<code class="docutils literal notranslate"><span class="pre">de</span></code>), English (<code class="docutils literal notranslate"><span class="pre">en</span></code>),
+Spanish (<code class="docutils literal notranslate"><span class="pre">es</span></code>), Italian (<code class="docutils literal notranslate"><span class="pre">it</span></code>), and Portuguese (<code class="docutils literal notranslate"><span class="pre">pt</span></code>).</p>
+<p>The model names in the table below are shortened; for instance,
+<code class="docutils literal notranslate"><span class="pre">zipformer-zh-hans-int8</span></code> is short for
+<code class="docutils literal notranslate"><span class="pre">sherpa-onnx-tiny-asr-zipformer-zh-hans-int8</span></code>. Please click a name to
+download the model archive.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Model</p></th>
+<th class="head"><p>Size</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-tiny-asr-zipformer-zh-hans-int8.tar.bz2">zipformer-zh-hans-int8</a></p></td>
+<td><p>66 MB</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-tiny-asr-zipformer-zh-hans.tar.bz2">zipformer-zh-hans</a></p></td>
+<td><p>112 MB</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-tiny-asr-zipformer-zh-hant-int8.tar.bz2">zipformer-zh-hant-int8</a></p></td>
+<td><p>66 MB</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-tiny-asr-zipformer-zh-hant.tar.bz2">zipformer-zh-hant</a></p></td>
+<td><p>112 MB</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-tiny-asr-zipformer-fr-int8.tar.bz2">zipformer-fr-int8</a></p></td>
+<td><p>57 MB</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-tiny-asr-zipformer-fr.tar.bz2">zipformer-fr</a></p></td>
+<td><p>98 MB</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-tiny-asr-zipformer-de-int8.tar.bz2">zipformer-de-int8</a></p></td>
+<td><p>57 MB</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-tiny-asr-zipformer-de.tar.bz2">zipformer-de</a></p></td>
+<td><p>98 MB</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-tiny-asr-zipformer-en-int8.tar.bz2">zipformer-en-int8</a></p></td>
+<td><p>55 MB</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-tiny-asr-zipformer-en.tar.bz2">zipformer-en</a></p></td>
+<td><p>236 MB</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-tiny-asr-zipformer-es-int8.tar.bz2">zipformer-es-int8</a></p></td>
+<td><p>55 MB</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-tiny-asr-zipformer-es.tar.bz2">zipformer-es</a></p></td>
+<td><p>236 MB</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-tiny-asr-zipformer-it-int8.tar.bz2">zipformer-it-int8</a></p></td>
+<td><p>55 MB</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-tiny-asr-zipformer-it.tar.bz2">zipformer-it</a></p></td>
+<td><p>236 MB</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-tiny-asr-zipformer-pt-int8.tar.bz2">zipformer-pt-int8</a></p></td>
+<td><p>55 MB</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-tiny-asr-zipformer-pt.tar.bz2">zipformer-pt</a></p></td>
+<td><p>236 MB</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="download">
+<h3>Download<a class="headerlink" href="#download" title="Permalink to this heading"></a></h3>
+<p>Please use the following commands to download the <code class="docutils literal notranslate"><span class="pre">int8</span></code> Korean model:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">cd</span> <span class="o">/</span><span class="n">path</span><span class="o">/</span><span class="n">to</span><span class="o">/</span><span class="n">sherpa</span><span class="o">-</span><span class="n">onnx</span>
+
+<span class="n">wget</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">github</span><span class="o">.</span><span class="n">com</span><span class="o">/</span><span class="n">k2</span><span class="o">-</span><span class="n">fsa</span><span class="o">/</span><span class="n">sherpa</span><span class="o">-</span><span class="n">onnx</span><span class="o">/</span><span class="n">releases</span><span class="o">/</span><span class="n">download</span><span class="o">/</span><span class="n">asr</span><span class="o">-</span><span class="n">models</span><span class="o">/</span><span class="n">sherpa</span><span class="o">-</span><span class="n">onnx</span><span class="o">-</span><span class="n">tiny</span><span class="o">-</span><span class="n">asr</span><span class="o">-</span><span class="n">zapformer</span><span class="o">-</span><span class="n">ko</span><span class="o">-</span><span class="n">int8</span><span class="o">.</span><span class="n">tar</span><span class="o">.</span><span class="n">bz2</span>
+<span class="n">tar</span> <span class="n">xvf</span> <span class="n">sherpa</span><span class="o">-</span><span class="n">onnx</span><span class="o">-</span><span class="n">tiny</span><span class="o">-</span><span class="n">asr</span><span class="o">-</span><span class="n">zapformer</span><span class="o">-</span><span class="n">ko</span><span class="o">-</span><span class="n">int8</span><span class="o">.</span><span class="n">tar</span><span class="o">.</span><span class="n">bz2</span>
+<span class="n">rm</span> <span class="n">sherpa</span><span class="o">-</span><span class="n">onnx</span><span class="o">-</span><span class="n">tiny</span><span class="o">-</span><span class="n">asr</span><span class="o">-</span><span class="n">zapformer</span><span class="o">-</span><span class="n">ko</span><span class="o">-</span><span class="n">int8</span><span class="o">.</span><span class="n">tar</span><span class="o">.</span><span class="n">bz2</span>
+</pre></div>
+</div>
+<p>After downloading, you should find the following files:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">ls</span> <span class="o">-</span><span class="n">lh</span> <span class="n">sherpa</span><span class="o">-</span><span class="n">onnx</span><span class="o">-</span><span class="n">tiny</span><span class="o">-</span><span class="n">asr</span><span class="o">-</span><span class="n">zapformer</span><span class="o">-</span><span class="n">ko</span><span class="o">-</span><span class="n">int8</span>
+
+<span class="n">total</span> <span class="mi">69</span><span class="n">M</span>
+<span class="o">-</span><span class="n">rw</span><span class="o">-</span><span class="n">r</span><span class="o">--</span><span class="n">r</span><span class="o">--</span> <span class="mi">1</span> <span class="n">sandbox</span> <span class="n">sandbox</span>  <span class="mi">35</span><span class="n">K</span> <span class="n">Dec</span> <span class="mi">28</span> <span class="mi">07</span><span class="p">:</span><span class="mi">45</span> <span class="n">LICENSE</span>
+<span class="o">-</span><span class="n">rw</span><span class="o">-</span><span class="n">r</span><span class="o">--</span><span class="n">r</span><span class="o">--</span> <span class="mi">1</span> <span class="n">sandbox</span> <span class="n">sandbox</span> <span class="mf">1.1</span><span class="n">K</span> <span class="n">Dec</span> <span class="mi">28</span> <span class="mi">07</span><span class="p">:</span><span class="mi">45</span> <span class="n">README</span><span class="o">.</span><span class="n">md</span>
+<span class="o">-</span><span class="n">rw</span><span class="o">-</span><span class="n">r</span><span class="o">--</span><span class="n">r</span><span class="o">--</span> <span class="mi">1</span> <span class="n">sandbox</span> <span class="n">sandbox</span> <span class="mf">2.0</span><span class="n">M</span> <span class="n">Dec</span> <span class="mi">28</span> <span class="mi">07</span><span class="p">:</span><span class="mi">45</span> <span class="n">decoder</span><span class="o">.</span><span class="n">int8</span><span class="o">.</span><span class="n">onnx</span>
+<span class="o">-</span><span class="n">rw</span><span class="o">-</span><span class="n">r</span><span class="o">--</span><span class="n">r</span><span class="o">--</span> <span class="mi">1</span> <span class="n">sandbox</span> <span class="n">sandbox</span>  <span class="mi">65</span><span class="n">M</span> <span class="n">Dec</span> <span class="mi">28</span> <span class="mi">07</span><span class="p">:</span><span class="mi">45</span> <span class="n">encoder</span><span class="o">.</span><span class="n">int8</span><span class="o">.</span><span class="n">onnx</span>
+<span class="o">-</span><span class="n">rw</span><span class="o">-</span><span class="n">r</span><span class="o">--</span><span class="n">r</span><span class="o">--</span> <span class="mi">1</span> <span class="n">sandbox</span> <span class="n">sandbox</span> <span class="mf">2.1</span><span class="n">M</span> <span class="n">Dec</span> <span class="mi">28</span> <span class="mi">07</span><span class="p">:</span><span class="mi">45</span> <span class="n">joiner</span><span class="o">.</span><span class="n">int8</span><span class="o">.</span><span class="n">onnx</span>
+<span class="n">drwxr</span><span class="o">-</span><span class="n">xr</span><span class="o">-</span><span class="n">x</span> <span class="mi">2</span> <span class="n">sandbox</span> <span class="n">sandbox</span> <span class="mf">4.0</span><span class="n">K</span> <span class="n">Dec</span> <span class="mi">28</span> <span class="mi">07</span><span class="p">:</span><span class="mi">45</span> <span class="n">test_wavs</span>
+<span class="o">-</span><span class="n">rw</span><span class="o">-</span><span class="n">r</span><span class="o">--</span><span class="n">r</span><span class="o">--</span> <span class="mi">1</span> <span class="n">sandbox</span> <span class="n">sandbox</span>  <span class="mi">34</span><span class="n">K</span> <span class="n">Dec</span> <span class="mi">28</span> <span class="mi">07</span><span class="p">:</span><span class="mi">45</span> <span class="n">tokens</span><span class="o">.</span><span class="n">txt</span>
+</pre></div>
+</div>
+<div class="admonition hint">
+<p class="admonition-title">Hint</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">fp32</span></code> models use <code class="docutils literal notranslate"><span class="pre">encoder.onnx</span></code>, <code class="docutils literal notranslate"><span class="pre">decoder.onnx</span></code> and
+<code class="docutils literal notranslate"><span class="pre">joiner.onnx</span></code> instead. The <code class="docutils literal notranslate"><span class="pre">int8</span></code> Zipformer packages keep the recurrent
+decoder in FP32, so they contain <code class="docutils literal notranslate"><span class="pre">decoder.onnx</span></code> together with
+<code class="docutils literal notranslate"><span class="pre">encoder.int8.onnx</span></code> and <code class="docutils literal notranslate"><span class="pre">joiner.int8.onnx</span></code>.</p>
+</div>
+<div class="admonition hint">
+<p class="admonition-title">Hint</p>
+<p>The Korean package contains four test wave files and <code class="docutils literal notranslate"><span class="pre">trans.txt</span></code>, which
+lists their transcripts. The Japanese package contains <code class="docutils literal notranslate"><span class="pre">ja.wav</span></code>. Every
+other package contains one test wave file, <code class="docutils literal notranslate"><span class="pre">test_wavs/0.wav</span></code>.</p>
+</div>
+</section>
+<section id="decode-files">
+<h3>Decode files<a class="headerlink" href="#decode-files" title="Permalink to this heading"></a></h3>
+<p>Please use the following command to decode a wave file with the <code class="docutils literal notranslate"><span class="pre">int8</span></code>
+Korean model:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>/path/to/sherpa-onnx
+
+./build/bin/sherpa-onnx-offline<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--tokens<span class="o">=</span>./sherpa-onnx-tiny-asr-zapformer-ko-int8/tokens.txt<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--encoder<span class="o">=</span>./sherpa-onnx-tiny-asr-zapformer-ko-int8/encoder.int8.onnx<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--decoder<span class="o">=</span>./sherpa-onnx-tiny-asr-zapformer-ko-int8/decoder.int8.onnx<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--joiner<span class="o">=</span>./sherpa-onnx-tiny-asr-zapformer-ko-int8/joiner.int8.onnx<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--decoding-method<span class="o">=</span>greedy_search<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--num-threads<span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>./sherpa-onnx-tiny-asr-zapformer-ko-int8/test_wavs/0.wav
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>/tmp/sherpa-onnx/sherpa-onnx/csrc/parse-options.cc:Read:379 ./build/bin/sherpa-onnx-offline --tokens=./sherpa-onnx-tiny-asr-zapformer-ko-int8/tokens.txt --encoder=./sherpa-onnx-tiny-asr-zapformer-ko-int8/encoder.int8.onnx --decoder=./sherpa-onnx-tiny-asr-zapformer-ko-int8/decoder.int8.onnx --joiner=./sherpa-onnx-tiny-asr-zapformer-ko-int8/joiner.int8.onnx --decoding-method=greedy_search --num-threads=1 ./sherpa-onnx-tiny-asr-zapformer-ko-int8/test_wavs/0.wav 
+
+OfflineRecognizerConfig(feat_config=FeatureExtractorConfig(sampling_rate=16000, feature_dim=80, low_freq=20, high_freq=-400, dither=0, normalize_samples=True, snip_edges=False, is_mfcc=False, num_ceps=13, use_energy=True), model_config=OfflineModelConfig(transducer=OfflineTransducerModelConfig(encoder_filename="./sherpa-onnx-tiny-asr-zapformer-ko-int8/encoder.int8.onnx", decoder_filename="./sherpa-onnx-tiny-asr-zapformer-ko-int8/decoder.int8.onnx", joiner_filename="./sherpa-onnx-tiny-asr-zapformer-ko-int8/joiner.int8.onnx"), paraformer=OfflineParaformerModelConfig(model=""), nemo_ctc=OfflineNemoEncDecCtcModelConfig(model=""), whisper=OfflineWhisperModelConfig(encoder="", decoder="", language="", task="transcribe", tail_paddings=-1, enable_token_timestamps=False, enable_segment_timestamps=False, ), fire_red_asr=OfflineFireRedAsrModelConfig(encoder="", decoder=""), tdnn=OfflineTdnnModelConfig(model=""), zipformer_ctc=OfflineZipformerCtcModelConfig(model=""), wenet_ctc=OfflineWenetCtcModelConfig(model=""), sense_voice=OfflineSenseVoiceModelConfig(model="", language="auto", use_itn=False), moonshine=OfflineMoonshineModelConfig(preprocessor="", encoder="", uncached_decoder="", cached_decoder="", merged_decoder="", decoder="", ), dolphin=OfflineDolphinModelConfig(model=""), canary=OfflineCanaryModelConfig(encoder="", decoder="", src_lang="", tgt_lang="", use_pnc=True), cohere_transcribe=OfflineCohereTranscribeModelConfig(encoder="", decoder="", language="", use_punct=True, use_itn=True), omnilingual=OfflineOmnilingualAsrCtcModelConfig(model=""), funasr_nano=OfflineFunASRNanoModelConfig(encoder_adaptor="", llm="", embedding="", tokenizer="", system_prompt="You are a helpful assistant.", user_prompt="语音转写：", max_new_tokens=512, temperature=1e-06, top_p=0.8, seed=42, language="", itn=True, hotwords=""), medasr=OfflineMedAsrCtcModelConfig(model=""), fire_red_asr_ctc=OfflineFireRedAsrCtcModelConfig(model=""), qwen3_asr=OfflineQwen3ASRModelConfig(conv_frontend="", encoder="", decoder="", tokenizer="", hotwords="", max_total_len=512, max_new_tokens=128, temperature=1e-06, top_p=0.8, seed=42), w2v_bert_ctc=OfflineW2vBertCtcModelConfig(model=""), kaldi=KaldiModelConfig(model_dir=""), telespeech_ctc="", tokens="./sherpa-onnx-tiny-asr-zapformer-ko-int8/tokens.txt", num_threads=1, debug=False, provider="cpu", model_type="", modeling_unit="cjkchar", bpe_vocab="", litert_config=LiteRtConfig(accelerator="cpu", dispatch_dir="")), lm_config=OfflineLMConfig(model="", scale=0.5, lodr_scale=0.01, lodr_fst="", lodr_backoff_id=-1), ctc_fst_decoder_config=OfflineCtcFstDecoderConfig(graph="", max_active=3000), decoding_method="greedy_search", max_active_paths=4, hotwords_file="", hotwords_score=1.5, blank_penalty=0, rule_fsts="", rule_fars="", hr=HomophoneReplacerConfig(lexicon="", rule_fsts=""))
+Creating recognizer ...
+recognizer created in 1.023 s
+Started
+Done!
+
+./sherpa-onnx-tiny-asr-zapformer-ko-int8/test_wavs/0.wav
+{"lang": "", "lang_probs": [], "emotion": "", "event": "", "text": "그는 괜찮은 척하려고 애쓰는 것 같았다.", "timestamps": [0.48, 0.96, 1.28, 1.44, 1.48, 1.64, 1.80, 2.44, 2.60, 2.72, 2.88, 3.04, 3.20, 3.36, 3.36], "durations": [0.16, 0.16, 0.16, 0.04, 0.16, 0.16, 0.16, 0.16, 0.12, 0.16, 0.16, 0.16, 0.16, 0.00, 0.08], "tokens":[" 그는", " 괜찮", "은", " ", "척", "하", "려고", " 애", "쓰", "는", " 것", " 같", "았", "다", "."], "ys_log_probs": [-0.013382, -0.002396, -0.000248, -0.002810, -0.000029, -0.236311, -0.001215, -0.000031, -0.000715, -0.000578, -0.000435, -0.000113, -0.000034, -0.000277, -0.000723], "words": []}
+----
+num threads: 1
+decoding method: greedy_search
+Elapsed seconds: 0.061 s
+Real time factor (RTF): 0.061 / 3.526 = 0.017
+First run RTF: 0.017 (0.061 s / 3.526 s)
+</pre></div>
+</div>
+<p>For Japanese, download <code class="docutils literal notranslate"><span class="pre">sherpa-onnx-tiny-asr-zapformer-ja-int8.tar.bz2</span></code> and
+decode <code class="docutils literal notranslate"><span class="pre">test_wavs/ja.wav</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./build/bin/sherpa-onnx-offline<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--tokens<span class="o">=</span>./sherpa-onnx-tiny-asr-zapformer-ja-int8/tokens.txt<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--encoder<span class="o">=</span>./sherpa-onnx-tiny-asr-zapformer-ja-int8/encoder.int8.onnx<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--decoder<span class="o">=</span>./sherpa-onnx-tiny-asr-zapformer-ja-int8/decoder.int8.onnx<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--joiner<span class="o">=</span>./sherpa-onnx-tiny-asr-zapformer-ja-int8/joiner.int8.onnx<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--decoding-method<span class="o">=</span>greedy_search<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--num-threads<span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>./sherpa-onnx-tiny-asr-zapformer-ja-int8/test_wavs/ja.wav
+</pre></div>
+</div>
+<div class="admonition hint">
+<p class="admonition-title">Hint</p>
+<p><code class="docutils literal notranslate"><span class="pre">sherpa-onnx-offline</span></code> prints one JSON object per wave file on the
+standard output. It contains the recognized <code class="docutils literal notranslate"><span class="pre">text</span></code>, the <code class="docutils literal notranslate"><span class="pre">tokens</span></code>, and a
+<code class="docutils literal notranslate"><span class="pre">timestamps</span></code> entry for every token. TDT models also contain one
+<code class="docutils literal notranslate"><span class="pre">durations</span></code> entry for every token.</p>
+</div>
+<div class="admonition hint">
+<p class="admonition-title">Hint</p>
+<p>TinyASR TDT models support greedy search only. Modified beam search is
+rejected for them.</p>
+</div>
+</section>
+</section>
+<section id="licenses">
+<h2>Licenses<a class="headerlink" href="#licenses" title="Permalink to this heading"></a></h2>
+<section id="model-weights">
+<h3>Model weights<a class="headerlink" href="#model-weights" title="Permalink to this heading"></a></h3>
+<p>The TinyASR model weights are licensed under the
+<a class="reference external" href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a>. The
+weights come from the upstream
+<a class="reference external" href="https://huggingface.co/TelegramMessenger/TinyASR">TelegramMessenger/TinyASR</a>
+model, and each package contains its <code class="docutils literal notranslate"><span class="pre">LICENSE</span></code> file. Apache-2.0 covers the
+model, and it is separate from the license of the <a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx">sherpa-onnx</a> software.</p>
+</section>
+<section id="test-audio">
+<h3>Test audio<a class="headerlink" href="#test-audio" title="Permalink to this heading"></a></h3>
+<blockquote>
+<div><ul class="simple">
+<li><p>The Korean package contains four clips and <code class="docutils literal notranslate"><span class="pre">trans.txt</span></code> from
+<a class="reference external" href="https://huggingface.co/k2-fsa/sherpa-onnx-zipformer-korean-2024-06-24">sherpa-onnx-zipformer-korean-2024-06-24</a>.</p></li>
+<li><p>The Japanese package contains <code class="docutils literal notranslate"><span class="pre">ja.wav</span></code> from
+<a class="reference external" href="https://huggingface.co/csukuangfj/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17">sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17</a>.</p></li>
+<li><p>Every other package contains one clip from Google FLEURS, converted to
+16-bit PCM, under the
+<a class="reference external" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> license.</p></li>
+</ul>
+</div></blockquote>
+<p>The <code class="docutils literal notranslate"><span class="pre">README.md</span></code> in each package records the source and license of its test
+audio.</p>
+</section>
+</section>
+<section id="use-tinyasr-with-our-apis">
+<h2>Use TinyASR with our APIs<a class="headerlink" href="#use-tinyasr-with-our-apis" title="Permalink to this heading"></a></h2>
+<p>TinyASR models work with the offline transducer API of <a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx">sherpa-onnx</a>, the same
+way as the other transducer models. The Python example
+<a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/blob/master/python-api-examples/offline-tiny-asr-decode-file.py">offline-tiny-asr-decode-file.py</a>
+shows how to create the recognizer with
+<code class="docutils literal notranslate"><span class="pre">OfflineRecognizer.from_transducer()</span></code> and how to print the real time factor
+of a decode.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../vosk/index.html" class="btn btn-neutral float-left" title="Vosk (Kaldi nnet3)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../homophone-replacer/index.html" class="btn btn-neutral float-right" title="拼音词组匹配替换" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2022-2027, sherpa development team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+ <script type="text/javascript">
+    $(document).ready(function() {
+        $(".toggle > *").hide();
+        $(".toggle .header").show();
+        $(".toggle .header").click(function() {
+            $(this).parent().children().not(".header").toggle(400);
+            $(this).parent().children(".header").toggleClass("open");
+        })
+    });
+</script>
+
+
+</body>
+</html>

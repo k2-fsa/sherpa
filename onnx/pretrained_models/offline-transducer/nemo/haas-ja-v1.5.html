@@ -1,0 +1,721 @@
+<!-- see https://stackoverflow.com/questions/2454577/sphinx-restructuredtext-show-hide-code-snippets -->
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Haas-ja-v1.5 (Japanese) &mdash; sherpa 1.3 documentation</title>
+      <link rel="stylesheet" href="../../../../_static/pygments.css" type="text/css" />
+      <link rel="stylesheet" href="../../../../_static/css/theme.css" type="text/css" />
+      <link rel="stylesheet" href="../../../../_static/copybutton.css" type="text/css" />
+      <link rel="stylesheet" href="../../../../_static/custom.css" type="text/css" />
+      <link rel="stylesheet" href="../../../../_static/tabs.css" type="text/css" />
+      <link rel="stylesheet" href="../../../../_static/css/user.define.css" type="text/css" />
+  <!--[if lt IE 9]>
+    <script src="../../../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="../../../../" id="documentation_options" src="../../../../_static/documentation_options.js"></script>
+        <script src="../../../../_static/jquery.js"></script>
+        <script src="../../../../_static/underscore.js"></script>
+        <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="../../../../_static/doctools.js"></script>
+        <script src="../../../../_static/clipboard.min.js"></script>
+        <script src="../../../../_static/copybutton.js"></script>
+        <script src="../../../../_static/tabs.js"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+    <link rel="next" title="Haas-ja-v1.5 INT4 (Japanese)" href="haas-ja-v1.5-int4.html" />
+    <link rel="prev" title="sherpa-onnx-nemo-haas-ja-v1.0-int8 (Japanese)" href="haas-ja-v1.0.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+            <a href="../../../../index.html" class="icon icon-home"> sherpa
+          </a>
+              <div class="version">
+                1.3
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../intro.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../pdf.html">Download pdf</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../social-groups.html">Social groups</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../huggingface/index.html">Run Next-gen Kaldi in your browser</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../pretrained-models.html">Pre-trained models</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">k2-fsa/sherpa</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../sherpa/index.html">sherpa</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">k2-fsa/sherpa-ncnn</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../ncnn/index.html">sherpa-ncnn</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">k2-fsa/sherpa-onnx</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../../../index.html">sherpa-onnx</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../../tutorials/index.html">Tutorials</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../install/index.html">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../faqs/index.html">Frequently Asked Question (FAQs)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../python/index.html">Python</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../c-api/index.html">C API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../java-api/index.html">Java API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../javascript-api/index.html">Javascript API (Node-Addon)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../kotlin-api/index.html">Kotlin API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../swift-api/index.html">Swift API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../go-api/index.html">Go API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../rust-api/index.html">Rust API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../csharp-api/index.html">C# API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../pascal-api/index.html">Pascal API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../lazarus/index.html">Lazarus</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../wasm/index.html">WebAssembly</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../android/index.html">Android</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../harmony-os/index.html">HarmonyOS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../ios/index.html">iOS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../flutter/index.html">Flutter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../tauri/index.html">Tauri Desktop Apps</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../websocket/index.html">WebSocket</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../hotwords/index.html">Hotwords (Contextual biasing)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../kws/index.html">Keyword spotting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../punctuation/index.html">Punctuation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../diacritization/index.html">Diacritization (Arabic Tashkeel)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../audio-tagging/index.html">Audio tagging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../spoken-language-identification/index.html">Spoken language identification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vad/index.html">VAD</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../medasr/index.html">Google MedASR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../w2v-bert/index.html">w2v-BERT 2.0 CTC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../index.html">Pre-trained models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../whisper/index.html">Whisper</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../moonshine/index.html">Moonshine</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../omnilingual-asr/index.html">Omnilingual ASR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../sense-voice/index.html">SenseVoice</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../cohere_transcribe/index.html">Cohere Transcribe</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../funasr-nano/index.html">FunASR Nano</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../qwen3-asr/index.html">Qwen3-ASR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../paraformer/index.html">Paraformer</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../../nemo/index.html">NeMo</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="../../../nemo/index.html#speech-recognition-models">Speech Recognition models</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="../../../nemo/tdt-models.html">NeMo Parakeet TDT models</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="../../../nemo/japanese.html">Japanese NeMo models</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../offline-ctc/nemo/index.html">NeMo CTC-based models</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../nemo/canary.html">Non-streaming Canary models</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../nemo/nemotron-streaming.html">Nemotron ASR Streaming</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../nemo/index.html#speaker-embedding-models">Speaker Embedding models</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../FireRedAsr/index.html">FireRedAsr</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../Dolphin/index.html">Dolphin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vosk/index.html">Vosk (Kaldi nnet3)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../tiny-asr/index.html">TinyASR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../homophone-replacer/index.html">拼音词组匹配替换</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../speaker-diarization/index.html">Speaker Diarization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../speaker-identification/index.html">Speaker Identification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../speech-enhancement/index.html">Speech enhancement</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../source-separation/index.html">Source separation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../qnn/index.html">Qualcomm NPU (QNN, HTP)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../rknn/index.html">rknn</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../spacemit/index.html">SpacemiT CPUs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../ascend/index.html">Ascend NPU (昇腾 NPU)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../tts/index.html">Text-to-speech (TTS)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../forced-alignment/index.html">Forced alignment</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Triton</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../triton/overview.html">Triton</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">sherpa</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content style-external-links">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home"></a> &raquo;</li>
+          <li><a href="../../../index.html">sherpa-onnx</a> &raquo;</li>
+          <li><a href="../../../nemo/index.html">NeMo</a> &raquo;</li>
+          <li><a href="../../../nemo/japanese.html">Japanese NeMo models</a> &raquo;</li>
+      <li>Haas-ja-v1.5 (Japanese)</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/k2-fsa/sherpa/blob/master/docs/source/onnx/pretrained_models/offline-transducer/nemo/haas-ja-v1.5.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="haas-ja-v1-5-japanese">
+<h1>Haas-ja-v1.5 (Japanese)<a class="headerlink" href="#haas-ja-v1-5-japanese" title="Permalink to this heading"></a></h1>
+<p>This model is converted from <a class="reference external" href="https://huggingface.co/third-intelligence/Haas-ja-v1.5">Third Intelligence Haas-ja-v1.5</a> (Apache-2.0). The
+export code is in
+<a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/tree/master/scripts/nemo/haas-ja-v1.5">scripts/nemo/haas-ja-v1.5</a>.</p>
+<p>Haas-ja-v1.5 is an offline Japanese Parakeet-TDT model. Compared with
+<a class="reference external" href="https://huggingface.co/third-intelligence/Haas-ja-v1.0">Haas-ja-v1.0</a>, v1.5
+adds two decoder output modes: <code class="docutils literal notranslate"><span class="pre">verbatim</span></code> keeps fillers and disfluencies,
+while <code class="docutils literal notranslate"><span class="pre">intended</span></code> removes some fillers to produce a cleaner transcript. The
+v1.0 export has no mode input and uses its single default decoding behavior.
+For v1.5, verbatim is the default when <code class="docutils literal notranslate"><span class="pre">--mode</span></code> is omitted. The INT8
+package is documented on this page. The alternative INT4 encoder package with
+INT8 decoder and joiner is documented in
+<a class="reference internal" href="haas-ja-v1.5-int4.html"><span class="doc">Haas-ja-v1.5 INT4</span></a>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The sherpa-onnx export supports offline ASR only. We do not export the
+upstream model’s streaming part, and the speaker network is not supported.
+This package does not produce speaker identities or speaker labels. The
+VAD and simulated-streaming examples below split audio into segments and
+run offline ASR; they do not use the upstream streaming implementation.</p>
+</div>
+<section id="output-modes">
+<h2>Output modes<a class="headerlink" href="#output-modes" title="Permalink to this heading"></a></h2>
+<p>The mode controls the transcript style for each input stream:</p>
+<table class="colwidths-given docutils align-default" id="id3">
+<caption><span class="caption-number">Table 11 </span><span class="caption-text">Haas-ja-v1.5 output modes</span><a class="headerlink" href="#id3" title="Permalink to this table"></a></caption>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 80%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Mode</p></th>
+<th class="head"><p>Behavior</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">verbatim</span></code> (default)</p></td>
+<td><p>Retains spoken fillers and disfluencies. In the example below, the
+transcript includes <code class="docutils literal notranslate"><span class="pre">ええと</span></code> and <code class="docutils literal notranslate"><span class="pre">あの</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">intended</span></code></p></td>
+<td><p>Produces a cleaner transcript by removing some fillers and disfluencies.
+In the same example, it omits <code class="docutils literal notranslate"><span class="pre">ええと</span></code> and <code class="docutils literal notranslate"><span class="pre">あの</span></code>. It does not
+necessarily remove every correction: both modes retain the speaker’s
+correction from 3 p.m. to 4 p.m.</p></td>
+</tr>
+</tbody>
+</table>
+<p>Pass <code class="docutils literal notranslate"><span class="pre">--mode=verbatim</span></code> or <code class="docutils literal notranslate"><span class="pre">--mode=intended</span></code> to <code class="docutils literal notranslate"><span class="pre">sherpa-onnx-offline</span></code> or
+<code class="docutils literal notranslate"><span class="pre">sherpa-onnx-vad-with-offline-asr</span></code>. In the API, set
+<code class="docutils literal notranslate"><span class="pre">stream.set_option(&quot;mode&quot;,</span> <span class="pre">&quot;verbatim&quot;)</span></code> or
+<code class="docutils literal notranslate"><span class="pre">stream.set_option(&quot;mode&quot;,</span> <span class="pre">&quot;intended&quot;)</span></code> before decoding. An unset mode uses
+<code class="docutils literal notranslate"><span class="pre">verbatim</span></code>; an unsupported mode logs a warning and falls back to <code class="docutils literal notranslate"><span class="pre">verbatim</span></code>.
+The two modes use the same model files. See the commands, logs, and output
+comparison below for a demonstration on the same recording.</p>
+</section>
+<section id="external-encoder-weights">
+<h2>External encoder weights<a class="headerlink" href="#external-encoder-weights" title="Permalink to this heading"></a></h2>
+<p>The v1.5 INT8 archive also stores the encoder tensors in the external
+<code class="docutils literal notranslate"><span class="pre">encoder.int8.weights</span></code> file. The v1.0 INT8 archive keeps its encoder weights
+inside <code class="docutils literal notranslate"><span class="pre">encoder.int8.onnx</span></code>. In both cases, keep the encoder files with the
+rest of the package when deploying the model.</p>
+<p>The INT8 encoder ONNX graph uses external data. Keep
+<code class="docutils literal notranslate"><span class="pre">encoder.int8.weights</span></code> in the same directory as <code class="docutils literal notranslate"><span class="pre">encoder.int8.onnx</span></code>; ONNX
+Runtime loads the weights file automatically. The decoder and joiner are
+separate ONNX files.</p>
+</section>
+<section id="download-the-model">
+<h2>Download the model<a class="headerlink" href="#download-the-model" title="Permalink to this heading"></a></h2>
+<p>The INT8 archive is published under the
+<a class="reference external" href="https://github.com/k2-fsa/sherpa-onnx/releases/tag/asr-models">asr-models release tag</a>.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>/path/to/sherpa-onnx
+wget<span class="w"> </span>https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-nemo-haas-ja-v1.5-int8.tar.bz2
+tar<span class="w"> </span>xvf<span class="w"> </span>sherpa-onnx-nemo-haas-ja-v1.5-int8.tar.bz2
+rm<span class="w"> </span>sherpa-onnx-nemo-haas-ja-v1.5-int8.tar.bz2
+</pre></div>
+</div>
+<p>You should see the following model files after extraction:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ cd sherpa-onnx-nemo-haas-ja-v1.5-int8
+$ ls -lh *.onnx *.weights README.md bpe.vocab tokens.txt
+-rw-r--r--@ 1 fangjun  staff   3.0K Dec 29 12:31 README.md
+-rw-r--r--@ 1 fangjun  staff    36K Dec 29 12:31 bpe.vocab
+-rw-r--r--@ 1 fangjun  staff   3.8M Dec 29 12:31 decoder.int8.onnx
+-rw-r--r--@ 1 fangjun  staff    41M Dec 29 12:31 encoder.int8.onnx
+-rw-------@ 1 fangjun  staff   582M Dec 29 12:31 encoder.int8.weights
+-rw-r--r--@ 1 fangjun  staff   2.9M Dec 29 12:31 joiner.int8.onnx
+-rw-r--r--@ 1 fangjun  staff    28K Dec 29 12:31 tokens.txt
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">encoder.int8.weights</span></code> file contains external tensor data referenced by
+<code class="docutils literal notranslate"><span class="pre">encoder.int8.onnx</span></code>. Keep both files together when copying or deploying the
+model. The listed sizes are from <code class="docutils literal notranslate"><span class="pre">ls</span> <span class="pre">-lh</span></code> on the extracted INT8 package.</p>
+</section>
+<section id="listen-to-the-test-audio">
+<h2>Listen to the test audio<a class="headerlink" href="#listen-to-the-test-audio" title="Permalink to this heading"></a></h2>
+<p>The following clip is <code class="docutils literal notranslate"><span class="pre">ja2.wav</span></code>, the same 7.112-second Japanese test file
+used in the command-line examples below.</p>
+<audio title="ja2.wav" controls="controls" preload="none">
+  <source src="/sherpa/_static/haas-ja-v1.5/ja2.wav" type="audio/wav">
+  Your browser does not support the audio element.
+</audio></section>
+<section id="decode-with-verbatim-mode">
+<h2>Decode with verbatim mode<a class="headerlink" href="#decode-with-verbatim-mode" title="Permalink to this heading"></a></h2>
+<p>Use <code class="docutils literal notranslate"><span class="pre">--mode=verbatim</span></code> to preserve fillers and disfluencies. The command uses
+CPU execution and <code class="docutils literal notranslate"><span class="pre">--num-run=3</span></code> so the same recognizer decodes the WAV three
+times using fresh streams. The first run includes the first inference after
+recognizer creation; runs 2 and 3 are useful for observing steady-state speed.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./build/bin/sherpa-onnx-offline<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--encoder<span class="o">=</span>./sherpa-onnx-nemo-haas-ja-v1.5-int8/encoder.int8.onnx<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--decoder<span class="o">=</span>./sherpa-onnx-nemo-haas-ja-v1.5-int8/decoder.int8.onnx<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--joiner<span class="o">=</span>./sherpa-onnx-nemo-haas-ja-v1.5-int8/joiner.int8.onnx<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--tokens<span class="o">=</span>./sherpa-onnx-nemo-haas-ja-v1.5-int8/tokens.txt<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--provider<span class="o">=</span>cpu<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--model-type<span class="o">=</span>nemo_transducer<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--num-threads<span class="o">=</span><span class="m">2</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--num-run<span class="o">=</span><span class="m">3</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--mode<span class="o">=</span>verbatim<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>./sherpa-onnx-nemo-haas-ja-v1.5-int8/test_wavs/ja2.wav
+</pre></div>
+</div>
+<p>The local run produced the following output. The CLI writes diagnostics, JSON
+results, and timing to standard error in execution order. Append
+<code class="docutils literal notranslate"><span class="pre">2&gt;output.txt</span></code> to save the complete log:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>/Users/fangjun/open-source/sherpa-onnx/sherpa-onnx/csrc/parse-options.cc:Read:379 ./build/bin/sherpa-onnx-offline --encoder=./sherpa-onnx-nemo-haas-ja-v1.5-int8/encoder.int8.onnx --decoder=./sherpa-onnx-nemo-haas-ja-v1.5-int8/decoder.int8.onnx --joiner=./sherpa-onnx-nemo-haas-ja-v1.5-int8/joiner.int8.onnx --tokens=./sherpa-onnx-nemo-haas-ja-v1.5-int8/tokens.txt --provider=cpu --model-type=nemo_transducer --num-threads=2 --num-run=3 --mode=verbatim ./sherpa-onnx-nemo-haas-ja-v1.5-int8/test_wavs/ja2.wav
+
+OfflineRecognizerConfig(feat_config=FeatureExtractorConfig(sampling_rate=16000, feature_dim=80, low_freq=20, high_freq=-400, dither=0, normalize_samples=True, snip_edges=False, is_mfcc=False, num_ceps=13, use_energy=True), model_config=OfflineModelConfig(transducer=OfflineTransducerModelConfig(encoder_filename="./sherpa-onnx-nemo-haas-ja-v1.5-int8/encoder.int8.onnx", decoder_filename="./sherpa-onnx-nemo-haas-ja-v1.5-int8/decoder.int8.onnx", joiner_filename="./sherpa-onnx-nemo-haas-ja-v1.5-int8/joiner.int8.onnx"), paraformer=OfflineParaformerModelConfig(model=""), nemo_ctc=OfflineNemoEncDecCtcModelConfig(model=""), whisper=OfflineWhisperModelConfig(encoder="", decoder="", language="", task="transcribe", tail_paddings=-1, enable_token_timestamps=False, enable_segment_timestamps=False, ), fire_red_asr=OfflineFireRedAsrModelConfig(encoder="", decoder=""), tdnn=OfflineTdnnModelConfig(model=""), zipformer_ctc=OfflineZipformerCtcModelConfig(model=""), wenet_ctc=OfflineWenetCtcModelConfig(model=""), sense_voice=OfflineSenseVoiceModelConfig(model="", language="auto", use_itn=False), moonshine=OfflineMoonshineModelConfig(preprocessor="", encoder="", uncached_decoder="", cached_decoder="", merged_decoder="", decoder="", ), dolphin=OfflineDolphinModelConfig(model=""), canary=OfflineCanaryModelConfig(encoder="", decoder="", src_lang="", tgt_lang="", use_pnc=True), cohere_transcribe=OfflineCohereTranscribeModelConfig(encoder="", decoder="", language="", use_punct=True, use_itn=True), omnilingual=OfflineOmnilingualAsrCtcModelConfig(model=""), funasr_nano=OfflineFunASRNanoModelConfig(encoder_adaptor="", llm="", embedding="", tokenizer="", system_prompt="You are a helpful assistant.", user_prompt="语音转写：", max_new_tokens=512, temperature=1e-06, top_p=0.8, seed=42, language="", itn=True, hotwords=""), medasr=OfflineMedAsrCtcModelConfig(model=""), fire_red_asr_ctc=OfflineFireRedAsrCtcModelConfig(model=""), qwen3_asr=OfflineQwen3ASRModelConfig(conv_frontend="", encoder="", decoder="", tokenizer="", hotwords="", max_total_len=512, max_new_tokens=128, temperature=1e-06, top_p=0.8, seed=42), w2v_bert_ctc=OfflineW2vBertCtcModelConfig(model=""), kaldi=KaldiModelConfig(model_dir=""), telespeech_ctc="", tokens="./sherpa-onnx-nemo-haas-ja-v1.5-int8/tokens.txt", num_threads=2, debug=False, provider="cpu", model_type="nemo_transducer", modeling_unit="cjkchar", bpe_vocab=""), lm_config=OfflineLMConfig(model="", scale=0.5, lodr_scale=0.01, lodr_fst="", lodr_backoff_id=-1), ctc_fst_decoder_config=OfflineCtcFstDecoderConfig(graph="", max_active=3000), decoding_method="greedy_search", max_active_paths=4, hotwords_file="", hotwords_score=1.5, blank_penalty=0, rule_fsts="", rule_fars="", hr=HomophoneReplacerConfig(lexicon="", rule_fsts=""))
+Creating recognizer ...
+recognizer created in 1.883 s
+Run 1/3
+Started
+Done!
+
+./sherpa-onnx-nemo-haas-ja-v1.5-int8/test_wavs/ja2.wav
+{"lang": "", "lang_probs": [], "emotion": "", "event": "", "text": "ええと、明日の会議は午後3時、いや、午後4時からです。資料は、あの、まだ送っていません。", "timestamps": [0.32, 0.48, 0.56, 0.72, 0.96, 1.20, 1.44, 1.60, 1.76, 1.92, 2.08, 2.24, 2.40, 2.64, 2.80, 2.96, 3.04, 3.20, 3.36, 3.52, 3.68, 3.92, 4.16, 4.48, 4.80, 4.96, 5.12, 5.44, 5.52, 5.60, 5.60, 5.92, 6.24, 6.48, 6.88, 6.96], "durations": [0.08, 0.08, 0.16, 0.24, 0.24, 0.24, 0.16, 0.16, 0.16, 0.16, 0.16, 0.16, 0.24, 0.16, 0.16, 0.08, 0.16, 0.16, 0.16, 0.16, 0.24, 0.24, 0.32, 0.32, 0.16, 0.16, 0.32, 0.08, 0.08, 0.00, 0.32, 0.32, 0.24, 0.24, 0.08, 0.08], "tokens":[" え", "え", "と", "、", "明", "日の", "会", "議", "は", "午", "後", "3", "時", "、", "い", "や", "、", "午", "後", "4", "時", "から", "です", "。", "資", "料", "は", "、", "あ", "の", "、", "まだ", "送", "ってい", "ません", "。"], "ys_log_probs": [-0.006559, -0.375266, -0.044451, -0.008283, -0.002237, -0.011363, -0.000611, -0.001421, -0.002650, -0.000705, -0.001297, -0.003423, -0.000174, -0.045019, -0.009815, -0.001509, -0.129637, -0.000118, -0.000882, -0.020006, -0.000099, -0.000240, -0.004834, -0.045602, -0.105308, -0.000717, -0.000259, -0.785549, -0.012604, -0.000698, -0.039713, -0.001076, -0.000572, -0.003268, -0.001421, -0.004007], "words": []}
+----
+num threads: 2
+decoding method: greedy_search
+Elapsed seconds: 0.406 s
+Real time factor (RTF): 0.406 / 7.112 = 0.057
+First run RTF: 0.057 (0.406 s / 7.112 s)
+Run 2/3
+Started
+Done!
+
+./sherpa-onnx-nemo-haas-ja-v1.5-int8/test_wavs/ja2.wav
+{"lang": "", "lang_probs": [], "emotion": "", "event": "", "text": "ええと、明日の会議は午後3時、いや、午後4時からです。資料は、あの、まだ送っていません。", "timestamps": [0.32, 0.48, 0.56, 0.72, 0.96, 1.20, 1.44, 1.60, 1.76, 1.92, 2.08, 2.24, 2.40, 2.64, 2.80, 2.96, 3.04, 3.20, 3.36, 3.52, 3.68, 3.92, 4.16, 4.48, 4.80, 4.96, 5.12, 5.44, 5.52, 5.60, 5.60, 5.92, 6.24, 6.48, 6.88, 6.96], "durations": [0.08, 0.08, 0.16, 0.24, 0.24, 0.24, 0.16, 0.16, 0.16, 0.16, 0.16, 0.16, 0.24, 0.16, 0.16, 0.08, 0.16, 0.16, 0.16, 0.16, 0.24, 0.24, 0.32, 0.32, 0.16, 0.16, 0.32, 0.08, 0.08, 0.00, 0.32, 0.32, 0.24, 0.24, 0.08, 0.08], "tokens":[" え", "え", "と", "、", "明", "日の", "会", "議", "は", "午", "後", "3", "時", "、", "い", "や", "、", "午", "後", "4", "時", "から", "です", "。", "資", "料", "は", "、", "あ", "の", "、", "まだ", "送", "ってい", "ません", "。"], "ys_log_probs": [-0.006559, -0.375266, -0.044451, -0.008283, -0.002237, -0.011363, -0.000611, -0.001421, -0.002650, -0.000705, -0.001297, -0.003423, -0.000174, -0.045019, -0.009815, -0.001509, -0.129637, -0.000118, -0.000882, -0.020006, -0.000099, -0.000240, -0.004834, -0.045602, -0.105308, -0.000717, -0.000259, -0.785549, -0.012604, -0.000698, -0.039713, -0.001076, -0.000572, -0.003268, -0.001421, -0.004007], "words": []}
+----
+num threads: 2
+decoding method: greedy_search
+Elapsed seconds: 0.206 s
+Real time factor (RTF): 0.206 / 7.112 = 0.029
+Run 3/3
+Started
+Done!
+
+./sherpa-onnx-nemo-haas-ja-v1.5-int8/test_wavs/ja2.wav
+{"lang": "", "lang_probs": [], "emotion": "", "event": "", "text": "ええと、明日の会議は午後3時、いや、午後4時からです。資料は、あの、まだ送っていません。", "timestamps": [0.32, 0.48, 0.56, 0.72, 0.96, 1.20, 1.44, 1.60, 1.76, 1.92, 2.08, 2.24, 2.40, 2.64, 2.80, 2.96, 3.04, 3.20, 3.36, 3.52, 3.68, 3.92, 4.16, 4.48, 4.80, 4.96, 5.12, 5.44, 5.52, 5.60, 5.60, 5.92, 6.24, 6.48, 6.88, 6.96], "durations": [0.08, 0.08, 0.16, 0.24, 0.24, 0.24, 0.16, 0.16, 0.16, 0.16, 0.16, 0.16, 0.24, 0.16, 0.16, 0.08, 0.16, 0.16, 0.16, 0.16, 0.24, 0.24, 0.32, 0.32, 0.16, 0.16, 0.32, 0.08, 0.08, 0.00, 0.32, 0.32, 0.24, 0.24, 0.08, 0.08], "tokens":[" え", "え", "と", "、", "明", "日の", "会", "議", "は", "午", "後", "3", "時", "、", "い", "や", "、", "午", "後", "4", "時", "から", "です", "。", "資", "料", "は", "、", "あ", "の", "、", "まだ", "送", "ってい", "ません", "。"], "ys_log_probs": [-0.006559, -0.375266, -0.044451, -0.008283, -0.002237, -0.011363, -0.000611, -0.001421, -0.002650, -0.000705, -0.001297, -0.003423, -0.000174, -0.045019, -0.009815, -0.001509, -0.129637, -0.000118, -0.000882, -0.020006, -0.000099, -0.000240, -0.004834, -0.045602, -0.105308, -0.000717, -0.000259, -0.785549, -0.012604, -0.000698, -0.039713, -0.001076, -0.000572, -0.003268, -0.001421, -0.004007], "words": []}
+----
+num threads: 2
+decoding method: greedy_search
+Elapsed seconds: 0.196 s
+Real time factor (RTF): 0.196 / 7.112 = 0.028
+Average RTF excluding first run (2 runs): 0.028
+</pre></div>
+</div>
+</section>
+<section id="decode-with-intended-mode">
+<h2>Decode with intended mode<a class="headerlink" href="#decode-with-intended-mode" title="Permalink to this heading"></a></h2>
+<p>Use <code class="docutils literal notranslate"><span class="pre">--mode=intended</span></code> to remove some fillers and disfluencies. All other
+command-line options and the test audio are unchanged.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./build/bin/sherpa-onnx-offline<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--encoder<span class="o">=</span>./sherpa-onnx-nemo-haas-ja-v1.5-int8/encoder.int8.onnx<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--decoder<span class="o">=</span>./sherpa-onnx-nemo-haas-ja-v1.5-int8/decoder.int8.onnx<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--joiner<span class="o">=</span>./sherpa-onnx-nemo-haas-ja-v1.5-int8/joiner.int8.onnx<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--tokens<span class="o">=</span>./sherpa-onnx-nemo-haas-ja-v1.5-int8/tokens.txt<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--provider<span class="o">=</span>cpu<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--model-type<span class="o">=</span>nemo_transducer<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--num-threads<span class="o">=</span><span class="m">2</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--num-run<span class="o">=</span><span class="m">3</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--mode<span class="o">=</span>intended<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>./sherpa-onnx-nemo-haas-ja-v1.5-int8/test_wavs/ja2.wav
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>/Users/fangjun/open-source/sherpa-onnx/sherpa-onnx/csrc/parse-options.cc:Read:379 ./build/bin/sherpa-onnx-offline --encoder=./sherpa-onnx-nemo-haas-ja-v1.5-int8/encoder.int8.onnx --decoder=./sherpa-onnx-nemo-haas-ja-v1.5-int8/decoder.int8.onnx --joiner=./sherpa-onnx-nemo-haas-ja-v1.5-int8/joiner.int8.onnx --tokens=./sherpa-onnx-nemo-haas-ja-v1.5-int8/tokens.txt --provider=cpu --model-type=nemo_transducer --num-threads=2 --num-run=3 --mode=intended ./sherpa-onnx-nemo-haas-ja-v1.5-int8/test_wavs/ja2.wav
+
+OfflineRecognizerConfig(feat_config=FeatureExtractorConfig(sampling_rate=16000, feature_dim=80, low_freq=20, high_freq=-400, dither=0, normalize_samples=True, snip_edges=False, is_mfcc=False, num_ceps=13, use_energy=True), model_config=OfflineModelConfig(transducer=OfflineTransducerModelConfig(encoder_filename="./sherpa-onnx-nemo-haas-ja-v1.5-int8/encoder.int8.onnx", decoder_filename="./sherpa-onnx-nemo-haas-ja-v1.5-int8/decoder.int8.onnx", joiner_filename="./sherpa-onnx-nemo-haas-ja-v1.5-int8/joiner.int8.onnx"), paraformer=OfflineParaformerModelConfig(model=""), nemo_ctc=OfflineNemoEncDecCtcModelConfig(model=""), whisper=OfflineWhisperModelConfig(encoder="", decoder="", language="", task="transcribe", tail_paddings=-1, enable_token_timestamps=False, enable_segment_timestamps=False, ), fire_red_asr=OfflineFireRedAsrModelConfig(encoder="", decoder=""), tdnn=OfflineTdnnModelConfig(model=""), zipformer_ctc=OfflineZipformerCtcModelConfig(model=""), wenet_ctc=OfflineWenetCtcModelConfig(model=""), sense_voice=OfflineSenseVoiceModelConfig(model="", language="auto", use_itn=False), moonshine=OfflineMoonshineModelConfig(preprocessor="", encoder="", uncached_decoder="", cached_decoder="", merged_decoder="", decoder="", ), dolphin=OfflineDolphinModelConfig(model=""), canary=OfflineCanaryModelConfig(encoder="", decoder="", src_lang="", tgt_lang="", use_pnc=True), cohere_transcribe=OfflineCohereTranscribeModelConfig(encoder="", decoder="", language="", use_punct=True, use_itn=True), omnilingual=OfflineOmnilingualAsrCtcModelConfig(model=""), funasr_nano=OfflineFunASRNanoModelConfig(encoder_adaptor="", llm="", embedding="", tokenizer="", system_prompt="You are a helpful assistant.", user_prompt="语音转写：", max_new_tokens=512, temperature=1e-06, top_p=0.8, seed=42, language="", itn=True, hotwords=""), medasr=OfflineMedAsrCtcModelConfig(model=""), fire_red_asr_ctc=OfflineFireRedAsrCtcModelConfig(model=""), qwen3_asr=OfflineQwen3ASRModelConfig(conv_frontend="", encoder="", decoder="", tokenizer="", hotwords="", max_total_len=512, max_new_tokens=128, temperature=1e-06, top_p=0.8, seed=42), w2v_bert_ctc=OfflineW2vBertCtcModelConfig(model=""), kaldi=KaldiModelConfig(model_dir=""), telespeech_ctc="", tokens="./sherpa-onnx-nemo-haas-ja-v1.5-int8/tokens.txt", num_threads=2, debug=False, provider="cpu", model_type="nemo_transducer", modeling_unit="cjkchar", bpe_vocab=""), lm_config=OfflineLMConfig(model="", scale=0.5, lodr_scale=0.01, lodr_fst="", lodr_backoff_id=-1), ctc_fst_decoder_config=OfflineCtcFstDecoderConfig(graph="", max_active=3000), decoding_method="greedy_search", max_active_paths=4, hotwords_file="", hotwords_score=1.5, blank_penalty=0, rule_fsts="", rule_fars="", hr=HomophoneReplacerConfig(lexicon="", rule_fsts=""))
+Creating recognizer ...
+recognizer created in 0.536 s
+Run 1/3
+Started
+Done!
+
+./sherpa-onnx-nemo-haas-ja-v1.5-int8/test_wavs/ja2.wav
+{"lang": "", "lang_probs": [], "emotion": "", "event": "", "text": "明日の会議は午後3時、いや、午後4時からです。資料はまだ送っていません。", "timestamps": [0.64, 0.96, 1.20, 1.44, 1.60, 1.76, 1.92, 2.08, 2.24, 2.40, 2.64, 2.80, 2.96, 3.04, 3.20, 3.36, 3.52, 3.68, 3.92, 4.16, 4.48, 4.80, 4.96, 5.12, 5.92, 6.24, 6.48, 6.88, 6.96], "durations": [0.32, 0.24, 0.24, 0.16, 0.16, 0.16, 0.16, 0.16, 0.16, 0.24, 0.16, 0.16, 0.08, 0.16, 0.16, 0.16, 0.16, 0.24, 0.24, 0.32, 0.32, 0.16, 0.16, 0.32, 0.32, 0.24, 0.24, 0.08, 0.08], "tokens":[" ", "明", "日の", "会", "議", "は", "午", "後", "3", "時", "、", "い", "や", "、", "午", "後", "4", "時", "から", "です", "。", "資", "料", "は", "まだ", "送", "ってい", "ません", "。"], "ys_log_probs": [-0.257406, -0.000142, -0.009874, -0.000506, -0.001608, -0.002456, -0.000660, -0.001278, -0.002609, -0.000180, -0.044043, -0.008541, -0.001646, -0.163343, -0.000088, -0.000770, -0.015158, -0.000099, -0.000241, -0.004494, -0.046186, -0.091786, -0.000696, -0.000265, -0.004551, -0.000713, -0.003197, -0.001367, -0.003429], "words": []}
+----
+num threads: 2
+decoding method: greedy_search
+Elapsed seconds: 0.206 s
+Real time factor (RTF): 0.206 / 7.112 = 0.029
+First run RTF: 0.029 (0.206 s / 7.112 s)
+Run 2/3
+Started
+Done!
+
+./sherpa-onnx-nemo-haas-ja-v1.5-int8/test_wavs/ja2.wav
+{"lang": "", "lang_probs": [], "emotion": "", "event": "", "text": "明日の会議は午後3時、いや、午後4時からです。資料はまだ送っていません。", "timestamps": [0.64, 0.96, 1.20, 1.44, 1.60, 1.76, 1.92, 2.08, 2.24, 2.40, 2.64, 2.80, 2.96, 3.04, 3.20, 3.36, 3.52, 3.68, 3.92, 4.16, 4.48, 4.80, 4.96, 5.12, 5.92, 6.24, 6.48, 6.88, 6.96], "durations": [0.32, 0.24, 0.24, 0.16, 0.16, 0.16, 0.16, 0.16, 0.16, 0.24, 0.16, 0.16, 0.08, 0.16, 0.16, 0.16, 0.16, 0.24, 0.24, 0.32, 0.32, 0.16, 0.16, 0.32, 0.32, 0.24, 0.24, 0.08, 0.08], "tokens":[" ", "明", "日の", "会", "議", "は", "午", "後", "3", "時", "、", "い", "や", "、", "午", "後", "4", "時", "から", "です", "。", "資", "料", "は", "まだ", "送", "ってい", "ません", "。"], "ys_log_probs": [-0.257406, -0.000142, -0.009874, -0.000506, -0.001608, -0.002456, -0.000660, -0.001278, -0.002609, -0.000180, -0.044043, -0.008541, -0.001646, -0.163343, -0.000088, -0.000770, -0.015158, -0.000099, -0.000241, -0.004494, -0.046186, -0.091786, -0.000696, -0.000265, -0.004551, -0.000713, -0.003197, -0.001367, -0.003429], "words": []}
+----
+num threads: 2
+decoding method: greedy_search
+Elapsed seconds: 0.209 s
+Real time factor (RTF): 0.209 / 7.112 = 0.029
+Run 3/3
+Started
+Done!
+
+./sherpa-onnx-nemo-haas-ja-v1.5-int8/test_wavs/ja2.wav
+{"lang": "", "lang_probs": [], "emotion": "", "event": "", "text": "明日の会議は午後3時、いや、午後4時からです。資料はまだ送っていません。", "timestamps": [0.64, 0.96, 1.20, 1.44, 1.60, 1.76, 1.92, 2.08, 2.24, 2.40, 2.64, 2.80, 2.96, 3.04, 3.20, 3.36, 3.52, 3.68, 3.92, 4.16, 4.48, 4.80, 4.96, 5.12, 5.92, 6.24, 6.48, 6.88, 6.96], "durations": [0.32, 0.24, 0.24, 0.16, 0.16, 0.16, 0.16, 0.16, 0.16, 0.24, 0.16, 0.16, 0.08, 0.16, 0.16, 0.16, 0.16, 0.24, 0.24, 0.32, 0.32, 0.16, 0.16, 0.32, 0.32, 0.24, 0.24, 0.08, 0.08], "tokens":[" ", "明", "日の", "会", "議", "は", "午", "後", "3", "時", "、", "い", "や", "、", "午", "後", "4", "時", "から", "です", "。", "資", "料", "は", "まだ", "送", "ってい", "ません", "。"], "ys_log_probs": [-0.257406, -0.000142, -0.009874, -0.000506, -0.001608, -0.002456, -0.000660, -0.001278, -0.002609, -0.000180, -0.044043, -0.008541, -0.001646, -0.163343, -0.000088, -0.000770, -0.015158, -0.000099, -0.000241, -0.004494, -0.046186, -0.091786, -0.000696, -0.000265, -0.004551, -0.000713, -0.003197, -0.001367, -0.003429], "words": []}
+----
+num threads: 2
+decoding method: greedy_search
+Elapsed seconds: 0.195 s
+Real time factor (RTF): 0.195 / 7.112 = 0.027
+Average RTF excluding first run (2 runs): 0.028
+</pre></div>
+</div>
+</section>
+<section id="decode-a-long-audio-file-with-vad">
+<h2>Decode a long audio file with VAD<a class="headerlink" href="#decode-a-long-audio-file-with-vad" title="Permalink to this heading"></a></h2>
+<p>FireRed VAD splits the recording into speech segments, and Haas-ja-v1.5
+transcribes each segment. Download the ASR package above first, keeping its
+external encoder weights beside the ONNX graph. Then download both the
+<a class="reference internal" href="../../../vad/firered-vad.html"><span class="doc">FireRed VAD model</span></a> and the test recording:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>/path/to/sherpa-onnx
+wget<span class="w"> </span>https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/fire_red_vad.onnx
+wget<span class="w"> </span>https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/ja-long.wav
+</pre></div>
+</div>
+<p>Listen to the 136.348-second Japanese recording:</p>
+<audio title="ja-long.wav" controls="controls" preload="none">
+  <source src="/sherpa/_static/haas-ja-v1.5/ja-long.wav" type="audio/wav">
+  Your browser does not support the audio element.
+</audio><p>Run the following command from the sherpa-onnx repository root:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./build/bin/sherpa-onnx-vad-with-offline-asr<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--fire-red-vad-model<span class="o">=</span>./fire_red_vad.onnx<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--fire-red-vad-threshold<span class="o">=</span><span class="m">0</span>.2<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--fire-red-vad-min-speech-duration<span class="o">=</span><span class="m">0</span>.1<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--fire-red-vad-min-silence-duration<span class="o">=</span><span class="m">0</span>.5<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--encoder<span class="o">=</span>./sherpa-onnx-nemo-haas-ja-v1.5-int8/encoder.int8.onnx<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--decoder<span class="o">=</span>./sherpa-onnx-nemo-haas-ja-v1.5-int8/decoder.int8.onnx<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--joiner<span class="o">=</span>./sherpa-onnx-nemo-haas-ja-v1.5-int8/joiner.int8.onnx<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--tokens<span class="o">=</span>./sherpa-onnx-nemo-haas-ja-v1.5-int8/tokens.txt<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--model-type<span class="o">=</span>nemo_transducer<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--mode<span class="o">=</span>verbatim<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>./ja-long.wav
+</pre></div>
+</div>
+<p>The command uses the default CPU provider, two ASR threads, and one VAD
+thread. <code class="docutils literal notranslate"><span class="pre">--mode=verbatim</span></code> applies to every speech segment; change it to
+<code class="docutils literal notranslate"><span class="pre">--mode=intended</span></code> for cleaner transcripts with some fillers removed. If
+omitted, the mode defaults to <code class="docutils literal notranslate"><span class="pre">verbatim</span></code>. An unsupported mode logs a warning
+and falls back to <code class="docutils literal notranslate"><span class="pre">verbatim</span></code>.</p>
+<p>The CLI writes diagnostics, recognized segments, and timing to standard error
+in execution order. To save the complete log, append <code class="docutils literal notranslate"><span class="pre">2&gt;output.txt</span></code> to the
+command.</p>
+<p>The command was run once with each mode. Segment start and end times are in
+seconds relative to the original recording. Expand a tab to see the complete
+output, including configuration, all recognized segments, and timing.</p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-0-0-0" aria-selected="true" class="sphinx-tabs-tab" id="tab-0-0-0" name="0-0" role="tab" tabindex="0">verbatim</button><button aria-controls="panel-0-0-1" aria-selected="false" class="sphinx-tabs-tab" id="tab-0-0-1" name="0-1" role="tab" tabindex="-1">intended</button></div><div aria-labelledby="tab-0-0-0" class="sphinx-tabs-panel" id="panel-0-0-0" name="0-0" role="tabpanel" tabindex="0"><div class="highlight-text notranslate"><div class="highlight"><pre><span></span>/Users/fangjun/open-source/sherpa-onnx/sherpa-onnx/csrc/parse-options.cc:Read:379 ./build/bin/sherpa-onnx-vad-with-offline-asr --fire-red-vad-model=./fire_red_vad.onnx --fire-red-vad-threshold=0.2 --fire-red-vad-min-speech-duration=0.1 --fire-red-vad-min-silence-duration=0.5 --encoder=./sherpa-onnx-nemo-haas-ja-v1.5-int8/encoder.int8.onnx --decoder=./sherpa-onnx-nemo-haas-ja-v1.5-int8/decoder.int8.onnx --joiner=./sherpa-onnx-nemo-haas-ja-v1.5-int8/joiner.int8.onnx --tokens=./sherpa-onnx-nemo-haas-ja-v1.5-int8/tokens.txt --model-type=nemo_transducer --mode=verbatim ./ja-long.wav
+
+VadModelConfig(silero_vad=SileroVadModelConfig(model="", threshold=0.5, min_silence_duration=0.5, min_speech_duration=0.25, max_speech_duration=20, window_size=512, neg_threshold=-1), ten_vad=TenVadModelConfig(model="", threshold=0.5, min_silence_duration=0.5, min_speech_duration=0.25, max_speech_duration=20, window_size=256), fire_red_vad=FireRedVadModelConfig(model="./fire_red_vad.onnx", threshold=0.2, min_silence_duration=0.5, min_speech_duration=0.1, max_speech_duration=20), num_threads=1, provider="cpu", debug=False)
+OfflineRecognizerConfig(feat_config=FeatureExtractorConfig(sampling_rate=16000, feature_dim=80, low_freq=20, high_freq=-400, dither=0, normalize_samples=True, snip_edges=False, is_mfcc=False, num_ceps=13, use_energy=True), model_config=OfflineModelConfig(transducer=OfflineTransducerModelConfig(encoder_filename="./sherpa-onnx-nemo-haas-ja-v1.5-int8/encoder.int8.onnx", decoder_filename="./sherpa-onnx-nemo-haas-ja-v1.5-int8/decoder.int8.onnx", joiner_filename="./sherpa-onnx-nemo-haas-ja-v1.5-int8/joiner.int8.onnx"), paraformer=OfflineParaformerModelConfig(model=""), nemo_ctc=OfflineNemoEncDecCtcModelConfig(model=""), whisper=OfflineWhisperModelConfig(encoder="", decoder="", language="", task="transcribe", tail_paddings=-1, enable_token_timestamps=False, enable_segment_timestamps=False, ), fire_red_asr=OfflineFireRedAsrModelConfig(encoder="", decoder=""), tdnn=OfflineTdnnModelConfig(model=""), zipformer_ctc=OfflineZipformerCtcModelConfig(model=""), wenet_ctc=OfflineWenetCtcModelConfig(model=""), sense_voice=OfflineSenseVoiceModelConfig(model="", language="auto", use_itn=False), moonshine=OfflineMoonshineModelConfig(preprocessor="", encoder="", uncached_decoder="", cached_decoder="", merged_decoder="", decoder="", ), dolphin=OfflineDolphinModelConfig(model=""), canary=OfflineCanaryModelConfig(encoder="", decoder="", src_lang="", tgt_lang="", use_pnc=True), cohere_transcribe=OfflineCohereTranscribeModelConfig(encoder="", decoder="", language="", use_punct=True, use_itn=True), omnilingual=OfflineOmnilingualAsrCtcModelConfig(model=""), funasr_nano=OfflineFunASRNanoModelConfig(encoder_adaptor="", llm="", embedding="", tokenizer="", system_prompt="You are a helpful assistant.", user_prompt="语音转写：", max_new_tokens=512, temperature=1e-06, top_p=0.8, seed=42, language="", itn=True, hotwords=""), medasr=OfflineMedAsrCtcModelConfig(model=""), fire_red_asr_ctc=OfflineFireRedAsrCtcModelConfig(model=""), qwen3_asr=OfflineQwen3ASRModelConfig(conv_frontend="", encoder="", decoder="", tokenizer="", hotwords="", max_total_len=512, max_new_tokens=128, temperature=1e-06, top_p=0.8, seed=42), w2v_bert_ctc=OfflineW2vBertCtcModelConfig(model=""), kaldi=KaldiModelConfig(model_dir=""), telespeech_ctc="", tokens="./sherpa-onnx-nemo-haas-ja-v1.5-int8/tokens.txt", num_threads=2, debug=False, provider="cpu", model_type="nemo_transducer", modeling_unit="cjkchar", bpe_vocab=""), lm_config=OfflineLMConfig(model="", scale=0.5, lodr_scale=0.01, lodr_fst="", lodr_backoff_id=-1), ctc_fst_decoder_config=OfflineCtcFstDecoderConfig(graph="", max_active=3000), decoding_method="greedy_search", max_active_paths=4, hotwords_file="", hotwords_score=1.5, blank_penalty=0, rule_fsts="", rule_fars="", hr=HomophoneReplacerConfig(lexicon="", rule_fsts=""))
+Creating recognizer ...
+Recognizer created!
+Started
+Reading: ./ja-long.wav
+Started!
+0.490 -- 3.140: 第一課練習c
+4.060 -- 4.920: 1番
+5.830 -- 8.410: 初めまして、マイクミラーです。
+9.010 -- 11.890: アメリカから来ました。どうぞよろしく。
+12.430 -- 14.950: 佐藤です。どうぞよろしく。
+16.770 -- 17.430: 1
+18.260 -- 21.100: はじめまして、ジョゼサントスです。
+21.920 -- 24.860: ブラジルから来ました。どうぞよろしく。
+25.420 -- 28.010: 佐藤です。どうぞよろしく。
+29.770 -- 30.290: 2
+31.150 -- 37.270: はじめまして、カリナです。インドネシアから来ました。どうぞよろしく。
+38.360 -- 40.830: 佐藤です。どうぞよろしく。
+43.600 -- 44.330: 2番。
+45.280 -- 47.220: 失礼ですが、お名前は?
+47.720 -- 52.220: いいです。dさんですか?いいえ、いいです。
+54.160 -- 55.030: 1、
+55.650 -- 63.910: 失礼ですが、お名前はサントスです。サンタスさんですか?いえ、サントスです。
+67.220 -- 73.700: 失礼ですが、お名前はタワポンです。タナポンさんですか?いいえ。
+74.160 -- 75.280: タワポンです
+78.270 -- 79.210: 3番
+80.120 -- 85.210: 田中さん、おはようございます。おはようございます。こちらはミラーさんです。
+86.370 -- 88.430: 初めまして、ミラーです。
+89.060 -- 90.670: imcの社員です。
+91.250 -- 92.720: どうぞよろしくお願いします。
+93.210 -- 95.580: 田中です。よろしくお願いします。
+97.460 -- 98.340: 1、
+98.950 -- 102.290: 田中さん、おはようございます。おはようございます。
+102.830 -- 104.520: こちらはサントスさんです。
+105.430 -- 107.560: 初めまして、サントスです。
+108.100 -- 109.780: ブラジルエアの社員です。
+110.350 -- 111.800: どうぞよろしくお願いします。
+112.410 -- 114.890: 田中です。よろしくお願いします。
+116.800 -- 117.290: 2
+118.170 -- 123.710: 田中さん、おはようございます。おはようございます。こちらはシュミットさんです。
+124.770 -- 126.760: はじめまして、シュミットです
+127.370 -- 128.910: パワー電気の社員です。
+129.400 -- 130.870: どうぞよろしくお願いします。
+131.390 -- 133.800: 田中です。よろしくお願いします。
+num threads: 2
+decoding method: greedy_search
+mode: verbatim
+Elapsed seconds: 8.390 s
+Real time factor (RTF): 8.390 / 136.348 = 0.062
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-0-0-1" class="sphinx-tabs-panel" hidden="true" id="panel-0-0-1" name="0-1" role="tabpanel" tabindex="0"><div class="highlight-text notranslate"><div class="highlight"><pre><span></span>/Users/fangjun/open-source/sherpa-onnx/sherpa-onnx/csrc/parse-options.cc:Read:379 ./build/bin/sherpa-onnx-vad-with-offline-asr --fire-red-vad-model=./fire_red_vad.onnx --fire-red-vad-threshold=0.2 --fire-red-vad-min-speech-duration=0.1 --fire-red-vad-min-silence-duration=0.5 --encoder=./sherpa-onnx-nemo-haas-ja-v1.5-int8/encoder.int8.onnx --decoder=./sherpa-onnx-nemo-haas-ja-v1.5-int8/decoder.int8.onnx --joiner=./sherpa-onnx-nemo-haas-ja-v1.5-int8/joiner.int8.onnx --tokens=./sherpa-onnx-nemo-haas-ja-v1.5-int8/tokens.txt --model-type=nemo_transducer --mode=intended ./ja-long.wav
+
+VadModelConfig(silero_vad=SileroVadModelConfig(model="", threshold=0.5, min_silence_duration=0.5, min_speech_duration=0.25, max_speech_duration=20, window_size=512, neg_threshold=-1), ten_vad=TenVadModelConfig(model="", threshold=0.5, min_silence_duration=0.5, min_speech_duration=0.25, max_speech_duration=20, window_size=256), fire_red_vad=FireRedVadModelConfig(model="./fire_red_vad.onnx", threshold=0.2, min_silence_duration=0.5, min_speech_duration=0.1, max_speech_duration=20), num_threads=1, provider="cpu", debug=False)
+OfflineRecognizerConfig(feat_config=FeatureExtractorConfig(sampling_rate=16000, feature_dim=80, low_freq=20, high_freq=-400, dither=0, normalize_samples=True, snip_edges=False, is_mfcc=False, num_ceps=13, use_energy=True), model_config=OfflineModelConfig(transducer=OfflineTransducerModelConfig(encoder_filename="./sherpa-onnx-nemo-haas-ja-v1.5-int8/encoder.int8.onnx", decoder_filename="./sherpa-onnx-nemo-haas-ja-v1.5-int8/decoder.int8.onnx", joiner_filename="./sherpa-onnx-nemo-haas-ja-v1.5-int8/joiner.int8.onnx"), paraformer=OfflineParaformerModelConfig(model=""), nemo_ctc=OfflineNemoEncDecCtcModelConfig(model=""), whisper=OfflineWhisperModelConfig(encoder="", decoder="", language="", task="transcribe", tail_paddings=-1, enable_token_timestamps=False, enable_segment_timestamps=False, ), fire_red_asr=OfflineFireRedAsrModelConfig(encoder="", decoder=""), tdnn=OfflineTdnnModelConfig(model=""), zipformer_ctc=OfflineZipformerCtcModelConfig(model=""), wenet_ctc=OfflineWenetCtcModelConfig(model=""), sense_voice=OfflineSenseVoiceModelConfig(model="", language="auto", use_itn=False), moonshine=OfflineMoonshineModelConfig(preprocessor="", encoder="", uncached_decoder="", cached_decoder="", merged_decoder="", decoder="", ), dolphin=OfflineDolphinModelConfig(model=""), canary=OfflineCanaryModelConfig(encoder="", decoder="", src_lang="", tgt_lang="", use_pnc=True), cohere_transcribe=OfflineCohereTranscribeModelConfig(encoder="", decoder="", language="", use_punct=True, use_itn=True), omnilingual=OfflineOmnilingualAsrCtcModelConfig(model=""), funasr_nano=OfflineFunASRNanoModelConfig(encoder_adaptor="", llm="", embedding="", tokenizer="", system_prompt="You are a helpful assistant.", user_prompt="语音转写：", max_new_tokens=512, temperature=1e-06, top_p=0.8, seed=42, language="", itn=True, hotwords=""), medasr=OfflineMedAsrCtcModelConfig(model=""), fire_red_asr_ctc=OfflineFireRedAsrCtcModelConfig(model=""), qwen3_asr=OfflineQwen3ASRModelConfig(conv_frontend="", encoder="", decoder="", tokenizer="", hotwords="", max_total_len=512, max_new_tokens=128, temperature=1e-06, top_p=0.8, seed=42), w2v_bert_ctc=OfflineW2vBertCtcModelConfig(model=""), kaldi=KaldiModelConfig(model_dir=""), telespeech_ctc="", tokens="./sherpa-onnx-nemo-haas-ja-v1.5-int8/tokens.txt", num_threads=2, debug=False, provider="cpu", model_type="nemo_transducer", modeling_unit="cjkchar", bpe_vocab=""), lm_config=OfflineLMConfig(model="", scale=0.5, lodr_scale=0.01, lodr_fst="", lodr_backoff_id=-1), ctc_fst_decoder_config=OfflineCtcFstDecoderConfig(graph="", max_active=3000), decoding_method="greedy_search", max_active_paths=4, hotwords_file="", hotwords_score=1.5, blank_penalty=0, rule_fsts="", rule_fars="", hr=HomophoneReplacerConfig(lexicon="", rule_fsts=""))
+Creating recognizer ...
+Recognizer created!
+Started
+Reading: ./ja-long.wav
+Started!
+0.490 -- 3.140: 第一課練習c
+4.060 -- 4.920: 1番
+5.830 -- 8.410: 初めまして、マイクミラーです。
+9.010 -- 11.890: アメリカから来ました。どうぞよろしく。
+12.430 -- 14.950: 佐藤です。どうぞよろしく。
+16.770 -- 17.430: 1
+18.260 -- 21.100: はじめまして、ジョゼサントスです。
+21.920 -- 24.860: ブラジルから来ました。どうぞよろしく。
+25.420 -- 28.010: 佐藤です。どうぞよろしく。
+29.770 -- 30.290: 2
+31.150 -- 37.270: はじめまして、カリナです。インドネシアから来ました。どうぞよろしく。
+38.360 -- 40.830: 佐藤です。どうぞよろしく。
+43.600 -- 44.330: 2番。
+45.280 -- 47.220: 失礼ですが、お名前は?
+47.720 -- 52.220: いいです。dさんですか?いいえ、いいです。
+54.160 -- 55.030: 1、
+55.650 -- 63.910: 失礼ですが、お名前はサントスです。サンタスさんですか?いえ、サントスです。
+67.220 -- 73.700: 失礼ですが、お名前はタワポンです。タナポンさんですか?いいえ。
+74.160 -- 75.280: タワポンです
+78.270 -- 79.210: 3番
+80.120 -- 85.210: 田中さん、おはようございます。おはようございます。こちらはミラーさんです。
+86.370 -- 88.430: 初めまして、ミラーです。
+89.060 -- 90.670: imcの社員です。
+91.250 -- 92.720: どうぞよろしくお願いします。
+93.210 -- 95.580: 田中です。よろしくお願いします。
+97.460 -- 98.340: 1、
+98.950 -- 102.290: 田中さん、おはようございます。おはようございます。
+102.830 -- 104.520: こちらはサントスさんです。
+105.430 -- 107.560: 初めまして、サントスです。
+108.100 -- 109.780: ブラジルエアーの社員です。
+110.350 -- 111.800: どうぞよろしくお願いします。
+112.410 -- 114.890: 田中です。よろしくお願いします。
+116.800 -- 117.290: 2
+118.170 -- 123.710: 田中さん、おはようございます。おはようございます。こちらはシュミットさんです。
+124.770 -- 126.760: はじめまして、シュミットです
+127.370 -- 128.910: パワー電気の社員です。
+129.400 -- 130.870: どうぞよろしくお願いします。
+131.390 -- 133.800: 田中です。よろしくお願いします。
+num threads: 2
+decoding method: greedy_search
+mode: intended
+Elapsed seconds: 8.101 s
+Real time factor (RTF): 8.101 / 136.348 = 0.059
+</pre></div>
+</div>
+</div></div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Each VAD run processes the recording once. The VAD CLI does not expose the
+offline CLI’s <code class="docutils literal notranslate"><span class="pre">--num-run</span></code> option. The RTF measures one long-file run;
+timings depend on hardware, system load, and the speech segments selected
+by VAD.</p>
+</div>
+</section>
+<section id="python-api-example">
+<h2>Python API example<a class="headerlink" href="#python-api-example" title="Permalink to this heading"></a></h2>
+<p>The Python API selects the mode on each stream. Install <code class="docutils literal notranslate"><span class="pre">sherpa-onnx</span></code> and
+<code class="docutils literal notranslate"><span class="pre">soundfile</span></code>, then run this from the repository root. Set <code class="docutils literal notranslate"><span class="pre">mode</span></code> to either
+<code class="docutils literal notranslate"><span class="pre">verbatim</span></code> or <code class="docutils literal notranslate"><span class="pre">intended</span></code> before decoding.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"sherpa-onnx&gt;=2.0.4"</span><span class="w"> </span>soundfile
+</pre></div>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sherpa_onnx</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">soundfile</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sf</span>
+
+<span class="n">d</span> <span class="o">=</span> <span class="s2">"sherpa-onnx-nemo-haas-ja-v1.5-int8"</span>
+<span class="n">recognizer</span> <span class="o">=</span> <span class="n">sherpa_onnx</span><span class="o">.</span><span class="n">OfflineRecognizer</span><span class="o">.</span><span class="n">from_transducer</span><span class="p">(</span>
+    <span class="n">encoder</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">d</span><span class="si">}</span><span class="s2">/encoder.int8.onnx"</span><span class="p">,</span>
+    <span class="n">decoder</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">d</span><span class="si">}</span><span class="s2">/decoder.int8.onnx"</span><span class="p">,</span>
+    <span class="n">joiner</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">d</span><span class="si">}</span><span class="s2">/joiner.int8.onnx"</span><span class="p">,</span>
+    <span class="n">tokens</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">d</span><span class="si">}</span><span class="s2">/tokens.txt"</span><span class="p">,</span>
+    <span class="n">model_type</span><span class="o">=</span><span class="s2">"nemo_transducer"</span><span class="p">,</span>
+    <span class="n">provider</span><span class="o">=</span><span class="s2">"cpu"</span><span class="p">,</span>
+    <span class="n">num_threads</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">audio</span><span class="p">,</span> <span class="n">sample_rate</span> <span class="o">=</span> <span class="n">sf</span><span class="o">.</span><span class="n">read</span><span class="p">(</span>
+    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">d</span><span class="si">}</span><span class="s2">/test_wavs/ja2.wav"</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="s2">"float32"</span><span class="p">,</span> <span class="n">always_2d</span><span class="o">=</span><span class="kc">True</span>
+<span class="p">)</span>
+<span class="k">for</span> <span class="n">mode</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"verbatim"</span><span class="p">,</span> <span class="s2">"intended"</span><span class="p">):</span>
+    <span class="n">stream</span> <span class="o">=</span> <span class="n">recognizer</span><span class="o">.</span><span class="n">create_stream</span><span class="p">()</span>
+    <span class="n">stream</span><span class="o">.</span><span class="n">set_option</span><span class="p">(</span><span class="s2">"mode"</span><span class="p">,</span> <span class="n">mode</span><span class="p">)</span>
+    <span class="n">stream</span><span class="o">.</span><span class="n">accept_waveform</span><span class="p">(</span><span class="n">sample_rate</span><span class="p">,</span> <span class="n">audio</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">])</span>
+    <span class="n">recognizer</span><span class="o">.</span><span class="n">decode_stream</span><span class="p">(</span><span class="n">stream</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">mode</span><span class="p">,</span> <span class="s2">"-&gt;"</span><span class="p">,</span> <span class="n">stream</span><span class="o">.</span><span class="n">result</span><span class="o">.</span><span class="n">text</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="speech-recognition-from-a-microphone">
+<h2>Speech recognition from a microphone<a class="headerlink" href="#speech-recognition-from-a-microphone" title="Permalink to this heading"></a></h2>
+<p>The microphone example uses the model’s default <code class="docutils literal notranslate"><span class="pre">verbatim</span></code> mode. The
+<code class="docutils literal notranslate"><span class="pre">sherpa-onnx-microphone-offline</span></code> executable does not expose a <code class="docutils literal notranslate"><span class="pre">--mode</span></code>
+option; use the offline CLI above or set the stream option through an API to
+select <code class="docutils literal notranslate"><span class="pre">intended</span></code>.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./build/bin/sherpa-onnx-microphone-offline<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--encoder<span class="o">=</span>./sherpa-onnx-nemo-haas-ja-v1.5-int8/encoder.int8.onnx<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--decoder<span class="o">=</span>./sherpa-onnx-nemo-haas-ja-v1.5-int8/decoder.int8.onnx<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--joiner<span class="o">=</span>./sherpa-onnx-nemo-haas-ja-v1.5-int8/joiner.int8.onnx<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--tokens<span class="o">=</span>./sherpa-onnx-nemo-haas-ja-v1.5-int8/tokens.txt<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--model-type<span class="o">=</span>nemo_transducer
+</pre></div>
+</div>
+</section>
+<section id="speech-recognition-from-a-microphone-with-vad">
+<h2>Speech recognition from a microphone with VAD<a class="headerlink" href="#speech-recognition-from-a-microphone-with-vad" title="Permalink to this heading"></a></h2>
+<p>This example also uses the default <code class="docutils literal notranslate"><span class="pre">verbatim</span></code> mode. Download Silero VAD
+before running it:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>wget<span class="w"> </span>https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/silero_vad.onnx
+
+./build/bin/sherpa-onnx-vad-microphone-offline-asr<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--silero-vad-model<span class="o">=</span>./silero_vad.onnx<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--encoder<span class="o">=</span>./sherpa-onnx-nemo-haas-ja-v1.5-int8/encoder.int8.onnx<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--decoder<span class="o">=</span>./sherpa-onnx-nemo-haas-ja-v1.5-int8/decoder.int8.onnx<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--joiner<span class="o">=</span>./sherpa-onnx-nemo-haas-ja-v1.5-int8/joiner.int8.onnx<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--tokens<span class="o">=</span>./sherpa-onnx-nemo-haas-ja-v1.5-int8/tokens.txt<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--model-type<span class="o">=</span>nemo_transducer
+</pre></div>
+</div>
+</section>
+<section id="real-time-streaming-speech-recognition-from-a-microphone-with-vad">
+<h2>Real-time/Streaming speech recognition from a microphone with VAD<a class="headerlink" href="#real-time-streaming-speech-recognition-from-a-microphone-with-vad" title="Permalink to this heading"></a></h2>
+<p>The simulated streaming example uses the model’s default <code class="docutils literal notranslate"><span class="pre">verbatim</span></code> mode.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./build/bin/sherpa-onnx-vad-microphone-simulated-streaming-asr<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--silero-vad-model<span class="o">=</span>./silero_vad.onnx<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--encoder<span class="o">=</span>./sherpa-onnx-nemo-haas-ja-v1.5-int8/encoder.int8.onnx<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--decoder<span class="o">=</span>./sherpa-onnx-nemo-haas-ja-v1.5-int8/decoder.int8.onnx<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--joiner<span class="o">=</span>./sherpa-onnx-nemo-haas-ja-v1.5-int8/joiner.int8.onnx<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--tokens<span class="o">=</span>./sherpa-onnx-nemo-haas-ja-v1.5-int8/tokens.txt<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--model-type<span class="o">=</span>nemo_transducer
+</pre></div>
+</div>
+</section>
+<section id="output-comparison">
+<h2>Output comparison<a class="headerlink" href="#output-comparison" title="Permalink to this heading"></a></h2>
+<p>Both modes preserve the correction from 3 p.m. to 4 p.m. Verbatim also
+transcribes the fillers <code class="docutils literal notranslate"><span class="pre">ええと</span></code> and <code class="docutils literal notranslate"><span class="pre">あの</span></code>; intended omits them. The
+following timings are from the same CPU run with two threads. The average
+steady-state RTF is the average of runs 2 and 3; lower is faster.</p>
+<table class="colwidths-given docutils align-default" id="id4">
+<caption><span class="caption-number">Table 12 </span><span class="caption-text">Haas-ja-v1.5 INT8 output and speed on <code class="docutils literal notranslate"><span class="pre">ja2.wav</span></code></span><a class="headerlink" href="#id4" title="Permalink to this table"></a></caption>
+<colgroup>
+<col style="width: 15%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 45%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Mode</p></th>
+<th class="head"><p>First-run RTF</p></th>
+<th class="head"><p>Average RTF (runs 2-3)</p></th>
+<th class="head"><p>Recognized text</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">verbatim</span></code></p></td>
+<td><p>0.057</p></td>
+<td><p>0.028</p></td>
+<td><p>ええと、明日の会議は午後3時、いや、午後4時からです。資料は、あの、まだ送っていません。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">intended</span></code></p></td>
+<td><p>0.029</p></td>
+<td><p>0.028</p></td>
+<td><p>明日の会議は午後3時、いや、午後4時からです。資料はまだ送っていません。</p></td>
+</tr>
+</tbody>
+</table>
+<p>The recognizer and ONNX Runtime sessions are created before the decode timer
+starts, so their initialization time is excluded from the RTF. The first timed
+run includes the first WAV read, feature extraction, and inference with the
+newly created session, so it can be slower while the operating system and
+runtime warm up. Later runs reuse the same recognizer and benefit from cached
+input data and initialized runtime state. RTF varies with hardware and system
+load.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="haas-ja-v1.0.html" class="btn btn-neutral float-left" title="sherpa-onnx-nemo-haas-ja-v1.0-int8 (Japanese)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="haas-ja-v1.5-int4.html" class="btn btn-neutral float-right" title="Haas-ja-v1.5 INT4 (Japanese)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2022-2027, sherpa development team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+ <script type="text/javascript">
+    $(document).ready(function() {
+        $(".toggle > *").hide();
+        $(".toggle .header").show();
+        $(".toggle .header").click(function() {
+            $(this).parent().children().not(".header").toggle(400);
+            $(this).parent().children(".header").toggleClass("open");
+        })
+    });
+</script>
+
+
+</body>
+</html>

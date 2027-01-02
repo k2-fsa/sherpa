@@ -1,0 +1,16 @@
+<map id="sherpa_onnx::cxx::VadModelConfig" name="sherpa_onnx::cxx::VadModelConfig">
+<area shape="rect" id="Node000001" title="VAD model configuration." alt="" coords="705,87,912,132"/>
+<area shape="rect" id="Node000002" href="$structsherpa__onnx_1_1cxx_1_1SileroVadModelConfig.html" title="Silero VAD model configuration." alt="" coords="382,55,563,100"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="578,85,707,100,702,100,578,90"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="193,96,279,124"/>
+<area shape="poly" id="edge8_Node000001_Node000003" title=" " alt="" coords="266,84,302,62,338,48,376,40,462,30,530,28,597,37,681,57,761,87,755,87,680,62,596,42,530,33,462,35,377,46,339,53,305,67,269,89"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="294,99,384,89,379,91,296,105"/>
+<area shape="rect" id="Node000005" href="$structsherpa__onnx_1_1cxx_1_1TenVadModelConfig.html" title="Ten VAD model configuration." alt="" coords="378,125,567,169"/>
+<area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="293,126,304,128,380,141,375,142,303,133,293,131"/>
+<area shape="rect" id="Node000006" href="$structsherpa__onnx_1_1cxx_1_1FireRedVadModelConfig.html" title="FireRed VAD model configuration." alt="" coords="376,194,569,239"/>
+<area shape="poly" id="edge7_Node000006_Node000003" title=" " alt="" coords="261,133,282,151,305,166,340,182,379,197,373,197,338,187,302,170,279,155,260,138"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="5,87,144,132"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="159,107,195,109,190,111,160,112"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="583,136,680,125,707,125,702,126,681,131,583,141"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="583,191,680,164,759,133,764,132,682,169,584,197"/>
+</map>

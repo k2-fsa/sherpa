@@ -1,0 +1,14 @@
+<map id="sherpa_onnx::cxx::OfflineTranslationResult" name="sherpa_onnx::cxx::OfflineTranslationResult">
+<area shape="rect" id="Node000001" title="Complete result for one machine translation request." alt="" coords="139,564,325,609"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="228,99,314,127"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="283,139,288,151,290,186,288,221,291,356,290,416,281,491,276,517,266,541,251,566,248,561,262,539,271,515,276,491,285,415,286,356,283,221,285,186,283,151,283,144"/>
+<area shape="rect" id="Node000005" href="$structsherpa__onnx_1_1cxx_1_1OfflineTranslationChunkResult.html" title="Result for one translated source chunk." alt="" coords="67,245,253,289"/>
+<area shape="poly" id="edge5_Node000005_Node000002" title=" " alt="" coords="212,135,193,153,180,174,171,199,163,245,158,243,166,197,175,172,189,149,215,131"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="202,5,340,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="271,63,273,99,268,98,270,68"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="53,429,267,491"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="187,502,222,564,217,563,184,507"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="162,303,163,429,157,429,158,307"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="5,99,171,127"/>
+<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="82,139,82,181,85,201,92,219,102,232,115,243,110,245,98,235,88,222,80,202,77,181,81,145"/>
+</map>

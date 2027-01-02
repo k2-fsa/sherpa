@@ -1,0 +1,25 @@
+<map id="sherpa_onnx::cxx::OnlineModelConfig" name="sherpa_onnx::cxx::OnlineModelConfig">
+<area shape="rect" id="Node000001" title="Acoustic model configuration for streaming ASR." alt="" coords="770,375,955,420"/>
+<area shape="rect" id="Node000002" href="$structsherpa__onnx_1_1cxx_1_1OnlineTransducerModelConfig.html" title="Streaming transducer model files." alt="" coords="416,237,601,281"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="616,274,682,291,747,315,795,343,837,375,832,375,792,347,745,320,681,296,617,280"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="193,397,279,425"/>
+<area shape="poly" id="edge12_Node000001_Node000003" title=" " alt="" coords="234,381,237,340,247,291,267,243,282,221,302,204,360,168,416,147,469,139,522,144,575,159,630,183,747,252,782,279,811,312,852,375,847,374,807,315,778,283,744,256,627,188,573,164,521,149,469,145,417,152,363,172,305,208,286,225,272,245,252,293,242,341,239,383"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="246,382,268,343,283,324,302,308,328,292,357,280,418,266,413,268,358,285,330,297,305,312,287,328,273,346,251,385"/>
+<area shape="rect" id="Node000005" href="$structsherpa__onnx_1_1cxx_1_1OnlineParaformerModelConfig.html" title="Streaming Paraformer model files." alt="" coords="416,306,601,351"/>
+<area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="284,389,302,382,418,350,413,353,304,387,286,393"/>
+<area shape="rect" id="Node000006" href="$structsherpa__onnx_1_1cxx_1_1OnlineZipformer2CtcModelConfig.html" title="Streaming Zipformer2 CTC model file." alt="" coords="410,375,607,420"/>
+<area shape="poly" id="edge7_Node000006_Node000003" title=" " alt="" coords="294,409,376,407,412,406,407,408,376,412,295,414"/>
+<area shape="rect" id="Node000007" href="$structsherpa__onnx_1_1cxx_1_1OnlineNemoCtcModelConfig.html" title="Streaming NeMo CTC model file." alt="" coords="416,445,601,489"/>
+<area shape="poly" id="edge9_Node000007_Node000003" title=" " alt="" coords="277,429,304,439,360,451,418,461,413,462,359,457,303,444,277,434"/>
+<area shape="rect" id="Node000008" href="$structsherpa__onnx_1_1cxx_1_1OnlineToneCtcModelConfig.html" title="Streaming T&#45;One CTC model file." alt="" coords="416,514,601,559"/>
+<area shape="poly" id="edge11_Node000008_Node000003" title=" " alt="" coords="255,435,278,462,305,484,359,509,418,526,413,527,357,514,302,489,274,466,254,440"/>
+<area shape="rect" id="Node000009" href="$structsherpa__onnx_1_1cxx_1_1KaldiModelConfig.html" title="Exported Kaldi nnet3 (Vosk ONNX) model, shared by online/offline ASR." alt="" coords="400,583,617,628"/>
+<area shape="poly" id="edge14_Node000009_Node000003" title=" " alt="" coords="245,438,267,493,284,521,305,545,350,572,403,592,397,592,348,577,302,549,279,524,262,496,243,442"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="5,389,144,433"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="158,409,195,410,190,412,160,414"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="616,341,746,364,781,375,776,375,745,370,616,346"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="622,395,772,397,767,398,623,400"/>
+<area shape="poly" id="edge8_Node000001_Node000007" title=" " alt="" coords="616,449,745,425,780,420,775,421,746,431,617,454"/>
+<area shape="poly" id="edge10_Node000001_Node000008" title=" " alt="" coords="616,516,681,499,745,475,792,448,832,421,837,419,795,452,747,480,682,504,617,521"/>
+<area shape="poly" id="edge13_Node000001_Node000009" title=" " alt="" coords="631,585,690,567,744,539,778,512,806,479,847,422,851,419,811,483,781,516,747,544,692,572,632,590"/>
+</map>

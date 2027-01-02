@@ -1,0 +1,15 @@
+<map id="SherpaOnnxOnlineModelConfig" name="SherpaOnnxOnlineModelConfig">
+<area shape="rect" id="Node000001" title="Model configuration shared by streaming ASR recognizers." alt="" coords="401,187,624,215"/>
+<area shape="rect" id="Node000002" href="$structSherpaOnnxOnlineTransducerModelConfig.html" title="Configuration for a streaming transducer model." alt="" coords="20,5,233,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="247,46,314,64,378,91,415,113,449,139,500,187,495,187,445,143,412,117,375,95,312,69,248,51"/>
+<area shape="rect" id="Node000003" href="$structSherpaOnnxOnlineParaformerModelConfig.html" title="Configuration for a streaming Paraformer model." alt="" coords="19,75,234,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="249,116,377,146,481,186,476,187,376,152,249,121"/>
+<area shape="rect" id="Node000004" href="$structSherpaOnnxOnlineZipformer2CtcModelConfig.html" title="Configuration for a streaming Zipformer2 CTC model." alt="" coords="19,144,234,189"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="249,175,402,190,398,192,250,180"/>
+<area shape="rect" id="Node000005" href="$structSherpaOnnxOnlineNemoCtcModelConfig.html" title="Configuration for a streaming NeMo CTC model." alt="" coords="5,213,248,258"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="263,226,376,217,413,215,408,216,377,222,264,231"/>
+<area shape="rect" id="Node000006" href="$structSherpaOnnxOnlineToneCtcModelConfig.html" title="Configuration for a streaming T&#45;One CTC model." alt="" coords="10,283,243,327"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="258,283,376,255,433,235,480,216,485,214,435,240,377,261,259,288"/>
+<area shape="rect" id="Node000007" href="$structSherpaOnnxKaldiModelConfig.html" title="Configuration shared by streaming and non&#45;streaming Kaldi nnet3 ASR." alt="" coords="19,351,234,379"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="248,349,313,334,376,310,413,288,447,262,496,216,501,214,450,266,416,293,378,315,314,339,249,354"/>
+</map>

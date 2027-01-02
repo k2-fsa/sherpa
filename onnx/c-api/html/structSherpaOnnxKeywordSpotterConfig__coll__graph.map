@@ -1,0 +1,19 @@
+<map id="SherpaOnnxKeywordSpotterConfig" name="SherpaOnnxKeywordSpotterConfig">
+<area shape="rect" id="Node000001" title="Configuration for keyword spotting." alt="" coords="767,151,970,195"/>
+<area shape="rect" id="Node000002" href="$structSherpaOnnxFeatureConfig.html" title="Feature extraction settings for ASR." alt="" coords="417,131,608,159"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="623,151,769,165,764,166,623,156"/>
+<area shape="rect" id="Node000003" href="$structSherpaOnnxOnlineModelConfig.html" title="Model configuration shared by streaming ASR recognizers." alt="" coords="401,187,624,215"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="639,198,743,191,769,191,764,192,743,197,640,203"/>
+<area shape="rect" id="Node000004" href="$structSherpaOnnxOnlineTransducerModelConfig.html" title="Configuration for a streaming transducer model." alt="" coords="20,5,233,50"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="248,27,283,34,318,44,350,60,379,82,387,93,391,104,392,127,392,148,395,158,403,168,427,187,422,186,399,172,390,161,386,149,386,127,386,105,383,95,375,86,347,65,316,49,282,39,249,32"/>
+<area shape="rect" id="Node000005" href="$structSherpaOnnxOnlineParaformerModelConfig.html" title="Configuration for a streaming Paraformer model." alt="" coords="19,75,234,119"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="248,107,315,122,378,147,391,158,402,168,443,186,438,187,399,173,387,162,375,151,313,127,249,112"/>
+<area shape="rect" id="Node000006" href="$structSherpaOnnxOnlineZipformer2CtcModelConfig.html" title="Configuration for a streaming Zipformer2 CTC model." alt="" coords="19,144,234,189"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="249,175,402,190,398,192,250,180"/>
+<area shape="rect" id="Node000007" href="$structSherpaOnnxOnlineNemoCtcModelConfig.html" title="Configuration for a streaming NeMo CTC model." alt="" coords="5,213,248,258"/>
+<area shape="poly" id="edge6_Node000003_Node000007" title=" " alt="" coords="263,226,376,217,413,215,408,216,377,222,264,231"/>
+<area shape="rect" id="Node000008" href="$structSherpaOnnxOnlineToneCtcModelConfig.html" title="Configuration for a streaming T&#45;One CTC model." alt="" coords="10,283,243,327"/>
+<area shape="poly" id="edge7_Node000003_Node000008" title=" " alt="" coords="258,283,376,255,433,235,480,216,485,214,435,240,377,261,259,288"/>
+<area shape="rect" id="Node000009" href="$structSherpaOnnxKaldiModelConfig.html" title="Configuration shared by streaming and non&#45;streaming Kaldi nnet3 ASR." alt="" coords="19,351,234,379"/>
+<area shape="poly" id="edge8_Node000003_Node000009" title=" " alt="" coords="248,349,313,334,376,310,413,288,447,262,496,216,501,214,450,266,416,293,378,315,314,339,249,354"/>
+</map>
